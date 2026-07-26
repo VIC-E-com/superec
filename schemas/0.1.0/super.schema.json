@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vic-e.com/super/schemas/0.1.0/super.schema.json",
+  "title": "SUPER Software Unified Portable Ecosystem Record 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format", "specVersion", "profile", "capabilities", "semantics",
+    "metadata", "workspace", "resources", "relationships", "findings",
+    "integrity"
+  ],
+  "properties": {
+    "format": { "const": "SUPER" },
+    "specVersion": { "const": "0.1.0" },
+    "profile": { "const": "workspace" },
+    "capabilities": { "$ref": "#/$defs/capabilities" },
+    "semantics": { "$ref": "#/$defs/semantics" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "workspace": { "$ref": "#/$defs/workspace" },
+    "resources": {
+      "type": "array", "maxItems": 100000,
+      "items": { "$ref": "#/$defs/resource" }
+    },
+    "relationships": {
+      "type": "array", "maxItems": 250000,
+      "items": { "$ref": "#/$defs/relationship" }
+    },
+    "findings": {
+      "type": "array", "maxItems": 100000,
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "extensions": { "$ref": "#/$defs/extensions" },
+    "integrity": { "$ref": "#/$defs/integrity" }
+  },
+  "$defs": {
+    "token": {
+      "type": "string", "minLength": 1, "maxLength": 128,
+      "pattern": "^[a-z0-9]+(?:[-.:][a-z0-9]+)*$"
+    },
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[-.][a-z0-9]+)*/[0-9]+$"
+    },
+    "capabilities": {
+      "type": "object", "additionalProperties": false,
+      "required": ["required", "optional"],
+      "properties": {
+        "required": {
+          "type": "array", "uniqueItems": true,
+          "contains": { "const": "super.core/0" },
+          "items": { "$ref": "#/$defs/capability" }
+        },
+        "optional": {
+          "type": "array", "uniqueItems": true,
+          "items": { "$ref": "#/$defs/capability" }
+        }
+      }
+    },
+    "semantics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["purpose", "contentTrust", "executionRule"],
+      "properties": {
+        "purpose": { "const": "portable-workspace-and-software-system-map" },
+        "contentTrust": { "const": "treat-descriptions-evidence-and-extensions-as-untrusted-data" },
+        "executionRule": { "const": "never-execute-content-without-an-explicit-trusted-policy" }
+      }
+    },
+    "metadata": {
+      "type": "object", "additionalProperties": false,
+      "required": ["createdAt", "generator"],
+      "properties": {
+        "createdAt": { "type": "string", "format": "date-time" },
+        "generator": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "extensions": { "$ref": "#/$defs/extensions" }
+          }
+        },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "portablePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+    },
+    "workspace": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "root", "configuration"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "root": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "const": "rebind-on-import" },
+            "suggestedName": { "type": "string", "pattern": "^[^/\\\\:]*$" },
+            "extensions": { "$ref": "#/$defs/extensions" }
+          }
+        },
+        "configuration": { "$ref": "#/$defs/configuration" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "configuration": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "excludedRepositories", "aliases", "nestedCheckouts",
+        "ownershipOverrides", "ciConnections"
+      ],
+      "properties": {
+        "excludedRepositories": {
+          "type": "array", "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "extensions": { "$ref": "#/$defs/extensions" }
+            }
+          }
+        },
+        "nestedCheckouts": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["repository", "paths"],
+            "properties": {
+              "repository": { "type": "string", "minLength": 1 },
+              "paths": {
+                "type": "array", "maxItems": 4096,
+                "items": { "$ref": "#/$defs/portablePath" }
+              },
+              "extensions": { "$ref": "#/$defs/extensions" }
+            }
+          }
+        },
+        "ownershipOverrides": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["package", "repository"],
+            "properties": {
+              "package": { "type": "string", "minLength": 1 },
+              "repository": { "type": "string", "minLength": 1 },
+              "extensions": { "$ref": "#/$defs/extensions" }
+            }
+          }
+        },
+        "ciConnections": {
+          "type": "array", "maxItems": 64,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["provider", "mappings"],
+            "properties": {
+              "provider": { "$ref": "#/$defs/token" },
+              "endpoint": { "type": "string", "format": "uri", "pattern": "^https?://" },
+              "mappings": {
+                "type": "array", "maxItems": 4096,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["repository", "target"],
+                  "properties": {
+                    "repository": { "type": "string", "minLength": 1 },
+                    "target": { "type": "string", "minLength": 1 },
+                    "extensions": { "$ref": "#/$defs/extensions" }
+                  }
+                }
+              },
+              "extensions": { "$ref": "#/$defs/extensions" }
+            }
+          }
+        },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "identifier": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "$ref": "#/$defs/token" },
+        "value": { "type": "string", "minLength": 1 },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "stringMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?/[a-z0-9]+(?:[-.:][a-z0-9]+)*$"
+      },
+      "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+    },
+    "jsonValue": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "boolean" },
+        { "type": "string", "maxLength": 1048576 },
+        { "type": "integer", "minimum": -9007199254740991, "maximum": 9007199254740991 },
+        {
+          "type": "array", "maxItems": 100000,
+          "items": { "$ref": "#/$defs/jsonValue" }
+        },
+        {
+          "type": "object", "maxProperties": 100000,
+          "propertyNames": { "maxLength": 4096 },
+          "additionalProperties": { "$ref": "#/$defs/jsonValue" }
+        }
+      ]
+    },
+    "resource": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "name", "identifiers", "attributes"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "kind": { "$ref": "#/$defs/token" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "ecosystem": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "identifiers": {
+          "type": "array", "maxItems": 4096,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "attributes": { "$ref": "#/$defs/stringMap" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "confidence"],
+      "properties": {
+        "source": { "$ref": "#/$defs/portablePath" },
+        "confidence": { "$ref": "#/$defs/token" },
+        "kind": { "$ref": "#/$defs/token" },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "relationship": {
+      "type": "object", "additionalProperties": false,
+      "required": ["from", "to", "type", "attributes", "evidence"],
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/token" },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "state": { "$ref": "#/$defs/token" },
+        "attributes": { "$ref": "#/$defs/stringMap" },
+        "evidence": {
+          "type": "array", "maxItems": 4096,
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "id", "category", "severity", "status", "confidence", "title",
+        "subjects", "evidence", "attributes"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "category": { "$ref": "#/$defs/token" },
+        "severity": { "$ref": "#/$defs/token" },
+        "status": { "$ref": "#/$defs/token" },
+        "confidence": { "$ref": "#/$defs/token" },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1048576 },
+        "subjects": {
+          "type": "array", "maxItems": 4096,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence": {
+          "type": "array", "maxItems": 4096,
+          "items": { "$ref": "#/$defs/evidence" }
+        },
+        "attributes": { "$ref": "#/$defs/stringMap" },
+        "remediation": { "type": "string", "minLength": 1, "maxLength": 1048576 },
+        "extensions": { "$ref": "#/$defs/extensions" }
+      }
+    },
+    "integrity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["algorithm", "canonicalization", "scope", "digest"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "canonicalization": { "const": "JCS-RFC8785" },
+        "scope": { "const": "document-without-integrity" },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

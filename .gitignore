@@ -1,0 +1,10 @@
+/bin/
+/coverage/
+/dist/
+*.coverprofile
+*.out
+coverage.html
+*.test
+*.tmp
+.DS_Store
+Thumbs.db

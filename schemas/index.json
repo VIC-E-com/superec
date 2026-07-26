@@ -1,0 +1,12 @@
+{
+  "format": "SUPER",
+  "latestDraft": "0.1.0",
+  "schemas": [
+    {
+      "version": "0.1.0",
+      "status": "draft",
+      "path": "0.1.0/super.schema.json"
+    }
+  ]
+}
+

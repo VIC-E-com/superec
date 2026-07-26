@@ -1,0 +1,103 @@
+# SUPER
+
+SUPER (Software Unified Portable Ecosystem Record) is an open, graph-native
+system map for software architects, build platforms, security tools, and AI
+agents.
+
+It complements SPDX, CycloneDX, purl, SLSA, in-toto, SARIF, and OCI. SUPER does
+not invent another package identity system. It connects architecture intent,
+dependency evidence, ownership, build units, artifacts, environments, findings,
+and decisions into one portable map.
+
+> Project status: `0.1.0` draft. The compatibility contract is intentionally
+> pre-1.0 while conformance fixtures and real-world integrations mature.
+
+## Why SUPER
+
+```text
+source + manifests + central versions + lockfiles + policies
+                              │
+                              ▼
+                       system.super
+                              │
+          ┌───────────────────┼───────────────────┐
+          ▼                   ▼                   ▼
+       diagrams          issue analysis       build plan
+```
+
+A conforming `.super` file is:
+
+- UTF-8 JSON with a published JSON Schema;
+- portable across operating systems and runtimes;
+- graph-native and evidence-linked;
+- deterministic and SHA-256 integrity protected;
+- free of credentials and host-absolute workspace paths;
+- explicit that embedded content is untrusted data, never AI instructions;
+- usable without DepVerify or any VIC-E.com service.
+
+## Repository map
+
+```text
+.
+├── cmd/super/             Reference CLI
+├── conformance/           Cross-SDK valid and invalid fixtures
+├── docs/                  Normative specification and architecture guidance
+├── examples/              Human-readable SUPER documents
+├── schemas/               Immutable versioned JSON Schemas
+├── scripts/               Windows and POSIX verification entry points
+├── *.go                   Go reference SDK
+├── GOVERNANCE.md
+├── SECURITY.md
+└── CONTRIBUTING.md
+```
+
+## Go SDK
+
+```go
+import "vic-e.com/super"
+
+document, err := super.Parse(data)
+if err != nil {
+    // Invalid JSON, unsupported capabilities, unsafe paths, or bad integrity.
+}
+
+summary := super.Inspect(document)
+```
+
+## CLI
+
+```text
+super validate system.super
+super inspect --json system.super
+super diagram --output architecture.mmd system.super
+super canonicalize --output canonical.json system.super
+```
+
+The DepVerify integration additionally provides workspace `export` and `import`
+commands. See [docs/cli-api.md](docs/cli-api.md).
+
+Design references:
+
+- [API design principles](docs/api-design.md)
+- [Extension contract](docs/extensions.md)
+- [Ecosystem analysis and product boundary](docs/ecosystem-analysis.md)
+- [DepVerify HTTP integration](docs/http-api.md)
+
+## Build and verify
+
+```powershell
+./scripts/verify.ps1
+```
+
+```sh
+./scripts/verify.sh
+```
+
+Both run formatting checks, unit tests, race-safe static analysis where
+supported, coverage enforcement for the reference SDK, conformance fixtures,
+and CLI smoke tests.
+
+## License
+
+Apache License 2.0. The patent grant is important for a standard intended for
+broad commercial implementation. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
