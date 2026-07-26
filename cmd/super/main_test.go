@@ -115,3 +115,56 @@ func TestWriteAtomicSafetyAndFallback(t *testing.T) {
 		t.Fatal("empty output accepted")
 	}
 }
+
+func TestCLIDiagramProtectsInputAndDetectsShortWrites(t *testing.T) {
+	path := cliFixture(t)
+	original, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"diagram", "--output", path, path}, strings.NewReader(""), &stdout, &stderr); code != 1 {
+		t.Fatalf("same input/output code=%d stderr=%s", code, stderr.String())
+	}
+	after, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(original, after) {
+		t.Fatal("diagram command overwrote its SUPER input")
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := run([]string{"diagram", "--output", "-", path}, strings.NewReader(""), shortWriter{}, &stderr); code != 1 {
+		t.Fatalf("short-write code=%d stderr=%s", code, stderr.String())
+	}
+	if !strings.Contains(stderr.String(), "short write") {
+		t.Fatalf("short write diagnostic missing: %s", stderr.String())
+	}
+}
+
+func TestCLIDiagramMachineReport(t *testing.T) {
+	path := cliFixture(t)
+	output := filepath.Join(t.TempDir(), "architecture.mmd")
+	var stdout, stderr bytes.Buffer
+	code := run([]string{"diagram", "--detail", "overview", "--output", output, "--report-json", path}, strings.NewReader(""), &stdout, &stderr)
+	if code != 0 {
+		t.Fatalf("report code=%d stderr=%s", code, stderr.String())
+	}
+	for _, expected := range []string{`"reportFormat":"super-diagram-report/0"`, `"producedDetail":"overview"`, `"allFactsAccounted":true`, `"output":"`} {
+		if !strings.Contains(stdout.String(), expected) {
+			t.Fatalf("machine report missing %q: %s", expected, stdout.String())
+		}
+	}
+	stdout.Reset()
+	stderr.Reset()
+	if code := run([]string{"diagram", "--report-json", path}, strings.NewReader(""), &stdout, &stderr); code != 2 {
+		t.Fatalf("ambiguous report code=%d stderr=%s", code, stderr.String())
+	}
+}
+
+type shortWriter struct{}
+
+func (shortWriter) Write(_ []byte) (int, error) { return 0, nil }

@@ -14,6 +14,11 @@ Versioning; specification stability is separate from SDK package stability.
 - Go reference SDK, CLI, schemas, examples, and conformance suite.
 - Uniform reverse-DNS extension points with lossless round-trip rules.
 - Deterministic Mermaid `diagram` SDK/CLI projection with escaped labels.
+- Size-safe `auto`, `overview`, `standard`, and `complete` diagram detail levels
+  with explicit fallback, counted whole-graph summaries, and future-kind black
+  boxes.
+- Machine-readable `super-diagram-report/0` SDK/CLI projection metadata for
+  automation and AI agents.
 - Migration registry, stable diagnostic codes/paths, and 100% SDK statement
   coverage gate.
 - Pinned NousResearch Hermes Agent real-project example.
@@ -30,3 +35,5 @@ Versioning; specification stability is separate from SDK package stability.
 
 - PowerShell verification now writes SDK coverage to the ignored `coverage/`
   directory instead of a literal tracked `$profile` artifact.
+- Diagram output can no longer replace its SUPER input, and stdout short writes
+  now fail instead of reporting partial output as success.

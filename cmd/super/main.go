@@ -21,7 +21,7 @@ const usage = `SUPER reference CLI
 Usage:
   super validate     [--json] FILE|-
   super inspect      [--json] FILE|-
-  super diagram      [--format mermaid] [--output FILE|-] FILE|-
+  super diagram      [--format mermaid] [--detail auto|overview|standard|complete] [--output FILE|-] [--report-json] FILE|-
   super canonicalize [--output FILE|-] FILE|-
   super migrate      [--target VERSION] [--output FILE|-] FILE|-
   super version      [--json]

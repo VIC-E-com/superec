@@ -69,12 +69,19 @@ summary := super.Inspect(document)
 ```text
 super validate system.super
 super inspect --json system.super
-super diagram --output architecture.mmd system.super
+super diagram --detail auto --output architecture.mmd system.super
+super diagram --detail overview --output architecture.mmd --report-json system.super
 super canonicalize --output canonical.json system.super
 ```
 
 The DepVerify integration additionally provides workspace `export` and `import`
 commands. See [docs/cli-api.md](docs/cli-api.md).
+
+Diagram rendering is size-safe: every valid SUPER project can produce a bounded
+overview, future resource kinds remain visible as black boxes, and requested
+detail never silently degrades. Machine-readable reports tell agents and CI
+exactly what was produced. The compatible multi-page architecture-atlas model
+is defined in [docs/diagram-sets.md](docs/diagram-sets.md).
 
 Design references:
 
