@@ -1,0 +1,22 @@
+# Keep source, specifications, fixtures, and documentation deterministic across
+# Windows, macOS, and Linux checkouts.
+* text=auto
+
+*.go text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.super text eol=lf
+*.svg text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+DCO text eol=lf
+
+*.exe binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary

@@ -24,12 +24,12 @@ try {
     }
     New-Item -ItemType Directory -Path $coverageDirectory -Force | Out-Null
     $profile = Join-Path $coverageDirectory 'sdk.coverprofile'
-    go test -count=1 -covermode=atomic -coverprofile=$profile .
+    go test -count=1 -covermode=atomic "-coverprofile=$profile" .
     if ($LASTEXITCODE -ne 0) { throw 'SDK tests failed.' }
     go test -count=1 ./cmd/super ./conformance
     if ($LASTEXITCODE -ne 0) { throw 'CLI or conformance tests failed.' }
 
-    $coverageLine = go tool cover -func=$profile | Select-Object -Last 1
+    $coverageLine = go tool cover "-func=$profile" | Select-Object -Last 1
     if ($coverageLine -notmatch 'total:\s+\(statements\)\s+([0-9.]+)%') {
         throw "Could not parse coverage result: $coverageLine"
     }
@@ -42,4 +42,3 @@ try {
 finally {
     Pop-Location
 }
-

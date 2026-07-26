@@ -10,9 +10,9 @@ super migrate [--target VERSION] [--output FILE|-] [--report-json] FILE|-
 ```
 
 The current `0.1.0` registry supports an idempotent `0.1.0 → 0.1.0` validation
-and establishes the migration contract. When a later draft ships, it will
-register every supported adjacent step and add source/target conformance
-fixtures.
+and establishes the migration contract. Every later draft that supports
+migration must register each supported adjacent step and publish source and
+target conformance fixtures.
 
 `--report-json` writes a machine-readable plan and before/after digest report
 to stderr so document bytes remain clean on stdout.
@@ -38,4 +38,3 @@ Registries reject ambiguous outgoing steps, missing paths, cycles, invalid
 versions, and transformations that do not produce a valid target document.
 Released schema directories and fixtures remain immutable so migrations can
 always be tested against their original contracts.
-

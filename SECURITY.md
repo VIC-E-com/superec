@@ -2,9 +2,12 @@
 
 ## Reporting
 
-Report suspected vulnerabilities privately through the security contact
-published by VIC-E.com. Do not include real credentials, proprietary SUPER
-documents, or customer repository data in a public issue.
+Report suspected vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/VIC-E-com/super/security/advisories/new).
+If that channel is unavailable, email `contact@vic-e.com` with the subject
+`SUPER security report` and request a secure follow-up channel. Do not open a
+public issue or include real credentials, proprietary SUPER documents, or
+customer repository data in an initial report.
 
 ## Threat model
 
@@ -30,4 +33,3 @@ authorized by trusted policy.
 
 Security fixes target the latest draft SDK and the current specification line.
 Pre-1.0 drafts may require migration when a safe fix changes validation.
-

@@ -17,3 +17,14 @@ Versioning; specification stability is separate from SDK package stability.
 - Migration registry, stable diagnostic codes/paths, and 100% SDK statement
   coverage gate.
 - Pinned NousResearch Hermes Agent real-project example.
+- DCO-based contribution process, trademark policy, adopted royalty-free
+  specification patent grant, and objective conformance safeguards.
+- Pull-request checks for provenance, licensing, patent awareness, security,
+  tests, and normative contract updates.
+- Cross-platform line-ending rules for source, specifications, schemas,
+  fixtures, scripts, and documentation.
+
+### Fixed
+
+- PowerShell verification now writes SDK coverage to the ignored `coverage/`
+  directory instead of a literal tracked `$profile` artifact.
