@@ -14,9 +14,8 @@ information.
 5. Choose the correct form at
    [New issue](https://github.com/VIC-E-com/super/issues/new/choose).
 
-Do not open a public issue for a suspected vulnerability. Use
-[GitHub private vulnerability reporting](https://github.com/VIC-E-com/super/security/advisories/new)
-and follow [SECURITY.md](SECURITY.md).
+Do not open a public issue for a suspected vulnerability. Use the private email
+channel documented in [SECURITY.md](SECURITY.md).
 
 ## Choose an issue type
 

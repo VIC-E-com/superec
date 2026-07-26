@@ -2,12 +2,14 @@
 
 ## Reporting
 
-Report suspected vulnerabilities through
-[GitHub private vulnerability reporting](https://github.com/VIC-E-com/super/security/advisories/new).
-If that channel is unavailable, email `contact@vic-e.com` with the subject
-`SUPER security report` and request a secure follow-up channel. Do not open a
-public issue or include real credentials, proprietary SUPER documents, or
-customer repository data in an initial report.
+Email `contact@vic-e.com` with subject `SUPER security report` and request a
+secure follow-up channel. Do not include exploit details, real credentials,
+proprietary SUPER documents, or customer repository data in the initial email.
+Do not open a public issue.
+
+GitHub Private Vulnerability Reporting is not currently enabled for this
+repository. When it becomes available, this policy will publish and verify the
+direct reporting URL before presenting it as an active channel.
 
 ## Threat model
 

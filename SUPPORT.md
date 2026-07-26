@@ -11,7 +11,7 @@ not create a service-level agreement.
 | Feature or integration idea | [Feature request](https://github.com/VIC-E-com/super/issues/new/choose) |
 | Specification or semantic change | Normative-change issue form |
 | Contribution workflow question | GitHub issue referencing `CONTRIBUTING.md` |
-| Security vulnerability | [Private vulnerability report](https://github.com/VIC-E-com/super/security/advisories/new) |
+| Security vulnerability | [Private reporting instructions](SECURITY.md) |
 | Conduct concern | Private process in `CODE_OF_CONDUCT.md` |
 
 Follow the complete [issue submission guide](ISSUES.md). Search existing issues
