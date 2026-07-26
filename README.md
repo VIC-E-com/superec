@@ -83,6 +83,45 @@ Design references:
 - [Ecosystem analysis and product boundary](docs/ecosystem-analysis.md)
 - [DepVerify HTTP integration](docs/http-api.md)
 
+## Contributing — required reading
+
+Before committing work or opening a pull request, you **must read**
+[CONTRIBUTING.md](CONTRIBUTING.md). It explains how to become a contributor,
+register your contribution identity through DCO sign-off, choose the correct
+issue path, run required checks, and submit a reviewable change.
+
+Contributors must also follow:
+
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Fair review and appeal policy](REVIEW_POLICY.md)
+- [Governance](GOVERNANCE.md)
+- [Maintainer and reviewer progression](MAINTAINERS.md)
+- [Issue submission guide](ISSUES.md)
+- [Security reporting](SECURITY.md)
+
+There is no CLA, fee, invitation, or private registration process. External
+contributors must use DCO sign-off; cryptographic commit signing is encouraged
+but not required.
+
+## Contributing — required reading
+
+Before committing work or opening a pull request, you **must read**
+[CONTRIBUTING.md](CONTRIBUTING.md). It explains how to become a contributor,
+register your contribution identity through DCO sign-off, choose the correct
+issue path, run required checks, and submit a reviewable change.
+
+Contributors must also follow:
+
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Fair review and appeal policy](REVIEW_POLICY.md)
+- [Governance](GOVERNANCE.md)
+- [Maintainer and reviewer progression](MAINTAINERS.md)
+- [Security reporting](SECURITY.md)
+
+There is no CLA, fee, invitation, or private registration process. External
+contributors must use DCO sign-off; cryptographic commit signing is encouraged
+but not required.
+
 ## Build and verify
 
 ```powershell

@@ -1,0 +1,73 @@
+name: Normative change proposal
+description: Propose a schema, semantic, validation, canonicalization, or trust change.
+title: "proposal: "
+body:
+  - type: dropdown
+    id: change_class
+    attributes:
+      label: Change class
+      options:
+        - Additive
+        - Semantic
+        - Breaking
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Interoperability problem
+      description: Describe evidence and affected independent readers, writers, or workflows.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed normative behavior
+      description: State the behavior precisely enough for independent implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: ecosystem
+    attributes:
+      label: Existing standards and alternatives
+      description: Identify relevant standards and explain why mapping or reuse is insufficient.
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and migration
+      description: Cover schemas, readers, writers, SDKs, stored records, and migration.
+    validations:
+      required: true
+  - type: textarea
+    id: trust
+    attributes:
+      label: Security and AI trust impact
+      description: Cover untrusted input, authority, injection, paths, integrity, and resource bounds.
+    validations:
+      required: true
+  - type: textarea
+    id: conformance
+    attributes:
+      label: Conformance evidence plan
+      description: List specification, schema, valid and invalid fixtures, SDK, CLI, and independent implementation evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: patents
+    attributes:
+      label: Known patent or rights concerns
+      description: Disclose actually known essential concerns, or state that none are known. No patent search is required.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I will use the public design-record template if this proposal proceeds.
+          required: true
+        - label: I read the governance, review, patent, and contribution policies.
+          required: true

@@ -71,3 +71,27 @@ appeal concerning that interest.
 Governance decisions must identify material conflicts and the safeguards used.
 Private customer information and privileged legal advice must not be published
 to satisfy this transparency requirement.
+
+## Participation and project roles
+
+Anyone may contribute through the public process in
+[CONTRIBUTING.md](CONTRIBUTING.md). Contributor access and technical review must
+not depend on employment, membership fees, sponsorship, customer status, or use
+of VIC-E products.
+
+[MAINTAINERS.md](MAINTAINERS.md) defines contributor, reviewer, maintainer, and
+steward roles plus published eligibility, nomination, inactivity, suspension,
+removal, and restoration rules. Repository permissions must follow least
+privilege and do not create authority to bypass this governance.
+
+## Review decisions and appeals
+
+[REVIEW_POLICY.md](REVIEW_POLICY.md) defines the public acceptance criteria,
+review priority, response targets, recusals, reasoned closure, and technical or
+procedural appeal process. A maintainer decision must identify its technical or
+policy basis. No unpublished commercial or product requirement may determine a
+normative outcome.
+
+Conduct reports and conduct appeals follow the private, anti-retaliation process
+in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security disclosures follow
+[SECURITY.md](SECURITY.md).

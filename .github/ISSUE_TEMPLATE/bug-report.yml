@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible correctness, compatibility, or reliability problem.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for improving SUPER. Do not include credentials, customer data, private repository content, or unreleased vulnerability details. Report security vulnerabilities privately through GitHub Security Advisories.
+  - type: input
+    id: version
+    attributes:
+      label: SUPER version or commit
+      description: Include the SDK, CLI, and specification version where relevant.
+      placeholder: 0.1.0 or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, architecture, Go version, and invocation method.
+      placeholder: Windows 11, amd64, Go 1.25, CLI
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide exact steps and minimal synthetic input.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include sanitized errors, stable error codes, or output.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional evidence
+      description: Links, compatibility impact, or a reduced SUPER document without sensitive data.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues for the same problem.
+          required: true
+        - label: This report contains no credentials, private data, or unreleased security details.
+          required: true

@@ -23,6 +23,8 @@ Versioning; specification stability is separate from SDK package stability.
   tests, and normative contract updates.
 - Cross-platform line-ending rules for source, specifications, schemas,
   fixtures, scripts, and documentation.
+- Public contributor onboarding, issue forms, conduct rules, objective review
+  criteria, conflict recusals, appeals, and evidence-based maintainer progression.
 
 ### Fixed
 

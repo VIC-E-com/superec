@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/VIC-E-com/super/security/advisories/new
+    about: Do not disclose suspected vulnerabilities in a public issue.
+  - name: Read the contribution guide
+    url: https://github.com/VIC-E-com/super/blob/main/CONTRIBUTING.md
+    about: Learn how to register your contribution identity and open a reviewable pull request.
