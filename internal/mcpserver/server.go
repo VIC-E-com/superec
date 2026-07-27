@@ -222,15 +222,15 @@ func (server *Server) callTool(params json.RawMessage) toolResult {
 		return errorResult("invalid tools/call params")
 	}
 	switch call.Name {
-	case "super_inspect":
+	case "superec_inspect":
 		return withDocument(server, call.Arguments, inspectArgs{}, func(document *superec.Document, args inspectArgs) (any, error) {
 			return superec.Inspect(document), nil
 		})
-	case "super_validate":
+	case "superec_validate":
 		return withDocument(server, call.Arguments, validateArgs{}, func(document *superec.Document, args validateArgs) (any, error) {
 			return map[string]any{"valid": true, "digest": document.Integrity.Digest}, nil
 		})
-	case "super_query":
+	case "superec_query":
 		return withDocument(server, call.Arguments, queryArgs{}, func(document *superec.Document, args queryArgs) (any, error) {
 			return superec.Query(document, superec.QueryOptions{
 				Kind:      superec.QueryKind(args.Kind),
@@ -242,7 +242,7 @@ func (server *Server) callTool(params json.RawMessage) toolResult {
 				MaxDepth:  args.MaxDepth,
 			})
 		})
-	case "super_context":
+	case "superec_context":
 		return withDocument(server, call.Arguments, contextArgs{}, func(document *superec.Document, args contextArgs) (any, error) {
 			sections, err := contextSections(args.Sections)
 			if err != nil {
@@ -270,7 +270,7 @@ func (server *Server) callTool(params json.RawMessage) toolResult {
 			}
 			return payload, nil
 		})
-	case "super_diagram_report":
+	case "superec_diagram_report":
 		return withDocument(server, call.Arguments, diagramArgs{}, func(document *superec.Document, args diagramArgs) (any, error) {
 			result, err := superec.RenderDiagramResult(document, superec.DiagramOptions{
 				Detail:          superec.DiagramDetail(args.Detail),

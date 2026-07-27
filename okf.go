@@ -323,8 +323,8 @@ func okfFrontmatterSources(output *strings.Builder, ordered []string, ids map[st
 	}
 }
 
-func okfFrontmatterSuperSource(output *strings.Builder, plan *okfPlan, nodeID string) {
-	output.WriteString("super_source:\n")
+func okfFrontmatterSuperecSource(output *strings.Builder, plan *okfPlan, nodeID string) {
+	output.WriteString("superec_source:\n")
 	_, _ = fmt.Fprintf(output, "  format: %s\n", quoteContextString(Format+"/"+SpecVersion, contextLabelRunes))
 	_, _ = fmt.Fprintf(output, "  id: %s\n", quoteContextString(nodeID, contextIDRunes))
 	_, _ = fmt.Fprintf(output, "  digest: %s\n", quoteContextString(plan.document.Integrity.Digest, contextIDRunes))
@@ -403,7 +403,7 @@ func renderOKFResource(plan *okfPlan, resource Resource) ([]byte, int) {
 		output.WriteString("status: \"deprecated\"\n")
 	}
 	okfFrontmatterSources(&output, ordered, ids)
-	okfFrontmatterSuperSource(&output, plan, resource.ID)
+	okfFrontmatterSuperecSource(&output, plan, resource.ID)
 	output.WriteByte('\n')
 	okfBanner(&output, "superec-okf-concept", plan.document.Integrity.Digest)
 	_, _ = fmt.Fprintf(&output, "\n# %s (%s)\n\n",
@@ -474,7 +474,7 @@ func renderOKFFinding(plan *okfPlan, finding Finding) ([]byte, int) {
 	output.Grow(1024)
 	okfFrontmatterCommon(&output, plan, "finding", finding.Title, finding.Description, []string{"finding", finding.Category})
 	okfFrontmatterSources(&output, ordered, ids)
-	okfFrontmatterSuperSource(&output, plan, finding.ID)
+	okfFrontmatterSuperecSource(&output, plan, finding.ID)
 	output.WriteByte('\n')
 	okfBanner(&output, "superec-okf-concept", plan.document.Integrity.Digest)
 	_, _ = fmt.Fprintf(&output, "\n# %s (finding)\n\n", quoteContextString(finding.Title, contextLabelRunes))
@@ -541,7 +541,7 @@ func renderOKFIndexes(plan *okfPlan) []OKFFile {
 	_, _ = fmt.Fprintf(&root, "This bundle is a deterministic projection of a sealed SUPEREC document (digest %s) produced by %s. ",
 		quoteContextString(plan.document.Integrity.Digest, contextIDRunes),
 		quoteContextString(plan.producedBy, contextLabelRunes))
-	root.WriteString("Every concept carries a super_source block naming its node ID so facts stay verifiable against the record. ")
+	root.WriteString("Every concept carries a superec_source block naming its node ID so facts stay verifiable against the record. ")
 	root.WriteString("No concept carries a verified entry: the SUPEREC core model records no human confirmation facts, so every concept is honestly unverified tier.\n")
 	root.WriteString("\n## Directories\n\n")
 	for _, directory := range directories {

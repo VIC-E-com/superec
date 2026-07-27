@@ -37,7 +37,7 @@ func TestRenderDiagramIsDeterministicAndSafe(t *testing.T) {
 		"&lt;script&gt;",
 		"depends-on",
 		"finding",
-		"classDef superFinding",
+		"classDef superecFinding",
 	} {
 		if !strings.Contains(output, expected) {
 			t.Fatalf("diagram missing %q:\n%s", expected, output)
@@ -54,7 +54,7 @@ func TestRenderDiagramOptionsAndErrors(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(withoutFindings), "classDef superFinding") {
+	if strings.Contains(string(withoutFindings), "classDef superecFinding") {
 		t.Fatal("excluded findings were rendered")
 	}
 	if _, err := RenderDiagram(nil, DiagramOptions{}); err == nil {
@@ -79,7 +79,7 @@ func TestRenderDiagramUsesBlackBoxesForFutureResourceKinds(t *testing.T) {
 		t.Fatal(err)
 	}
 	output := string(diagram)
-	for _, expected := range []string{"classDef superBlackBox", "superBlackBox", "future-agent-runtime", "&#124;", "&#91;"} {
+	for _, expected := range []string{"classDef superecBlackBox", "superecBlackBox", "future-agent-runtime", "&#124;", "&#91;"} {
 		if !strings.Contains(output, expected) {
 			t.Fatalf("future resource fallback missing %q:\n%s", expected, output)
 		}
@@ -158,7 +158,7 @@ func TestRenderDiagramBudgetAndOverviewFallbackBranches(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(overview), "superFinding") || !strings.Contains(string(overview), "superBlackBox") {
+	if strings.Contains(string(overview), "superecFinding") || !strings.Contains(string(overview), "superecBlackBox") {
 		t.Fatalf("overview fallback contract changed:\n%s", overview)
 	}
 }
@@ -210,7 +210,7 @@ func TestDiagramCompleteDetailAndOverviewFindingGroups(t *testing.T) {
 		t.Fatal(err)
 	}
 	output := string(diagram)
-	for _, expected := range []string{"high · 1 findings", "medium · 1 findings", "class sf0,sf1 superFinding"} {
+	for _, expected := range []string{"high · 1 findings", "medium · 1 findings", "class sf0,sf1 superecFinding"} {
 		if !strings.Contains(output, expected) {
 			t.Fatalf("grouped finding projection missing %q:\n%s", expected, output)
 		}

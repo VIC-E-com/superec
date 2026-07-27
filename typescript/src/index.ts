@@ -51,7 +51,7 @@ export type {
   Resource,
   Semantics,
   Summary,
-  SuperDocument,
+  SuperecDocument,
   Workspace,
   WorkspaceRoot,
 } from "./document.js";

@@ -43,7 +43,7 @@ A conforming `.superec` file is:
 
 ```text
 .
-├── cmd/superec/             Reference CLI (11 commands)
+├── cmd/superec/             Reference CLI (12 commands)
 ├── conformance/           Manifest-driven valid and invalid fixtures
 ├── docs/                  Specification, drafts, and architecture guidance
 │   └── assets/            SUPEREC icon and documentation media

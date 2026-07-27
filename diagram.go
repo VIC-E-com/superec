@@ -287,7 +287,7 @@ func renderDetailedFindings(output *bytes.Buffer, source []Finding, nodeIDs map[
 		}
 	}
 	if len(findings) > 0 {
-		output.WriteString("  classDef superFinding fill:#fff4e5,stroke:#b45309,color:#451a03\n")
+		output.WriteString("  classDef superecFinding fill:#fff4e5,stroke:#b45309,color:#451a03\n")
 		output.WriteString("  class ")
 		for index := range findings {
 			if index > 0 {
@@ -295,7 +295,7 @@ func renderDetailedFindings(output *bytes.Buffer, source []Finding, nodeIDs map[
 			}
 			_, _ = fmt.Fprintf(output, "f%d", index)
 		}
-		output.WriteString(" superFinding\n")
+		output.WriteString(" superecFinding\n")
 	}
 }
 
@@ -377,8 +377,8 @@ func renderMermaidOverview(document *Document, requested DiagramDetail, reason s
 		renderOverviewFindings(&output, document.Findings, resourceGroup, groupIDs)
 	}
 	if reason != "" && reason != "requested overview" {
-		output.WriteString("  superContinuation[[\"Black box · complete detail remains in canonical SUPEREC record\"]]\n")
-		blackBoxes = append(blackBoxes, "superContinuation")
+		output.WriteString("  superecContinuation[[\"Black box · complete detail remains in canonical SUPEREC record\"]]\n")
+		blackBoxes = append(blackBoxes, "superecContinuation")
 	}
 	if len(blackBoxes) > 0 {
 		writeBlackBoxClass(&output, blackBoxes)
@@ -428,7 +428,7 @@ func renderOverviewFindings(output *bytes.Buffer, findings []Finding, resourceGr
 		_, _ = fmt.Fprintf(output, "  %s -. \"affects · %d\" .-> %s\n", findingIDs[edge.from], affectedCounts[edge], groupIDs[edge.to])
 	}
 	if len(severities) > 0 {
-		output.WriteString("  classDef superFinding fill:#fff4e5,stroke:#b45309,color:#451a03\n")
+		output.WriteString("  classDef superecFinding fill:#fff4e5,stroke:#b45309,color:#451a03\n")
 		output.WriteString("  class ")
 		for index, severity := range severities {
 			if index > 0 {
@@ -436,7 +436,7 @@ func renderOverviewFindings(output *bytes.Buffer, findings []Finding, resourceGr
 			}
 			output.WriteString(findingIDs[severity])
 		}
-		output.WriteString(" superFinding\n")
+		output.WriteString(" superecFinding\n")
 	}
 }
 
@@ -457,10 +457,10 @@ func includedFindingCount(document *Document, include bool) int {
 }
 
 func writeBlackBoxClass(output *bytes.Buffer, nodeIDs []string) {
-	output.WriteString("  classDef superBlackBox fill:#111827,stroke:#94a3b8,color:#f8fafc,stroke-width:2px\n")
+	output.WriteString("  classDef superecBlackBox fill:#111827,stroke:#94a3b8,color:#f8fafc,stroke-width:2px\n")
 	output.WriteString("  class ")
 	output.WriteString(strings.Join(nodeIDs, ","))
-	output.WriteString(" superBlackBox\n")
+	output.WriteString(" superecBlackBox\n")
 }
 
 func isCoreResourceKind(kind string) bool {

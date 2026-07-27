@@ -138,7 +138,7 @@ export interface Integrity {
   digest: string;
 }
 
-export interface SuperDocument {
+export interface SuperecDocument {
   format: string;
   specVersion: string;
   profile: string;

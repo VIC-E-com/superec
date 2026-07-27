@@ -16,7 +16,7 @@ an additive absorption path, and the parts that must never change are named.
 | `superec.ai/claim` | AI assertions as visible, killable payloads, separate from the evidence graph | Agent output that survives the chat transcript, auditable and challengeable |
 | `superec.ai/provenance` | Producer disclosure: agent, autonomy, review state, containment | Graduated trust in machine-written documents |
 | `superec.ai/stewardship` | Caution-only sensitivity annotations; monotonic, token-only | Agents discovering where extra care is warranted, without documents ever granting authority |
-| `superec export okf` | Deterministic OKF v0.2 bundles with `super_source` back-pointers | Google's agent-knowledge ecosystem reads the record without a SUPEREC SDK |
+| `superec export okf` | Deterministic OKF v0.2 bundles with `superec_source` back-pointers | Google's agent-knowledge ecosystem reads the record without a SUPEREC SDK |
 | `.superec-index/` | Digest-pinned embedding sidecars; fail-closed staleness | Semantic retrieval keyed to citable node IDs |
 
 Every machine output is a versioned format token (`…/0`), so any surface can

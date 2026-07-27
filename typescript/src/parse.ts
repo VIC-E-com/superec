@@ -2,7 +2,7 @@ import { digest } from "./digest.js";
 import { validationError } from "./errors.js";
 import { rejectDuplicateMembers } from "./scanner.js";
 import { validate } from "./validate.js";
-import type { SuperDocument } from "./document.js";
+import type { SuperecDocument } from "./document.js";
 import { MaxDocumentBytes } from "./constants.js";
 
 /**
@@ -11,7 +11,7 @@ import { MaxDocumentBytes } from "./constants.js";
  * verification. Accepts UTF-8 text or bytes; never accepts objects, so a
  * caller cannot smuggle an unverified structure past the digest check.
  */
-export function parse(data: string | Uint8Array): SuperDocument {
+export function parse(data: string | Uint8Array): SuperecDocument {
   let text: string;
   if (typeof data === "string") {
     if (data.length > MaxDocumentBytes) {

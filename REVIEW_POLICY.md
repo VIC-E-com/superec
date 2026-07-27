@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This policy makes review predictable and fair while protecting SUPER’s
+This policy makes review predictable and fair while protecting SUPEREC’s
 interoperability, security, and long-term maintainability. It applies to issues,
 design records, pull requests, and project decisions.
 
@@ -41,7 +41,7 @@ prevents disclosure.
 
 A contribution may be accepted when it:
 
-- fits SUPER’s documented scope and architecture;
+- fits SUPEREC’s documented scope and architecture;
 - improves or preserves cross-platform, cross-vendor interoperability;
 - is correct, secure, bounded, deterministic where required, and maintainable;
 - preserves compatibility or includes the required versioning and migration;

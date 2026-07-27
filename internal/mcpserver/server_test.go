@@ -216,16 +216,16 @@ func TestToolCalls(t *testing.T) {
 	path := mcpFixture(t)
 	server := newTestServer(t, path)
 	responses := runSession(t, server, []string{
-		callRequest(1, "super_inspect", map[string]any{"file": path}),
-		callRequest(2, "super_validate", map[string]any{"file": path}),
-		callRequest(3, "super_query", map[string]any{"file": path, "kind": "node", "id": "superec:service:a"}),
-		callRequest(4, "super_query", map[string]any{
+		callRequest(1, "superec_inspect", map[string]any{"file": path}),
+		callRequest(2, "superec_validate", map[string]any{"file": path}),
+		callRequest(3, "superec_query", map[string]any{"file": path, "kind": "node", "id": "superec:service:a"}),
+		callRequest(4, "superec_query", map[string]any{
 			"file": path, "kind": "blast-radius", "from": "superec:service:b",
 			"states": []string{"resolved"}, "maxDepth": 2,
 		}),
-		callRequest(5, "super_context", map[string]any{"file": path}),
-		callRequest(6, "super_context", map[string]any{"file": path, "format": "json", "sections": []string{"findings"}}),
-		callRequest(7, "super_diagram_report", map[string]any{"file": path, "detail": "overview"}),
+		callRequest(5, "superec_context", map[string]any{"file": path}),
+		callRequest(6, "superec_context", map[string]any{"file": path, "format": "json", "sections": []string{"findings"}}),
+		callRequest(7, "superec_diagram_report", map[string]any{"file": path, "detail": "overview"}),
 	})
 	if len(responses) != 7 {
 		t.Fatalf("responses = %d", len(responses))
@@ -269,17 +269,17 @@ func TestToolCallErrors(t *testing.T) {
 	}
 	server := newTestServer(t, path)
 	responses := runSession(t, server, []string{
-		callRequest(1, "super_inspect", map[string]any{"file": other}),
-		callRequest(2, "super_inspect", map[string]any{}),
-		callRequest(3, "super_inspect", map[string]any{"file": path, "extra": true}),
-		callRequest(4, "super_inspect", map[string]any{"file": other}),
-		callRequest(5, "super_query", map[string]any{"file": path, "kind": "frobnicate"}),
-		callRequest(6, "super_context", map[string]any{"file": path, "sections": []string{"graph"}}),
-		callRequest(7, "super_context", map[string]any{"file": path, "budgetBytes": 10}),
-		callRequest(8, "super_diagram_report", map[string]any{"file": path, "detail": "graphviz"}),
+		callRequest(1, "superec_inspect", map[string]any{"file": other}),
+		callRequest(2, "superec_inspect", map[string]any{}),
+		callRequest(3, "superec_inspect", map[string]any{"file": path, "extra": true}),
+		callRequest(4, "superec_inspect", map[string]any{"file": other}),
+		callRequest(5, "superec_query", map[string]any{"file": path, "kind": "frobnicate"}),
+		callRequest(6, "superec_context", map[string]any{"file": path, "sections": []string{"graph"}}),
+		callRequest(7, "superec_context", map[string]any{"file": path, "budgetBytes": 10}),
+		callRequest(8, "superec_diagram_report", map[string]any{"file": path, "detail": "graphviz"}),
 		callRequest(9, "nope_tool", map[string]any{"file": path}),
-		callRequest(10, "super_validate", map[string]any{"file": other}),
-		`{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"super_inspect"}}`,
+		callRequest(10, "superec_validate", map[string]any{"file": other}),
+		`{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"superec_inspect"}}`,
 		`{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"arguments":{}}}`,
 		`{"jsonrpc":"2.0","id":13,"method":"tools/call","params":"broken"}`,
 	})
@@ -317,7 +317,7 @@ func TestToolCallErrors(t *testing.T) {
 	}
 	badServer := newTestServer(t, bad)
 	badResponses := runSession(t, badServer, []string{
-		callRequest(1, "super_validate", map[string]any{"file": bad}),
+		callRequest(1, "superec_validate", map[string]any{"file": bad}),
 	})
 	if badResponses[0]["result"].(map[string]any)["isError"] != true {
 		t.Fatalf("invalid document not an error: %#v", badResponses[0])

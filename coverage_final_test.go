@@ -62,7 +62,7 @@ func TestDiagramExercisesEveryStableOrderingKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(diagram), "class f0,f1 superFinding") {
+	if !strings.Contains(string(diagram), "class f0,f1 superecFinding") {
 		t.Fatalf("multiple finding style is missing:\n%s", diagram)
 	}
 }

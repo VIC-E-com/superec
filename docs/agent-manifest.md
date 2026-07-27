@@ -26,7 +26,6 @@ For each run it:
     cli-source: download
     superec-version: "0.1.0"
     release-repository: VIC-E-com/superec
-    superec-sha256: "0123…"        # strict pin; or omit to verify against SHA256SUMS
     golang-root: .
     base-file: manifest.superec
     fail-on-findings: "false"

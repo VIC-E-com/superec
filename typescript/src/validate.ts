@@ -1,5 +1,5 @@
 import { validationError } from "./errors.js";
-import type { SuperDocument } from "./document.js";
+import type { SuperecDocument } from "./document.js";
 import {
   AIAssuranceCapability,
   BuildCapability,
@@ -622,7 +622,7 @@ function validateIntegrity(value: unknown): void {
  * sizes, and integrity shape. Returns the same value, typed. Throws
  * ValidationError with a stable code and path on the first violation.
  */
-export function validate(value: unknown): SuperDocument {
+export function validate(value: unknown): SuperecDocument {
   const document = asRecord("", value);
   rejectUnknownMembers("", document, [
     "format",
@@ -710,5 +710,5 @@ export function validate(value: unknown): SuperDocument {
   });
   validateExtensions("extensions", optional(document, "extensions"));
   validateIntegrity(document.integrity);
-  return document as unknown as SuperDocument;
+  return document as unknown as SuperecDocument;
 }

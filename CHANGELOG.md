@@ -51,8 +51,8 @@ Versioning; specification stability is separate from SDK package stability.
   `identicalDigests`, per-section counts, and a flat stable-token event
   stream for CI gates; exit code stays 0 for every successful diff.
 - Read-only `mcp` command: a Model Context Protocol stdio server exposing
-  `super_inspect`, `super_validate`, `super_query`, `super_context`, and
-  `super_diagram_report` over an explicit startup allowlist, with strict
+  `superec_inspect`, `superec_validate`, `superec_query`, `superec_context`, and
+  `superec_diagram_report` over an explicit startup allowlist, with strict
   argument decoding, bounded messages, and a `contentTrust` envelope on
   every tool result so agents get typed, verifiable graph access with no
   SDK integration.
@@ -84,7 +84,7 @@ Versioning; specification stability is separate from SDK package stability.
   bundles (one markdown concept per resource and finding, per-kind and root
   `index.md`, reserved `log.md`) with evidence-derived `sources`,
   metadata-derived `generated`, supersession-derived `status`, a verifiable
-  `super_source` block on every concept, quoted/sanitized untrusted strings
+  `superec_source` block on every concept, quoted/sanitized untrusted strings
   with bracket-neutralized link text, bounded source lists with explicit
   elision counts, and a strict never-emit-`verified` honesty rule; the CLI
   writes atomically into a new or empty directory only.
@@ -142,10 +142,13 @@ Versioning; specification stability is separate from SDK package stability.
 
 ### Changed
 
+- Completed the pre-publication SUPEREC identity cleanup across public SDK types,
+  MCP tool names, OKF provenance keys, Mermaid class names, documentation, and
+  repository attributes. No legacy aliases or compatibility routes are retained.
+
 - The project is named **SUPEREC** (Software Unified Portable Ecosystem
   RECord). The name is a coined, globally unique string chosen so the mark
-  can actually be owned: registrable, searchable, and free of the `super()`
-  language-keyword collision. Everything inherits it in one pre-publication
+  can actually be owned: registrable, searchable, and free from collisions with ubiquitous language keywords and framework APIs. Everything inherits it in one pre-publication
   change — format constant `"SUPEREC"`, media type
   `application/vnd.superec+json`, file extension `.superec`, capability
   tokens (`superec.core/0`, …), resource-ID convention (`superec:kind:hex`),

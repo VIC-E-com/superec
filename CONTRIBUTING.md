@@ -71,7 +71,7 @@ generated output, or unrelated refactoring into a behavioral change.
 Add or update a failing test or conformance fixture before changing behavior.
 Normative behavior requires both valid and invalid evidence where applicable.
 
-SUPER’s public quality gates are:
+SUPEREC’s public quality gates are:
 
 - Go source formatted with `gofmt`;
 - `go vet ./...` succeeds;

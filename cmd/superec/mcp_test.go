@@ -13,7 +13,7 @@ func TestCLIMCPHappyPath(t *testing.T) {
 	path := cliFixture(t)
 	call, err := json.Marshal(map[string]any{
 		"jsonrpc": "2.0", "id": 2, "method": "tools/call",
-		"params": map[string]any{"name": "super_inspect", "arguments": map[string]any{"file": path}},
+		"params": map[string]any{"name": "superec_inspect", "arguments": map[string]any{"file": path}},
 	})
 	if err != nil {
 		t.Fatal(err)

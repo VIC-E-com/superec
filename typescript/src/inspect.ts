@@ -1,4 +1,4 @@
-import type { Summary, SuperDocument } from "./document.js";
+import type { Summary, SuperecDocument } from "./document.js";
 
 // Parsed JSON may carry null collections (Go's zero-value decoding contract);
 // summaries count them as empty, mirroring the Go SDK's len(nil) semantics.
@@ -7,7 +7,7 @@ function count(collection: unknown[] | null): number {
 }
 
 /** Returns a safe summary of a validated document; never throws on one. */
-export function inspect(document: SuperDocument | null | undefined): Summary {
+export function inspect(document: SuperecDocument | null | undefined): Summary {
   if (document === null || document === undefined) {
     return { valid: false } as Summary;
   }

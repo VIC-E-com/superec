@@ -60,7 +60,7 @@ func toolDefinitions() []toolDefinition {
 	file := fileProperty("Path of an allowlisted SUPEREC document")
 	return []toolDefinition{
 		{
-			Name: "super_inspect",
+			Name: "superec_inspect",
 			Description: "Validate an allowlisted SUPEREC document and return its safe summary: profile, " +
 				"capabilities, generator, workspace, graph counts, and integrity digest.",
 			InputSchema: map[string]any{
@@ -69,7 +69,7 @@ func toolDefinitions() []toolDefinition {
 			},
 		},
 		{
-			Name: "super_validate",
+			Name: "superec_validate",
 			Description: "Validate an allowlisted SUPEREC document end to end: size, UTF-8, envelope, " +
 				"capabilities, trust semantics, graph referential integrity, paths, extensions, and canonical digest.",
 			InputSchema: map[string]any{
@@ -78,7 +78,7 @@ func toolDefinitions() []toolDefinition {
 			},
 		},
 		{
-			Name: "super_query",
+			Name: "superec_query",
 			Description: "Run a read-only graph primitive over an allowlisted SUPEREC document. " +
 				"blast-radius lists what the origin breaks; governs follows governed-by/owns/constrains; " +
 				"owners follows owns/contains to actor/repository endpoints; path finds a shortest directed " +
@@ -103,7 +103,7 @@ func toolDefinitions() []toolDefinition {
 			},
 		},
 		{
-			Name: "super_context",
+			Name: "superec_context",
 			Description: "Render a deterministic, size-bounded superec-context-pack/0 for an LLM context " +
 				"window from an allowlisted SUPEREC document. Markdown packs quote every document string; " +
 				"JSON packs place document strings in dedicated untrusted fields. Budget elision is always " +
@@ -125,7 +125,7 @@ func toolDefinitions() []toolDefinition {
 			},
 		},
 		{
-			Name: "super_diagram_report",
+			Name: "superec_diagram_report",
 			Description: "Render an allowlisted SUPEREC document's deterministic Mermaid projection and " +
 				"return its superec-diagram-report/0 metadata: requested vs produced detail, counts, " +
 				"fallback reason, and source digest.",

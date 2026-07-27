@@ -149,7 +149,7 @@ func TestRenderOKFResourceAndFindingConcepts(t *testing.T) {
 		"generated:\n  by: \"OKF tests/0.1.0\"\n  at: \"2026-07-27T10:00:00Z\"",
 		"resource: \"pkg:generic/alpha@1.0.0\"",
 		"sources:\n  - id: \"src-1\"\n    resource: \"services/alpha.yaml\"",
-		"super_source:\n  format: \"SUPEREC/0.1.0\"\n  id: \"superec:service:alpha\"\n  digest: \"" + document.Integrity.Digest + "\"",
+		"superec_source:\n  format: \"SUPEREC/0.1.0\"\n  id: \"superec:service:alpha\"\n  digest: \"" + document.Integrity.Digest + "\"",
 		"superec-okf-concept | source: " + document.Integrity.Digest,
 		"# \"Alpha\" (\"service\")",
 		"- SUPEREC ID: \"superec:service:alpha\"",

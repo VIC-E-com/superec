@@ -299,7 +299,7 @@ are:
   derives from document metadata and `sources` from edge/finding evidence. No
   concept ever carries an OKF `verified` entry: the SUPEREC core model records
   no human confirmation facts, so concepts are honestly unverified tier.
-- **Verifiable back to the record.** Every concept carries a `super_source`
+- **Verifiable back to the record.** Every concept carries a `superec_source`
   frontmatter block with the node ID and source document digest.
 - **Untrusted data stays quoted.** Every document string is sanitized,
   quoted, and bannered exactly like context packs; markdown link text is
@@ -325,11 +325,11 @@ integration.
 
 | Tool | Contract |
 |---|---|
-| `super_inspect` | Validate an allowlisted document and return its safe summary. |
-| `super_validate` | Full validation including canonical digest; returns `valid` and `digest`. |
-| `super_query` | All five graph primitives with filters; returns `superec-query-report/0`. |
-| `super_context` | Markdown or JSON context pack with its `superec-context-report/0`. |
-| `super_diagram_report` | Diagram projection metadata (`superec-diagram-report/0`). |
+| `superec_inspect` | Validate an allowlisted document and return its safe summary. |
+| `superec_validate` | Full validation including canonical digest; returns `valid` and `digest`. |
+| `superec_query` | All five graph primitives with filters; returns `superec-query-report/0`. |
+| `superec_context` | Markdown or JSON context pack with its `superec-context-report/0`. |
+| `superec_diagram_report` | Diagram projection metadata (`superec-diagram-report/0`). |
 
 Server rules:
 
@@ -435,9 +435,10 @@ DepVerify adds:
 ```text
 depverify superec export --output FILE [--workspace NAME_OR_ID] [--inventory]
 depverify superec import --input FILE --root DIRECTORY [--name NAME]
-depverify superec validate FILE [--json]
-depverify superec inspect FILE [--json]
-depverify superec diagram [--output FILE|-] [--exclude-findings] FILE|-
+depverify superec validate [--json] FILE|-
+depverify superec inspect [--json] FILE|-
+depverify superec diagram [--format mermaid] [--detail auto|overview|standard|complete]
+                         [--output FILE|-] [--exclude-findings] [--report-json] FILE|-
 ```
 
 Its HTTP API exports and imports workspaces and exposes validation. Product

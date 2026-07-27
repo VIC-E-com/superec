@@ -47,7 +47,7 @@ deterministic as every other bundle byte.
 | `generated.at` | `metadata.createdAt` — never a wall clock, so projection stays deterministic |
 | `status` | `"deprecated"` only when another resource `supersedes` this one; absent otherwise |
 | `sources` | unique evidence paths from incident relationships (resources) or the finding's own evidence, sorted, with deterministic `src-N` IDs |
-| `super_source` | `format` (`SUPEREC/<specVersion>`), node `id`, and the sealed document `digest` |
+| `superec_source` | `format` (`SUPEREC/<specVersion>`), node `id`, and the sealed document `digest` |
 
 **`verified` is never emitted.** OKF derives trust tiers from `verified`
 entries, and the SUPEREC core model records no human confirmation facts.

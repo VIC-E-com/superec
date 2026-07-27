@@ -172,7 +172,7 @@ not an official project release must:
 6. use SUPEREC only to describe origin or compatibility.
 
 A fork may say “derived from the SUPEREC reference implementation” when true.
-It may not call itself “SUPER” without written permission.
+It may not call itself “SUPEREC” without written permission.
 
 ## 9. Conformance and certification marks
 
