@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (must match VERSION), e.g. 0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Resolve release version
+        id: release
+        shell: sh
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            version="${{ inputs.version }}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+          case "$version" in
+            ''|*[!0-9A-Za-z.-]*) echo "Invalid release version: $version" >&2; exit 2 ;;
+          esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Verify release surfaces
+        run: |
+          ./scripts/check-version.sh "${{ steps.release.outputs.version }}"
+          ./scripts/verify.sh
+
+      - name: Test TypeScript SDK
+        working-directory: typescript
+        run: npm ci && npm test
+
+      - name: Build release matrix
+        env:
+          SKIP_VERIFY: "1"
+        run: ./scripts/build.sh
+
+      - name: Publish GitHub Release
+        shell: sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          version="${{ steps.release.outputs.version }}"
+          tag="v$version"
+          flags=""
+          case "$version" in *-*) flags="--prerelease" ;; esac
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/"$version"/* --clobber
+          else
+            # shellcheck disable=SC2086
+            gh release create "$tag" dist/"$version"/* \
+              --title "SUPER $version" \
+              --notes "SUPER $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Binaries carry SHA256SUMS for verification." \
+              $flags
+          fi

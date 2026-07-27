@@ -93,6 +93,11 @@ runs:
               exit 2
             fi
             os=$(uname -s | tr '[:upper:]' '[:lower:]')
+            case "$os" in
+              linux|darwin) ;;
+              mingw*|msys*|cygwin*) os=windows ;;
+              *) echo "::error::unsupported runner OS: $os" >&2; exit 2 ;;
+            esac
             arch=$(uname -m)
             case "$arch" in
               x86_64|amd64) arch=amd64 ;;
@@ -100,6 +105,9 @@ runs:
               *) echo "::error::unsupported runner architecture: $arch" >&2; exit 2 ;;
             esac
             asset="super-${{ inputs.super-version }}-${os}-${arch}"
+            if [ "$os" = windows ]; then
+              asset="$asset.exe"
+            fi
             base="https://github.com/${{ inputs.release-repository }}/releases/download/v${{ inputs.super-version }}"
             curl -fsSL "$base/$asset" -o "$BIN/super"
             if [ -n "${{ inputs.super-sha256 }}" ]; then

@@ -2,6 +2,7 @@
 param(
     [string]$Version,
     [string]$OutputDirectory,
+    [string]$BuildMetadata,
     [switch]$SkipVerify
 )
 
@@ -14,6 +15,15 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
 }
 if ($Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$') {
     throw "Version '$Version' is not valid Semantic Versioning."
+}
+# Build metadata (SemVer §10) makes every build unique without touching the
+# release version: 0.1.0+ci.42 is still precedence-equal to 0.1.0.
+$BuildVersion = $Version
+if (-not [string]::IsNullOrWhiteSpace($BuildMetadata)) {
+    if ($BuildMetadata -notmatch '^[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*$') {
+        throw "Build metadata '$BuildMetadata' is not valid SemVer build metadata."
+    }
+    $BuildVersion = "$Version+$BuildMetadata"
 }
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     $OutputDirectory = Join-Path $repositoryRoot "dist\$Version"
@@ -52,11 +62,11 @@ try {
         foreach ($target in $targets) {
             $env:GOOS = $target.OS
             $env:GOARCH = $target.Arch
-            $filename = "super-$Version-$($target.OS)-$($target.Arch)$($target.Suffix)"
+            $filename = "super-$BuildVersion-$($target.OS)-$($target.Arch)$($target.Suffix)"
             $destination = Join-Path $resolvedOutput $filename
             Write-Host "Building $filename"
             go build -trimpath -buildvcs=false `
-                -ldflags "-s -w -X main.version=$Version" `
+                -ldflags "-s -w -X main.version=$BuildVersion" `
                 -o $destination ./cmd/super
             if ($LASTEXITCODE -ne 0) {
                 throw "Go build failed for $($target.OS)/$($target.Arch)."
@@ -77,7 +87,7 @@ try {
         }
     $checksumPath = Join-Path $resolvedOutput 'SHA256SUMS'
     [IO.File]::WriteAllLines($checksumPath, $checksums, [Text.UTF8Encoding]::new($false))
-    Write-Host "SUPER $Version artifacts: $resolvedOutput"
+    Write-Host "SUPER $BuildVersion artifacts: $resolvedOutput"
 }
 finally {
     Pop-Location

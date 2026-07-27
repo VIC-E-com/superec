@@ -76,6 +76,7 @@ jobs:
         shell: sh
         env:
           SKIP_VERIFY: "1"
+          BUILD_METADATA: ci.${{ github.run_number }}
         run: ./scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
