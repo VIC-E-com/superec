@@ -134,8 +134,9 @@ func main() {
 	write(filepath.Join(root, "conformance", "valid", "edge-identity.super"), edgeData)
 	entries = append(entries, manifestEntry{File: "valid/edge-identity.super", Expect: "valid"})
 
-	// AI extensions fixture: super.ai/provenance at document level and
-	// super.ai/claim on a resource, proving registered payloads validate.
+	// AI extensions fixture: super.ai/provenance at document level,
+	// super.ai/claim and super.ai/stewardship on resources, proving
+	// registered payloads validate.
 	aiDocument, err := super.NewWorkspaceDocument(super.WorkspaceInput{
 		Name: "AI extensions fixture", SuggestedRootName: "ai-extensions",
 	}, fixtureGraph(nil), super.BuildOptions{
@@ -155,7 +156,8 @@ func main() {
 	}
 	packageID := super.StableID("package", "nuget", "Serilog", "4.2.0")
 	for index := range aiDocument.Resources {
-		if aiDocument.Resources[index].ID == packageID {
+		switch aiDocument.Resources[index].ID {
+		case packageID:
 			aiDocument.Resources[index].Extensions = super.Extensions{
 				"super.ai/claim": json.RawMessage(`{
   "schema": "super.ai/claim/0",
@@ -165,6 +167,14 @@ func main() {
     "evidence": ["Versions.props"],
     "reportedBy": "super-ai-review 1.2.0"
   }]
+}`),
+			}
+		case super.StableID("repository", "", "gateway", ""):
+			aiDocument.Resources[index].Extensions = super.Extensions{
+				"super.ai/stewardship": json.RawMessage(`{
+  "schema": "super.ai/stewardship/0",
+  "sensitivity": "high",
+  "cautions": ["dependency-changes-require-review", "release-pipeline-root"]
 }`),
 			}
 		}

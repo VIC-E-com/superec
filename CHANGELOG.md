@@ -90,6 +90,16 @@ Versioning; specification stability is separate from SDK package stability.
   writes atomically into a new or empty directory only.
 - Machine-readable `super-okf-report/0` with concept/index/file/byte counts,
   evidence-elision accounting, source digest, and producer actor.
+- Registered `super.ai/stewardship` extension convention: caution-only,
+  monotonic action-sensitivity annotations for AI agents (inert tokens only —
+  imperative prose is unrepresentable by schema; consumers can never gain
+  authority from any value), with payload schema and validated fixture.
+- Derived index sidecar contract (`super-index/0`, docs/super-index.md):
+  deterministic `super index plan` entry lists with RFC 8785 per-resource
+  content hashes, and `super index verify` freshness checking (source digest,
+  entry hashes, payload file digests) that fails closed on staleness while
+  keeping vectors out of documents; pure SDK surface `BuildIndexPlan`,
+  `ResourceContentHash`, `ParseIndexManifest`, `VerifyIndexManifest`.
 
 ### Changed
 

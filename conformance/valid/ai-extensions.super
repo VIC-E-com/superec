@@ -84,7 +84,17 @@
       "kind": "repository",
       "name": "gateway",
       "identifiers": [],
-      "attributes": {}
+      "attributes": {},
+      "extensions": {
+        "super.ai/stewardship": {
+          "schema": "super.ai/stewardship/0",
+          "sensitivity": "high",
+          "cautions": [
+            "dependency-changes-require-review",
+            "release-pipeline-root"
+          ]
+        }
+      }
     }
   ],
   "relationships": [
@@ -182,6 +192,6 @@
     "algorithm": "sha256",
     "canonicalization": "JCS-RFC8785",
     "scope": "document-without-integrity",
-    "digest": "sha256:b471b955a369401a2c81d8880ec77e1757373cf1b6ba01330347142b90720e23"
+    "digest": "sha256:fa3208a01d7ef3eb470f955885d7f2c1f8222907d7d0cd62c4b777edc5173516"
   }
 }

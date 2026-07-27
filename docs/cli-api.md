@@ -266,6 +266,23 @@ Server rules:
   like the HTTP API: never required for conformance, and it grants no
   authority.
 
+### Index
+
+```text
+super index plan [--output FILE|-] FILE|-
+super index verify --manifest FILE [--json] FILE|-
+```
+
+The derived index sidecar contract ([docs/super-index.md](super-index.md)):
+`plan` emits the deterministic `super-index-plan/0` entry list (resource IDs
+with RFC 8785 content hashes, pinned to the source digest) that external
+embedding or search index builders consume; `verify` checks a sidecar
+`super-index/0` manifest against the document — source digest, per-entry
+content hashes, and payload file digests — and exits `1` unless the index is
+fresh. Staleness always fails closed; partial coverage is reported but valid.
+Vectors never enter `.super` documents, and the SDK surface
+(`BuildIndexPlan`, `ResourceContentHash`, `VerifyIndexManifest`) stays pure.
+
 ### Version
 
 ```text

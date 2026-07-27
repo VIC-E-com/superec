@@ -32,6 +32,8 @@ Usage:
   super export       golang --root DIR [--name NAME] [--output FILE|-]
   super export       okf --output DIR [--report-json] FILE|-
   super mcp          --allow FILE [--allow FILE ...]
+  super index        plan [--output FILE|-] FILE|-
+  super index        verify --manifest FILE [--json] FILE|-
   super canonicalize [--output FILE|-] FILE|-
   super migrate      [--target VERSION] [--output FILE|-] FILE|-
   super version      [--json]
@@ -75,6 +77,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) (exitCode int
 		return runExport(args[1:], stdin, stdout, stderr)
 	case "mcp":
 		return runMCP(args[1:], stdin, stdout, stderr)
+	case "index":
+		return runIndex(args[1:], stdin, stdout, stderr)
 	case "canonicalize":
 		return runCanonicalize(args[1:], stdin, stdout, stderr)
 	case "migrate":

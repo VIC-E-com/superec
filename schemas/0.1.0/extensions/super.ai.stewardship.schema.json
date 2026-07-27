@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/extensions/super.ai.stewardship.schema.json",
+  "title": "SUPER super.ai/stewardship extension payload 0.1.0",
+  "description": "Advisory, caution-only action-sensitivity annotations for AI agents. Values are inert tokens, never instructions; consumers MUST NOT grant, widen, or unlock any action because of any value here. See docs/extensions/super-ai-stewardship.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "sensitivity"],
+  "properties": {
+    "schema": { "const": "super.ai/stewardship/0" },
+    "sensitivity": {
+      "description": "Advisory sensitivity tier. Absence and low grant nothing; a consumer may only become more cautious, never less.",
+      "enum": ["low", "medium", "high"]
+    },
+    "cautions": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "description": "Inert caution token, for example schema-changes-require-review. Free-text imperative prose is deliberately unrepresentable.",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$"
+      }
+    },
+    "ownerRefs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "minLength": 1, "maxLength": 256 }
+    },
+    "policyRefs": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "minLength": 1, "maxLength": 256 }
+    }
+  }
+}
