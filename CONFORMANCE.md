@@ -156,8 +156,11 @@ A public conformance claim must link to a durable result containing at least:
 ```
 
 This example defines the minimum reporting shape, not a registered SUPER
-document profile. Until a versioned result schema is published, producers must
-retain these semantics and may add clearly namespaced fields.
+document profile. The versioned result schema is published at
+[schemas/0.1.0/conformance-result.schema.json](schemas/0.1.0/conformance-result.schema.json),
+and the suite's fixture vectors are listed by
+[conformance/manifest.json](conformance/manifest.json) under
+[schemas/0.1.0/conformance-manifest.schema.json](schemas/0.1.0/conformance-manifest.schema.json).
 
 Evidence must include:
 

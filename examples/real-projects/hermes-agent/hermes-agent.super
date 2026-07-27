@@ -1254,7 +1254,7 @@
     {
       "from": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
       "to": "super:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
-      "type": "includes",
+      "type": "contains",
       "state": "declared",
       "attributes": {},
       "evidence": [
@@ -1268,7 +1268,7 @@
     {
       "from": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
       "to": "super:build-unit:8e97764fa6463c8d249054a096e2345f",
-      "type": "includes",
+      "type": "contains",
       "state": "declared",
       "attributes": {},
       "evidence": [
@@ -1282,13 +1282,13 @@
     {
       "from": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
       "to": "super:container-image:0662dd6d8ad2edec96f5010e7748d3d4",
-      "type": "uses-base-image",
+      "type": "depends-on",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1296,13 +1296,13 @@
     {
       "from": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
       "to": "super:container-image:5033fe97254dfd3376e981ac0698a3bf",
-      "type": "uses-base-image",
+      "type": "depends-on",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1310,13 +1310,13 @@
     {
       "from": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
       "to": "super:container-image:c2b14c35acce89d6248bb32726be3d97",
-      "type": "uses-base-image",
+      "type": "depends-on",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1324,13 +1324,13 @@
     {
       "from": "super:evidence-file:1cd4095d4cce0e1ff2f05794c823562d",
       "to": "super:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
-      "type": "configures",
+      "type": "declares",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1338,13 +1338,13 @@
     {
       "from": "super:evidence-file:38a330f6211a1da472645eb0a7a8c024",
       "to": "super:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
-      "type": "configures",
+      "type": "declares",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1360,7 +1360,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1376,7 +1376,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1392,7 +1392,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1408,7 +1408,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1424,7 +1424,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1440,7 +1440,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1456,7 +1456,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1472,7 +1472,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1488,7 +1488,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1504,7 +1504,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1520,7 +1520,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1536,7 +1536,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1552,7 +1552,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1568,7 +1568,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1584,7 +1584,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1600,7 +1600,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1616,7 +1616,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1632,7 +1632,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1648,7 +1648,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1664,7 +1664,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1680,7 +1680,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1696,7 +1696,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1712,7 +1712,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1728,7 +1728,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1744,7 +1744,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1760,7 +1760,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1776,7 +1776,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1792,7 +1792,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1808,7 +1808,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1824,7 +1824,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1840,7 +1840,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1848,13 +1848,13 @@
     {
       "from": "super:evidence-file:5d438d94f3ccf6c98885d7925ebd8987",
       "to": "super:build-unit:8e97764fa6463c8d249054a096e2345f",
-      "type": "locks",
+      "type": "constrains",
       "state": "observed",
       "attributes": {},
       "evidence": [
         {
           "source": "package-lock.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1862,13 +1862,13 @@
     {
       "from": "super:evidence-file:6da2835daf5c5b89a997cdc1fc34e8b6",
       "to": "super:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
-      "type": "locks",
+      "type": "constrains",
       "state": "observed",
       "attributes": {},
       "evidence": [
         {
           "source": "uv.lock",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1876,13 +1876,13 @@
     {
       "from": "super:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
       "to": "super:build-unit:8e97764fa6463c8d249054a096e2345f",
-      "type": "configures",
+      "type": "declares",
       "state": "declared",
       "attributes": {},
       "evidence": [
         {
           "source": "package.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1898,7 +1898,7 @@
       "evidence": [
         {
           "source": "package.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1914,7 +1914,7 @@
       "evidence": [
         {
           "source": "package.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1970,7 +1970,7 @@
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1984,7 +1984,7 @@
       "evidence": [
         {
           "source": "pyproject.toml",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -1998,7 +1998,7 @@
       "evidence": [
         {
           "source": "package-lock.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -2012,7 +2012,7 @@
       "evidence": [
         {
           "source": "uv.lock",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
@@ -2026,15 +2026,15 @@
       "evidence": [
         {
           "source": "package.json",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ]
     },
     {
-      "from": "super:system:828b8ced50e7064f99492395d0434020",
-      "to": "super:repository:9a10fd5b76cdc78c71ef58af9c80e835",
-      "type": "implemented-by",
+      "from": "super:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "super:system:828b8ced50e7064f99492395d0434020",
+      "type": "implements",
       "state": "observed",
       "attributes": {},
       "evidence": [
@@ -2052,7 +2052,7 @@
       "category": "reproducibility",
       "severity": "low",
       "status": "open",
-      "confidence": "exact",
+      "confidence": "high",
       "title": "APT build dependencies are not version-pinned",
       "description": "The container installs named Debian packages after apt-get update without exact package versions.",
       "subjects": [
@@ -2061,7 +2061,7 @@
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ],
@@ -2075,7 +2075,7 @@
       "category": "reproducibility",
       "severity": "medium",
       "status": "open",
-      "confidence": "exact",
+      "confidence": "high",
       "title": "Final Debian base image is tag-pinned but not digest-pinned",
       "description": "The uv and Node stages use SHA-256 digests; the final debian:13.4 stage does not.",
       "subjects": [
@@ -2085,7 +2085,7 @@
       "evidence": [
         {
           "source": "Dockerfile",
-          "confidence": "exact",
+          "confidence": "high",
           "kind": "source-manifest"
         }
       ],
@@ -2099,6 +2099,6 @@
     "algorithm": "sha256",
     "canonicalization": "JCS-RFC8785",
     "scope": "document-without-integrity",
-    "digest": "sha256:93efb1da672978f39bdb5cfaa0a86934cd6efb3b54410bdac4fff00082dad390"
+    "digest": "sha256:98d814d2346b96e6df83d6b9ba3eea738ca187a3a4de6ecb62181bc1b89e638a"
   }
 }

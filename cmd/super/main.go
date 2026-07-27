@@ -19,9 +19,18 @@ var version = "dev"
 const usage = `SUPER reference CLI
 
 Usage:
-  super validate     [--json] FILE|-
-  super inspect      [--json] FILE|-
+  super validate     [--json] [--advisory] FILE|-
+  super inspect      [--json] [--advisory] FILE|-
   super diagram      [--format mermaid] [--detail auto|overview|standard|complete] [--output FILE|-] [--report-json] FILE|-
+  super context      [--format markdown|json] [--budget-bytes N] [--focus RESOURCE_ID ...] [--depth N]
+                     [--include workspace,relationships,findings] [--output FILE|-] [--report-json] FILE|-
+  super query        blast-radius --from ID [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+  super query        governs|owners ID [--states a,b] [--max-depth N] [--json] FILE|-
+  super query        path --from A --to B [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+  super query        node ID [--json] FILE|-
+  super diff         [--json] [--kinds resources,relationships,findings] OLD_FILE NEW_FILE
+  super export       golang --root DIR [--name NAME] [--output FILE|-]
+  super mcp          --allow FILE [--allow FILE ...]
   super canonicalize [--output FILE|-] FILE|-
   super migrate      [--target VERSION] [--output FILE|-] FILE|-
   super version      [--json]
@@ -55,6 +64,16 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) (exitCode int
 		return runValidate(args[1:], stdin, stdout, stderr, true)
 	case "diagram":
 		return runDiagram(args[1:], stdin, stdout, stderr)
+	case "context":
+		return runContext(args[1:], stdin, stdout, stderr)
+	case "query":
+		return runQuery(args[1:], stdin, stdout, stderr)
+	case "diff":
+		return runDiff(args[1:], stdin, stdout, stderr)
+	case "export":
+		return runExport(args[1:], stdin, stdout, stderr)
+	case "mcp":
+		return runMCP(args[1:], stdin, stdout, stderr)
 	case "canonicalize":
 		return runCanonicalize(args[1:], stdin, stdout, stderr)
 	case "migrate":
@@ -75,6 +94,7 @@ func runValidate(args []string, stdin io.Reader, stdout, stderr io.Writer, inspe
 	flags := flag.NewFlagSet("super "+name, flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	asJSON := flags.Bool("json", false, "print a machine-readable result")
+	advisory := flags.Bool("advisory", false, "also report tokens outside the core vocabularies; never changes the exit code")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -99,10 +119,29 @@ func runValidate(args []string, stdin io.Reader, stdout, stderr io.Writer, inspe
 		return 1
 	}
 	summary := super.Inspect(document)
+	var advisories []super.VocabularyAdvisory
+	if *advisory {
+		advisories, err = super.VocabularyAdvisories(document)
+		if err != nil {
+			_, _ = fmt.Fprintf(stderr, "super %s: %v\n", name, err)
+			return 4
+		}
+	}
 	if *asJSON {
 		encoder := json.NewEncoder(stdout)
 		encoder.SetEscapeHTML(false)
 		encoder.SetIndent("", "  ")
+		if *advisory {
+			result := struct {
+				super.Summary
+				Advisories []super.VocabularyAdvisory `json:"advisories"`
+			}{Summary: summary, Advisories: advisories}
+			if err := encoder.Encode(result); err != nil {
+				_, _ = fmt.Fprintln(stderr, "super output:", err)
+				return 1
+			}
+			return 0
+		}
 		if err := encoder.Encode(summary); err != nil {
 			_, _ = fmt.Fprintln(stderr, "super output:", err)
 			return 1
@@ -116,6 +155,14 @@ func runValidate(args []string, stdin io.Reader, stdout, stderr io.Writer, inspe
 			summary.Resources, summary.Relationships, summary.Findings, summary.Digest)
 	} else {
 		_, _ = fmt.Fprintf(stdout, "SUPER valid · %s · %s · %s\n", summary.SpecVersion, summary.Profile, summary.Digest)
+	}
+	if *advisory {
+		for _, item := range advisories {
+			_, _ = fmt.Fprintf(stdout, "SUPER advisory: %s: %s\n", item.Path, item.Message)
+		}
+		if len(advisories) == 0 {
+			_, _ = fmt.Fprintln(stdout, "SUPER advisory: every token is in the core vocabularies")
+		}
 	}
 	return 0
 }

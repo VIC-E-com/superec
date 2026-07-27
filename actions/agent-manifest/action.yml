@@ -1,0 +1,174 @@
+name: SUPER Agent Manifest
+
+description: >-
+  Produce a sealed SUPER system map for the current commit, validate it,
+  render its architecture diagram with machine reports, diff it against the
+  repository's base manifest when one exists, and gate the job on findings or
+  graph changes. Convention-level: advisory by default, blocking only when
+  you opt in.
+
+inputs:
+  cli-source:
+    description: >-
+      How to obtain the super CLI: "download" (pinned release binary with
+      SHA-256 verification) or "build" (compile from a super checkout).
+    required: false
+    default: download
+  super-version:
+    description: CLI version to download (without the leading "v"), e.g. 0.1.0. Required when cli-source is download.
+    required: false
+    default: ""
+  release-repository:
+    description: GitHub "owner/repo" that hosts super releases. Required when cli-source is download.
+    required: false
+    default: ""
+  super-sha256:
+    description: >-
+      Optional strict pin: expected lowercase SHA-256 of the downloaded
+      binary. When empty, the binary is verified against the release's own
+      SHA256SUMS manifest instead.
+    required: false
+    default: ""
+  super-checkout:
+    description: Path of a super repository checkout (cli-source build).
+    required: false
+    default: ""
+  super-file:
+    description: Path to an existing SUPER document. When empty, the action exports one from go.mod.
+    required: false
+    default: ""
+  golang-root:
+    description: Directory containing go.mod for the exporter (used when super-file is empty).
+    required: false
+    default: ${{ github.workspace }}
+  base-file:
+    description: >-
+      Base manifest to diff against (typically manifest.super refreshed by a
+      scheduled job). The diff is skipped when this file does not exist.
+    required: false
+    default: manifest.super
+  fail-on-findings:
+    description: Fail the job when the document carries one or more findings.
+    required: false
+    default: "false"
+  fail-on-diff:
+    description: Fail the job when the diff against base-file reports changes.
+    required: false
+    default: "false"
+
+outputs:
+  digest:
+    description: Integrity digest of the produced document.
+    value: ${{ steps.manifest.outputs.digest }}
+  findings:
+    description: Number of findings in the produced document.
+    value: ${{ steps.manifest.outputs.findings }}
+  total-changes:
+    description: Diff totalChanges against base-file; empty when no diff ran.
+    value: ${{ steps.manifest.outputs.total-changes }}
+  report-file:
+    description: Path of the diagram machine report directory.
+    value: ${{ steps.manifest.outputs.report-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve super CLI
+      shell: bash
+      run: |
+        set -euo pipefail
+        BIN="$RUNNER_TEMP/super-cli"
+        mkdir -p "$BIN"
+        case "${{ inputs.cli-source }}" in
+          build)
+            if [ -z "${{ inputs.super-checkout }}" ]; then
+              echo "::error::cli-source=build requires the super-checkout input" >&2
+              exit 2
+            fi
+            (cd "${{ inputs.super-checkout }}" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$BIN/super" ./cmd/super)
+            ;;
+          download)
+            if [ -z "${{ inputs.super-version }}" ] || [ -z "${{ inputs.release-repository }}" ]; then
+              echo "::error::cli-source=download requires super-version and release-repository" >&2
+              exit 2
+            fi
+            os=$(uname -s | tr '[:upper:]' '[:lower:]')
+            arch=$(uname -m)
+            case "$arch" in
+              x86_64|amd64) arch=amd64 ;;
+              aarch64|arm64) arch=arm64 ;;
+              *) echo "::error::unsupported runner architecture: $arch" >&2; exit 2 ;;
+            esac
+            asset="super-${{ inputs.super-version }}-${os}-${arch}"
+            base="https://github.com/${{ inputs.release-repository }}/releases/download/v${{ inputs.super-version }}"
+            curl -fsSL "$base/$asset" -o "$BIN/super"
+            if [ -n "${{ inputs.super-sha256 }}" ]; then
+              echo "${{ inputs.super-sha256 }}  $BIN/super" | sha256sum -c -
+            else
+              curl -fsSL "$base/SHA256SUMS" -o "$BIN/SHA256SUMS"
+              (cd "$BIN" && grep "  $asset\$" SHA256SUMS | sed "s|  $asset\$|  super|" > expected.sha256 && sha256sum -c expected.sha256)
+            fi
+            ;;
+          *)
+            echo "::error::cli-source must be download or build" >&2
+            exit 2
+            ;;
+        esac
+        chmod +x "$BIN/super"
+        "$BIN/super" version
+        echo "SUPER_BIN=$BIN/super" >> "$GITHUB_ENV"
+
+    - name: Produce SUPER document
+      shell: bash
+      run: |
+        set -euo pipefail
+        WORK="$RUNNER_TEMP/super-manifest"
+        mkdir -p "$WORK"
+        if [ -n "${{ inputs.super-file }}" ]; then
+          cp "${{ inputs.super-file }}" "$WORK/system.super"
+        elif [ -f "${{ inputs.golang-root }}/go.mod" ]; then
+          "$SUPER_BIN" export golang --root "${{ inputs.golang-root }}" --output "$WORK/system.super"
+        else
+          echo "::error::no super-file input and no go.mod at ${{ inputs.golang-root }}; provide one" >&2
+          exit 2
+        fi
+        echo "WORK=$WORK" >> "$GITHUB_ENV"
+
+    - name: Validate, diagram, diff, and summarize
+      id: manifest
+      shell: bash
+      run: |
+        set -euo pipefail
+        DOC="$WORK/system.super"
+        "$SUPER_BIN" validate --advisory "$DOC"
+        "$SUPER_BIN" diagram --detail auto --output "$WORK/architecture.mmd" --report-json "$DOC" > "$WORK/diagram-report.json"
+        inspect=$("$SUPER_BIN" inspect --json "$DOC")
+        digest=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).digest))')
+        findings=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).findings))')
+        echo "digest=$digest" >> "$GITHUB_OUTPUT"
+        echo "findings=$findings" >> "$GITHUB_OUTPUT"
+        echo "report-file=$work" >> "$GITHUB_OUTPUT"
+        total_changes=""
+        if [ -f "${{ inputs.base-file }}" ]; then
+          "$SUPER_BIN" diff --json "${{ inputs.base-file }}" "$DOC" > "$WORK/diff-report.json"
+          total_changes=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).summary.totalChanges)' "$WORK/diff-report.json")
+          echo "total-changes=$total_changes" >> "$GITHUB_OUTPUT"
+        fi
+        {
+          echo "## SUPER agent manifest"
+          echo
+          echo "- digest: \`$digest\`"
+          echo "- findings: **$findings**"
+          if [ -n "$total_changes" ]; then
+            echo "- changes vs ${{ inputs.base-file }}: **$total_changes**"
+          fi
+          echo "- diagram report: \`$WORK/diagram-report.json\`"
+        } >> "$GITHUB_STEP_SUMMARY"
+        if [ "${{ inputs.fail-on-findings }}" = "true" ] && [ "$findings" != "0" ]; then
+          echo "::error::$findings finding(s) present and fail-on-findings is true" >&2
+          exit 1
+        fi
+        if [ "${{ inputs.fail-on-diff }}" = "true" ] && [ -n "$total_changes" ] && [ "$total_changes" != "0" ]; then
+          echo "::error::$total_changes graph change(s) and fail-on-diff is true" >&2
+          exit 1
+        fi

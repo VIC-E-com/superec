@@ -1,6 +1,8 @@
 /bin/
 /coverage/
 /dist/
+/typescript/dist/
+/typescript/node_modules/
 *.coverprofile
 *.out
 coverage.html

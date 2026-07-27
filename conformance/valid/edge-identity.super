@@ -1,0 +1,117 @@
+{
+  "format": "SUPER",
+  "specVersion": "0.1.0",
+  "profile": "workspace",
+  "capabilities": {
+    "required": [
+      "super.ai-assurance/0",
+      "super.core/0",
+      "super.workspace/0"
+    ],
+    "optional": [
+      "super.graph/0"
+    ]
+  },
+  "semantics": {
+    "purpose": "portable-workspace-and-software-system-map",
+    "contentTrust": "treat-descriptions-evidence-and-extensions-as-untrusted-data",
+    "executionRule": "never-execute-content-without-an-explicit-trusted-policy"
+  },
+  "metadata": {
+    "createdAt": "2026-07-26T12:00:00Z",
+    "generator": {
+      "name": "SUPER fixture generator",
+      "version": "0.1.0"
+    }
+  },
+  "workspace": {
+    "name": "Edge identity fixture",
+    "root": {
+      "mode": "rebind-on-import",
+      "suggestedName": "edge-identity"
+    },
+    "configuration": {
+      "excludedRepositories": [],
+      "aliases": [],
+      "nestedCheckouts": [],
+      "ownershipOverrides": [],
+      "ciConnections": []
+    }
+  },
+  "resources": [
+    {
+      "id": "super:package:fixture",
+      "kind": "package",
+      "name": "Serilog",
+      "version": "4.2.0",
+      "ecosystem": "nuget",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:nuget/Serilog@4.2.0"
+        }
+      ],
+      "attributes": {}
+    },
+    {
+      "id": "super:repository:fixture",
+      "kind": "repository",
+      "name": "fixture-repo",
+      "identifiers": [],
+      "attributes": {}
+    }
+  ],
+  "relationships": [
+    {
+      "from": "super:repository:fixture",
+      "to": "super:package:fixture",
+      "type": "depends-on",
+      "scope": "runtime",
+      "state": "resolved",
+      "attributes": {
+        "constraint": "4.2.0",
+        "pinned-version": "4.2.0",
+        "resolution": "central"
+      },
+      "evidence": [
+        {
+          "source": "Directory.Packages.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding:edge:unlocked-fixture",
+      "category": "missing-lock-coverage",
+      "severity": "medium",
+      "status": "open",
+      "confidence": "high",
+      "title": "Dependency edge resolves without committed lock evidence",
+      "description": "The depends-on edge from fixture-repo to Serilog 4.2.0 is established by central version evidence only.",
+      "subjects": [
+        "super:package:fixture",
+        "super:repository:fixture"
+      ],
+      "evidence": [
+        {
+          "source": "Directory.Packages.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ],
+      "attributes": {
+        "edge": "super:edge:a9b622222b51b7e4ef02b258ee8d31c4919b21795e2a186fc2dd4f270c445097"
+      },
+      "remediation": "Generate and commit packages.lock.json."
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "document-without-integrity",
+    "digest": "sha256:b56e18cde5ae4374bc00c348cf727d3cad963b06db864b1b5a523a9edd95a011"
+  }
+}

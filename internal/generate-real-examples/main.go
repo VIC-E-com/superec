@@ -63,7 +63,7 @@ func hermesDocument() *super.Document {
 			"source-captured-at": "2026-07-25T22:10:00Z",
 		},
 	})
-	addRelationship(systemID, repositoryID, "implemented-by", "observed", "README.md", "high", map[string]string{})
+	addRelationship(repositoryID, systemID, "implements", "observed", "README.md", "high", map[string]string{})
 
 	evidenceHashes := map[string]string{
 		"pyproject.toml":    "sha256:9fda3dba4e4738393509f48e21d805422a05f51e9588d0e7c0bbb89a68958f1a",
@@ -84,7 +84,7 @@ func hermesDocument() *super.Document {
 			Attributes: attributes,
 		})
 		evidenceIDs[source] = id
-		addRelationship(repositoryID, id, "contains", "observed", source, "exact", map[string]string{})
+		addRelationship(repositoryID, id, "contains", "observed", source, "high", map[string]string{})
 	}
 
 	pythonBuildID := addResource(super.Resource{
@@ -116,13 +116,13 @@ func hermesDocument() *super.Document {
 	for _, buildID := range []string{pythonBuildID, nodeBuildID, containerBuildID} {
 		addRelationship(repositoryID, buildID, "contains", "declared", "Dockerfile", "high", map[string]string{})
 	}
-	addRelationship(evidenceIDs["pyproject.toml"], pythonBuildID, "configures", "declared", "pyproject.toml", "exact", map[string]string{})
-	addRelationship(evidenceIDs["uv.lock"], pythonBuildID, "locks", "observed", "uv.lock", "exact", map[string]string{})
-	addRelationship(evidenceIDs["package.json"], nodeBuildID, "configures", "declared", "package.json", "exact", map[string]string{})
-	addRelationship(evidenceIDs["package-lock.json"], nodeBuildID, "locks", "observed", "package-lock.json", "exact", map[string]string{})
-	addRelationship(evidenceIDs["Dockerfile"], containerBuildID, "configures", "declared", "Dockerfile", "exact", map[string]string{})
-	addRelationship(containerBuildID, pythonBuildID, "includes", "declared", "Dockerfile", "high", map[string]string{})
-	addRelationship(containerBuildID, nodeBuildID, "includes", "declared", "Dockerfile", "high", map[string]string{})
+	addRelationship(evidenceIDs["pyproject.toml"], pythonBuildID, "declares", "declared", "pyproject.toml", "high", map[string]string{})
+	addRelationship(evidenceIDs["uv.lock"], pythonBuildID, "constrains", "observed", "uv.lock", "high", map[string]string{})
+	addRelationship(evidenceIDs["package.json"], nodeBuildID, "declares", "declared", "package.json", "high", map[string]string{})
+	addRelationship(evidenceIDs["package-lock.json"], nodeBuildID, "constrains", "observed", "package-lock.json", "high", map[string]string{})
+	addRelationship(evidenceIDs["Dockerfile"], containerBuildID, "declares", "declared", "Dockerfile", "high", map[string]string{})
+	addRelationship(containerBuildID, pythonBuildID, "contains", "declared", "Dockerfile", "high", map[string]string{})
+	addRelationship(containerBuildID, nodeBuildID, "contains", "declared", "Dockerfile", "high", map[string]string{})
 
 	for _, raw := range hermesPythonDependencies {
 		name, version, constraint := parsePythonRequirement(raw)
@@ -135,7 +135,7 @@ func hermesDocument() *super.Document {
 		addRelationship(pythonBuildID, packageID, "depends-on", "declared", "pyproject.toml", "high", map[string]string{
 			"constraint": constraint, "direct": "true",
 		})
-		addRelationship(evidenceIDs["pyproject.toml"], packageID, "declares", "declared", "pyproject.toml", "exact", map[string]string{
+		addRelationship(evidenceIDs["pyproject.toml"], packageID, "declares", "declared", "pyproject.toml", "high", map[string]string{
 			"constraint": constraint,
 		})
 	}
@@ -152,7 +152,7 @@ func hermesDocument() *super.Document {
 		addRelationship(nodeBuildID, packageID, "depends-on", "declared", "package.json", "high", map[string]string{
 			"constraint": dependency.constraint, "direct": "true",
 		})
-		addRelationship(evidenceIDs["package.json"], packageID, "declares", "declared", "package.json", "exact", map[string]string{
+		addRelationship(evidenceIDs["package.json"], packageID, "declares", "declared", "package.json", "high", map[string]string{
 			"constraint": dependency.constraint,
 		})
 	}
@@ -176,7 +176,7 @@ func hermesDocument() *super.Document {
 			Ecosystem: "oci", Identifiers: identifiers,
 			Attributes: map[string]string{"digest-pinned": fmt.Sprintf("%t", image.digest != "")},
 		})
-		addRelationship(containerBuildID, imageID, "uses-base-image", "declared", "Dockerfile", "exact", map[string]string{})
+		addRelationship(containerBuildID, imageID, "depends-on", "declared", "Dockerfile", "high", map[string]string{})
 		if image.name == "docker.io/library/debian" {
 			debianID = imageID
 		}
@@ -193,20 +193,20 @@ func hermesDocument() *super.Document {
 			{
 				ID:       "finding:hermes:debian-base-not-digest-pinned",
 				Category: "reproducibility", Severity: "medium", Status: "open",
-				Confidence: "exact", Title: "Final Debian base image is tag-pinned but not digest-pinned",
+				Confidence: "high", Title: "Final Debian base image is tag-pinned but not digest-pinned",
 				Description: "The uv and Node stages use SHA-256 digests; the final debian:13.4 stage does not.",
 				Subjects:    []string{containerBuildID, debianID},
-				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "exact", Kind: "source-manifest"}},
+				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
 				Attributes:  map[string]string{"image": "debian:13.4"},
 				Remediation: "Pin the final Debian image by immutable OCI digest and update it through reviewed automation.",
 			},
 			{
 				ID:       "finding:hermes:apt-packages-unpinned",
 				Category: "reproducibility", Severity: "low", Status: "open",
-				Confidence: "exact", Title: "APT build dependencies are not version-pinned",
+				Confidence: "high", Title: "APT build dependencies are not version-pinned",
 				Description: "The container installs named Debian packages after apt-get update without exact package versions.",
 				Subjects:    []string{containerBuildID},
-				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "exact", Kind: "source-manifest"}},
+				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
 				Attributes:  map[string]string{"package-manager": "apt"},
 				Remediation: "Use a controlled snapshot repository or record resolved package versions in build provenance.",
 			},

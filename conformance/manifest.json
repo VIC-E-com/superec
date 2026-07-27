@@ -1,0 +1,287 @@
+{
+  "manifestFormat": "super-conformance-manifest/0",
+  "specVersion": "0.1.0",
+  "fixtures": [
+    {
+      "file": "valid/minimal-workspace.super",
+      "expect": "valid"
+    },
+    {
+      "file": "invalid/tampered-integrity.super",
+      "expect": "invalid",
+      "code": "invalid-integrity",
+      "pathContains": "integrity.digest"
+    },
+    {
+      "file": "valid/full-workspace.super",
+      "expect": "valid"
+    },
+    {
+      "file": "valid/edge-identity.super",
+      "expect": "valid"
+    },
+    {
+      "file": "valid/ai-extensions.super",
+      "expect": "valid"
+    },
+    {
+      "file": "invalid/wrong-format.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "format"
+    },
+    {
+      "file": "invalid/unsupported-version.super",
+      "expect": "invalid",
+      "code": "unsupported-version",
+      "pathContains": "specVersion"
+    },
+    {
+      "file": "invalid/unsupported-profile.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "profile"
+    },
+    {
+      "file": "invalid/missing-workspace.super",
+      "expect": "invalid",
+      "code": "invalid-workspace",
+      "pathContains": "workspace"
+    },
+    {
+      "file": "invalid/unknown-required-capability.super",
+      "expect": "invalid",
+      "code": "unsupported-capability",
+      "pathContains": "capabilities.required"
+    },
+    {
+      "file": "invalid/missing-required-capability.super",
+      "expect": "invalid",
+      "code": "unsupported-capability",
+      "pathContains": "capabilities.required"
+    },
+    {
+      "file": "invalid/duplicated-capability.super",
+      "expect": "invalid",
+      "code": "unsupported-capability",
+      "pathContains": "capabilities.optional"
+    },
+    {
+      "file": "invalid/malformed-optional-capability.super",
+      "expect": "invalid",
+      "code": "unsupported-capability",
+      "pathContains": "capabilities.optional"
+    },
+    {
+      "file": "invalid/changed-trust-semantics.super",
+      "expect": "invalid",
+      "code": "invalid-trust-semantics",
+      "pathContains": "semantics"
+    },
+    {
+      "file": "invalid/bad-created-at.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "metadata.createdAt"
+    },
+    {
+      "file": "invalid/empty-generator-name.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "metadata.generator.name"
+    },
+    {
+      "file": "invalid/empty-workspace-name.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "workspace.name"
+    },
+    {
+      "file": "invalid/wrong-root-mode.super",
+      "expect": "invalid",
+      "code": "invalid-workspace",
+      "pathContains": "workspace.root.mode"
+    },
+    {
+      "file": "invalid/root-suggested-path.super",
+      "expect": "invalid",
+      "code": "unsafe-path",
+      "pathContains": "workspace.root.suggestedName"
+    },
+    {
+      "file": "invalid/bad-workspace-created-at.super",
+      "expect": "invalid",
+      "code": "invalid-workspace",
+      "pathContains": "workspace.createdAt"
+    },
+    {
+      "file": "invalid/duplicate-excluded-repository.super",
+      "expect": "invalid",
+      "code": "invalid-workspace",
+      "pathContains": "excludedRepositories"
+    },
+    {
+      "file": "invalid/nested-checkout-traversal.super",
+      "expect": "invalid",
+      "code": "unsafe-path",
+      "pathContains": "nestedCheckouts"
+    },
+    {
+      "file": "invalid/endpoint-credentials.super",
+      "expect": "invalid",
+      "code": "invalid-workspace",
+      "pathContains": "endpoint"
+    },
+    {
+      "file": "invalid/bad-ci-provider-token.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "provider"
+    },
+    {
+      "file": "invalid/duplicate-resource-id.super",
+      "expect": "invalid",
+      "code": "invalid-graph",
+      "pathContains": "resources"
+    },
+    {
+      "file": "invalid/bad-resource-kind-token.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "kind"
+    },
+    {
+      "file": "invalid/control-character-name.super",
+      "expect": "invalid",
+      "code": "invalid-utf8",
+      "pathContains": "name"
+    },
+    {
+      "file": "invalid/dangling-relationship-from.super",
+      "expect": "invalid",
+      "code": "invalid-graph",
+      "pathContains": "relationships"
+    },
+    {
+      "file": "invalid/dangling-relationship-to.super",
+      "expect": "invalid",
+      "code": "invalid-graph",
+      "pathContains": "relationships"
+    },
+    {
+      "file": "invalid/bad-relationship-type.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "type"
+    },
+    {
+      "file": "invalid/bad-relationship-state.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "state"
+    },
+    {
+      "file": "invalid/evidence-traversal.super",
+      "expect": "invalid",
+      "code": "unsafe-path",
+      "pathContains": "evidence"
+    },
+    {
+      "file": "invalid/bad-evidence-confidence-token.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "confidence"
+    },
+    {
+      "file": "invalid/duplicate-finding-id.super",
+      "expect": "invalid",
+      "code": "invalid-graph",
+      "pathContains": "findings"
+    },
+    {
+      "file": "invalid/dangling-finding-subject.super",
+      "expect": "invalid",
+      "code": "invalid-graph",
+      "pathContains": "subjects"
+    },
+    {
+      "file": "invalid/bad-finding-severity-token.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "severity"
+    },
+    {
+      "file": "invalid/bad-identifier-type-token.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "identifiers"
+    },
+    {
+      "file": "invalid/bad-attribute-key.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "attributes"
+    },
+    {
+      "file": "invalid/plain-extension-namespace.super",
+      "expect": "invalid",
+      "code": "invalid-envelope",
+      "pathContains": "extensions"
+    },
+    {
+      "file": "invalid/extension-fractional-number.super",
+      "expect": "invalid",
+      "code": "size-limit",
+      "pathContains": "extensions"
+    },
+    {
+      "file": "invalid/extension-deep-nesting.super",
+      "expect": "invalid",
+      "code": "size-limit",
+      "pathContains": "extensions"
+    },
+    {
+      "file": "invalid/wrong-integrity-algorithm.super",
+      "expect": "invalid",
+      "code": "invalid-integrity",
+      "pathContains": "integrity"
+    },
+    {
+      "file": "invalid/bad-digest-hex.super",
+      "expect": "invalid",
+      "code": "invalid-integrity",
+      "pathContains": "integrity.digest"
+    },
+    {
+      "file": "invalid/unknown-top-level-member.super",
+      "expect": "invalid",
+      "code": "invalid-json"
+    },
+    {
+      "file": "invalid/wrong-member-type.super",
+      "expect": "invalid",
+      "code": "invalid-json"
+    },
+    {
+      "file": "invalid/duplicate-json-member.super",
+      "expect": "invalid",
+      "code": "invalid-json",
+      "pathContains": "format"
+    },
+    {
+      "file": "invalid/trailing-json-data.super",
+      "expect": "invalid",
+      "code": "invalid-json"
+    },
+    {
+      "file": "invalid/invalid-utf8.super",
+      "expect": "invalid",
+      "code": "invalid-utf8"
+    },
+    {
+      "file": "invalid/empty-document.super",
+      "expect": "invalid",
+      "code": "invalid-json"
+    }
+  ]
+}

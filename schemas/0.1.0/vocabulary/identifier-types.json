@@ -1,0 +1,12 @@
+{
+  "vocabulary": "identifier-types",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "git",
+    "homepage",
+    "oci",
+    "purl",
+    "sha256"
+  ]
+}

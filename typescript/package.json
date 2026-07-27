@@ -1,0 +1,26 @@
+{
+  "name": "super-sdk-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SUPER system-map TypeScript SDK scaffold (validation, RFC 8785 canonicalization, integrity, parse, inspect). Unpublished until the project name decision lands.",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"dist/test/*.test.js\"",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^5.9.2"
+  }
+}

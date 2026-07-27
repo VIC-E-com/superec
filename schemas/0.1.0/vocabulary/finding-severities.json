@@ -1,0 +1,12 @@
+{
+  "vocabulary": "finding-severities",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "critical",
+    "high",
+    "info",
+    "low",
+    "medium"
+  ]
+}

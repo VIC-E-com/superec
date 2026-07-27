@@ -1,0 +1,73 @@
+# Example: Agent Manifest in a consumer repository.
+#
+# Two jobs, matching the SUPER adoption playbook:
+# - "manifest" runs on every push and publishes the sealed per-commit map as
+#   an artifact (advisory, never blocks).
+# - "refresh" runs nightly and commits manifest.super back to the repo so PR
+#   diffs have a base. PRs can then gate on the graph diff by setting
+#   fail-on-diff: "true".
+#
+# Pinning: super-version + super-sha256 pin the CLI exactly. When omitted,
+# super-sha256 falls back to the release's own SHA256SUMS manifest.
+
+name: Agent manifest
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Agent manifest
+        id: manifest
+        uses: super-dev/super/actions/agent-manifest@v0.1.0
+        with:
+          cli-source: download
+          super-version: "0.1.0"
+          release-repository: super-dev/super
+          super-sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          golang-root: .
+          base-file: manifest.super
+          fail-on-findings: "false"
+          fail-on-diff: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: super-manifest-${{ github.sha }}
+          path: ${{ steps.manifest.outputs.report-file }}
+
+  refresh:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Agent manifest
+        id: manifest
+        uses: super-dev/super/actions/agent-manifest@v0.1.0
+        with:
+          cli-source: download
+          super-version: "0.1.0"
+          release-repository: super-dev/super
+          golang-root: .
+      - name: Commit refreshed manifest
+        run: |
+          cp "${{ steps.manifest.outputs.report-file }}/system.super" manifest.super
+          if git diff --quiet manifest.super; then
+            echo "manifest unchanged"
+            exit 0
+          fi
+          git config user.name "agent-manifest-bot"
+          git config user.email "agent-manifest@localhost"
+          git add manifest.super
+          git commit -m "chore: refresh SUPER agent manifest"
+          git push

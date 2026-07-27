@@ -1,0 +1,18 @@
+{
+  "vocabulary": "finding-categories",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "boundary-violation",
+    "dependency-conflict",
+    "desired-observed-drift",
+    "duplicate-ownership",
+    "graph-cycle",
+    "missing-lock-coverage",
+    "reproducibility",
+    "stale-build",
+    "unresolved-version",
+    "unsupported-format",
+    "vulnerable-component"
+  ]
+}

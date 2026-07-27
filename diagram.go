@@ -464,14 +464,7 @@ func writeBlackBoxClass(output *bytes.Buffer, nodeIDs []string) {
 }
 
 func isCoreResourceKind(kind string) bool {
-	switch kind {
-	case "portfolio", "system", "service", "repository", "build-unit", "toolchain",
-		"evidence-file", "package", "artifact", "container-image", "database", "queue",
-		"api", "environment", "deployment", "policy", "decision", "actor", "finding":
-		return true
-	default:
-		return false
-	}
+	return IsCoreVocabularyToken(VocabularyResourceKinds, kind)
 }
 
 func normalizedFindingSeverity(severity string) string {

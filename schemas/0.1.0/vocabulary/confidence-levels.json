@@ -1,0 +1,10 @@
+{
+  "vocabulary": "confidence-levels",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "high",
+    "low",
+    "medium"
+  ]
+}

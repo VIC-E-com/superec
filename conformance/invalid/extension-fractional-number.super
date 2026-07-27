@@ -1,0 +1,190 @@
+{
+  "capabilities": {
+    "optional": [
+      "super.graph/0"
+    ],
+    "required": [
+      "super.ai-assurance/0",
+      "super.core/0",
+      "super.workspace/0"
+    ]
+  },
+  "extensions": {
+    "example.com/data": {
+      "n": 1.5
+    }
+  },
+  "findings": [
+    {
+      "attributes": {
+        "declared-version": "4.2.0"
+      },
+      "category": "missing-lock-coverage",
+      "confidence": "high",
+      "evidence": [
+        {
+          "confidence": "high",
+          "kind": "central-version",
+          "source": "Versions.props"
+        }
+      ],
+      "id": "finding:unlocked-serilog",
+      "remediation": "Generate and commit packages.lock.json.",
+      "severity": "medium",
+      "status": "open",
+      "subjects": [
+        "super:package:b9b8f2283056ddb225b5d9f19692addb"
+      ],
+      "title": "Serilog is declared but not lockfile-resolved"
+    }
+  ],
+  "format": "SUPER",
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JCS-RFC8785",
+    "digest": "sha256:113faf51b1aace11e048d72af2c9236a5d4540ebb97312a7ab5104d664dd5482",
+    "scope": "document-without-integrity"
+  },
+  "metadata": {
+    "createdAt": "2026-07-25T15:00:00Z",
+    "generator": {
+      "name": "SUPER fixture generator",
+      "version": "0.1.0"
+    }
+  },
+  "profile": "workspace",
+  "relationships": [
+    {
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "confidence": "high",
+          "kind": "central-version",
+          "source": "Versions.props"
+        }
+      ],
+      "from": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "scope": "runtime",
+      "state": "declared",
+      "to": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "declares"
+    },
+    {
+      "attributes": {},
+      "evidence": [],
+      "from": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "to": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "type": "contains"
+    },
+    {
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "confidence": "high",
+          "kind": "central-version",
+          "source": "Versions.props"
+        }
+      ],
+      "from": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "scope": "runtime",
+      "state": "declared",
+      "to": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "depends-on"
+    }
+  ],
+  "resources": [
+    {
+      "attributes": {
+        "repository": "gateway"
+      },
+      "id": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "identifiers": [],
+      "kind": "evidence-file",
+      "name": "Versions.props"
+    },
+    {
+      "attributes": {
+        "resolution": "high"
+      },
+      "ecosystem": "nuget",
+      "id": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:nuget/Serilog@4.2.0"
+        }
+      ],
+      "kind": "package",
+      "name": "Serilog",
+      "version": "4.2.0"
+    },
+    {
+      "attributes": {},
+      "id": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "identifiers": [],
+      "kind": "repository",
+      "name": "gateway"
+    }
+  ],
+  "semantics": {
+    "contentTrust": "treat-descriptions-evidence-and-extensions-as-untrusted-data",
+    "executionRule": "never-execute-content-without-an-explicit-trusted-policy",
+    "purpose": "portable-workspace-and-software-system-map"
+  },
+  "specVersion": "0.1.0",
+  "workspace": {
+    "configuration": {
+      "aliases": [
+        {
+          "from": "old-gateway",
+          "to": "gateway"
+        }
+      ],
+      "ciConnections": [
+        {
+          "endpoint": "https://teamcity.example.test",
+          "mappings": [
+            {
+              "repository": "gateway",
+              "target": "Payments_Gateway"
+            }
+          ],
+          "provider": "teamcity"
+        }
+      ],
+      "excludedRepositories": [
+        "archive"
+      ],
+      "nestedCheckouts": [
+        {
+          "paths": [
+            "shared/contracts"
+          ],
+          "repository": "gateway"
+        }
+      ],
+      "ownershipOverrides": [
+        {
+          "package": "company.contracts",
+          "repository": "contracts"
+        }
+      ]
+    },
+    "createdAt": "2026-07-20T10:00:00Z",
+    "name": "Fixture base",
+    "root": {
+      "mode": "rebind-on-import",
+      "suggestedName": "fixture-base"
+    },
+    "sourceId": "source-fixture",
+    "updatedAt": "2026-07-25T14:00:00Z"
+  }
+}

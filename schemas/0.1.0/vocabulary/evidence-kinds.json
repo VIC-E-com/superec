@@ -1,0 +1,14 @@
+{
+  "vocabulary": "evidence-kinds",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "build-log",
+    "central-version",
+    "deployment",
+    "lockfile",
+    "runtime-observation",
+    "source-manifest",
+    "static-inference"
+  ]
+}

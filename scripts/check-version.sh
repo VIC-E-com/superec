@@ -16,5 +16,24 @@ grep -Eq "SpecVersion[[:space:]]*=[[:space:]]*\"$version\"" "$repository_root/ve
   echo "Versioned schema is missing for $version." >&2
   exit 1
 }
+specification="$repository_root/docs/specification/$version.md"
+[ -f "$specification" ] || {
+  echo "Versioned specification is missing: $specification" >&2
+  exit 1
+}
+head -n 1 "$specification" | grep -Fx "# SUPER Specification $version" >/dev/null || {
+  echo "Specification title does not declare SUPER Specification $version." >&2
+  exit 1
+}
+grep -qF "$version" "$repository_root/CHANGELOG.md" || {
+  echo "CHANGELOG.md does not mention $version." >&2
+  exit 1
+}
+package_json="$repository_root/typescript/package.json"
+if [ -f "$package_json" ]; then
+  grep -Eq "\"version\"[[:space:]]*:[[:space:]]*\"$version\"" "$package_json" || {
+    echo "typescript/package.json version does not match $version." >&2
+    exit 1
+  }
+fi
 echo "Version surfaces agree: $version"
-

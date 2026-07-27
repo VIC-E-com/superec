@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://super.dev/schemas/0.1.0/conformance-result.schema.json",
+  "title": "SUPER conformance result 0.1.0",
+  "description": "Minimum machine-readable reporting shape for an evidence-backed SUPER conformance claim, as defined by CONFORMANCE.md section 5.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resultFormat",
+    "specificationVersion",
+    "implementation",
+    "roles",
+    "profile",
+    "capabilities",
+    "suiteRevision",
+    "platforms",
+    "executedAt",
+    "passed",
+    "limitations"
+  ],
+  "properties": {
+    "resultFormat": { "const": "super-conformance-result/0" },
+    "specificationVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "sourceRevision"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "sourceRevision": { "type": "string", "minLength": 1 },
+        "artifactDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["reader", "writer", "validator", "canonicalizer", "round-trip-processor", "migrator", "projection-producer"]
+      }
+    },
+    "profile": { "type": "string", "minLength": 1 },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.:-]*[a-z0-9]/[0-9]+$" }
+    },
+    "suiteRevision": { "type": "string", "minLength": 1 },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "executedAt": { "type": "string", "format": "date-time" },
+    "passed": { "type": "boolean" },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

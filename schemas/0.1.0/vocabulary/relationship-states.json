@@ -1,0 +1,14 @@
+{
+  "vocabulary": "relationship-states",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "declared",
+    "desired",
+    "inferred",
+    "inherited",
+    "observed",
+    "overridden",
+    "resolved"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://super.dev/schemas/0.1.0/conformance-manifest.schema.json",
+  "title": "SUPER conformance manifest 0.1.0",
+  "description": "Versioned fixture vector list for the SUPER conformance suite. Every fixture file in the suite appears exactly once, with its expected outcome and, for invalid fixtures, the expected stable diagnostic code and path substring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestFormat", "specVersion", "fixtures"],
+  "properties": {
+    "manifestFormat": { "const": "super-conformance-manifest/0" },
+    "specVersion": { "const": "0.1.0" },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "expect"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^(valid|invalid)/[A-Za-z0-9._-]+\\.super$"
+          },
+          "expect": { "enum": ["valid", "invalid"] },
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid-envelope",
+              "unsupported-version",
+              "unsupported-capability",
+              "invalid-trust-semantics",
+              "invalid-workspace",
+              "invalid-graph",
+              "invalid-integrity",
+              "unsafe-path",
+              "invalid-json",
+              "invalid-utf8",
+              "size-limit",
+              "canonicalization-failed"
+            ]
+          },
+          "pathContains": { "type": "string", "minLength": 1 }
+        },
+        "if": { "properties": { "expect": { "const": "invalid" } } },
+        "then": { "required": ["code"] },
+        "else": {
+          "not": {
+            "anyOf": [
+              { "required": ["code"] },
+              { "required": ["pathContains"] }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

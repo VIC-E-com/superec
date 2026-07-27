@@ -19,6 +19,70 @@ Versioning; specification stability is separate from SDK package stability.
   boxes.
 - Machine-readable `super-diagram-report/0` SDK/CLI projection metadata for
   automation and AI agents.
+- Deterministic `context` SDK/CLI projection: size-bounded
+  `super-context-pack/0` LLM context packs in Markdown or JSON with quoted,
+  sanitized untrusted strings, a mandatory untrusted-data banner, focus/depth
+  neighborhood selection, optional sections, and explicit per-kind budget
+  elision accounting.
+- Machine-readable `super-context-report/0` SDK/CLI projection metadata with
+  requested/produced budgets and included/elided counts for automation and AI
+  agents.
+- Published machine-readable core token vocabularies under
+  `schemas/0.1.0/vocabulary/` (resource kinds, relationship predicates and
+  states, confidence levels, evidence kinds, identifier types, finding
+  categories, severities, and statuses) with SDK lookup helpers and
+  `VocabularyAdvisories` advisory reporting; `super validate --advisory` and
+  `super inspect --advisory` expose them without changing exit codes.
+- The Hermes Agent real-project example now uses only core-vocabulary
+  predicates (`implements`, `declares`, `constrains`, `contains`,
+  `depends-on`) and a single graded confidence scale.
+- Read-only `query` SDK/CLI graph primitives — `blast-radius`, `governs`,
+  `owners`, `path`, and `node` — with direction-preserving deterministic
+  traversal, state/edge-type/depth filters, and evidence-cited results.
+- Machine-readable `super-query-report/0` with echoed query, source digest,
+  `untrustedName`/`untrustedTitle` fields, and per-result discovery edges for
+  automation and AI agents.
+- Deterministic `diff` SDK/CLI semantic graph diff on RFC 8785 canonicalized
+  values: resources keyed by ID, relationships by the normative edge identity
+  `(from, to, type, scope, state)` with canonical duplicate pairing, findings
+  by ID, field-level old/new detail, and explicit state transitions
+  (`declared → resolved`) reclassified from remove+add pairs.
+- Machine-readable `super-diff-report/0` with both source digests,
+  `identicalDigests`, per-section counts, and a flat stable-token event
+  stream for CI gates; exit code stays 0 for every successful diff.
+- Read-only `mcp` command: a Model Context Protocol stdio server exposing
+  `super_inspect`, `super_validate`, `super_query`, `super_context`, and
+  `super_diagram_report` over an explicit startup allowlist, with strict
+  argument decoding, bounded messages, and a `contentTrust` envelope on
+  every tool result so agents get typed, verifiable graph access with no
+  SDK integration.
+- TypeScript SDK scaffold under `typescript/`: zero-dependency strict parse,
+  full 0.1.0 validation with stable error codes, RFC 8785 canonicalization,
+  and integrity digest proven byte-identical to the Go SDK by re-verifying
+  every shipped document, plus duplicate-member scanning and a CI job.
+- Manifest-driven conformance suite: 49 versioned valid/invalid fixtures
+  covering the normative validation MUSTs with expected stable diagnostic
+  codes and paths, published `conformance-manifest.schema.json` and
+  `conformance-result.schema.json` schemas, and deterministic generation via
+  `internal/generate-fixtures`.
+- `EdgeID`: deterministic citable relationship identifiers
+  (`super:edge:<sha256>` over `(from, to, type, scope)`, stable across state
+  transitions) with a 0.2.0 draft specification for edge identity, typed
+  constraint attributes, and findings citing edges; the
+  `edge-identity.super` fixture proves the interim citation form.
+- `export golang` CLI and `internal/lockfile/golang` package: static go.mod
+  export (never executing Go tooling) with resolved/inherited dependency
+  states, toolchain and purl identifiers, go.sum lock evidence, and a
+  coverage finding for unrepresented directives.
+- Composite `actions/agent-manifest` GitHub Action: per-commit sealed map,
+  validate/advisory, diagram machine report, optional base-manifest diff and
+  opt-in `fail-on-findings`/`fail-on-diff` gates, with pinned-download and
+  build-from-checkout CLI modes and a dogfooding CI job.
+- Registered `super.ai/claim` and `super.ai/provenance` extension conventions
+  with payload schemas and a validated fixture.
+- Version checks now also enforce the specification document title,
+  CHANGELOG version mention, and `typescript/package.json` version on both
+  PowerShell and POSIX surfaces.
 - Migration registry, stable diagnostic codes/paths, and 100% SDK statement
   coverage gate.
 - Pinned NousResearch Hermes Agent real-project example.

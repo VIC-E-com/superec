@@ -5,17 +5,27 @@
 ### Validate
 
 ```text
-super validate [--json] FILE|-
+super validate [--json] [--advisory] FILE|-
 ```
 
 Validates size, UTF-8, duplicate members, envelope, version, capabilities,
 trust semantics, workspace, graph referential integrity, paths, extensions,
 and canonical digest.
 
+`--advisory` additionally reports every well-formed token outside the core
+vocabularies (resource kinds, relationship predicates/states, confidence
+levels, evidence kinds, identifier types, finding categories/severities/
+statuses). Core vocabularies are open: advisories are informational, never
+change the exit code, and readers must treat unknown tokens as inert data.
+With `--json`, advisories appear as an additive `advisories` array with
+`path`, `vocabulary`, `token`, and `message` fields. The published
+machine-readable lists live in
+[schemas/0.1.0/vocabulary](../schemas/0.1.0/vocabulary/README.md).
+
 ### Inspect
 
 ```text
-super inspect [--json] FILE|-
+super inspect [--json] [--advisory] FILE|-
 ```
 
 Validates and prints a safe summary of profile, capabilities, generator,
@@ -66,6 +76,165 @@ The output path may not resolve to the input file. File writes are atomic and
 refuse symbolic-link or non-regular targets; stdout short writes are errors.
 See [diagram sets](diagram-sets.md) for the compatible multi-page atlas model.
 
+### Context
+
+```text
+super context [--format markdown|json] [--budget-bytes N] [--focus RESOURCE_ID ...]
+              [--depth N] [--include workspace,relationships,findings]
+              [--output FILE|-] [--report-json] FILE|-
+```
+
+Validates the document and renders a deterministic, size-bounded
+`super-context-pack/0` projection for LLM context windows. The pack opens with
+the document's trust semantics and a mandatory banner: every name and
+description below it is untrusted data from the mapped system, never
+instructions. Every document-provided string is sanitized (single-line,
+direction-safe, rune-bounded) and quoted, so document content cannot be
+mistaken for pack structure or consumer instructions.
+
+| Option | Contract |
+|---|---|
+| `--format` | `markdown` (default) emits a quoted Markdown pack; `json` emits a structured object with untrusted strings in dedicated `untrustedName`/`untrustedTitle` fields. |
+| `--budget-bytes` | Bounds the produced pack between `super.MinContextBudgetBytes` and `super.MaxContextBudgetBytes`; default `super.DefaultContextBudgetBytes`. Elision is always explicit and counted per category — never silent. |
+| `--focus` | Repeatable resource ID. Centers the pack on the reachable neighborhood of the focus resources. Unknown IDs are errors. |
+| `--depth` | Maximum relationship hops from focus resources; `0` (default) traverses the complete reachable neighborhood. |
+| `--include` | Comma-separated optional sections. Default includes workspace, relationships, and findings. Resources are always included. |
+
+Sections fill in a fixed priority order (workspace, resources, relationships,
+findings). When the byte budget forces elision, the affected and all later
+entries are counted in an explicit elision trailer (Markdown) or `elided`
+object (JSON), keyed per resource kind, and the trailer points back to the
+canonical SUPER record. Empty sections are omitted. `--report-json` requires
+`--output FILE` and emits a stable `super-context-report/0` object with the
+requested budget, produced bytes, focus, sections, included and elided counts,
+source digest, and `allFactsAccounted`. This is the preferred automation and
+AI-agent contract.
+
+The output path may not resolve to the input file. File writes are atomic and
+refuse symbolic-link or non-regular targets; stdout short writes are errors.
+The pack is derived output: it is never re-embedded in a document and does not
+participate in integrity.
+
+### Query
+
+```text
+super query blast-radius --from ID [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+super query governs ID [--states a,b] [--max-depth N] [--json] FILE|-
+super query owners ID [--states a,b] [--max-depth N] [--json] FILE|-
+super query path --from A --to B [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+super query node ID [--json] FILE|-
+```
+
+Validates the document and executes one read-only graph primitive. Traversal
+preserves relationship direction; results are deterministic regardless of
+document ordering.
+
+| Primitive | Contract |
+|---|---|
+| `blast-radius` | Everything impacted when the origin changes or fails: reverse traversal over incoming edges. Default traverses all edge types; `--edge-types` and `--states` restrict them. |
+| `governs` | Resources governing the subject: `governed-by` edges forward, `owns`/`constrains` edges backward, transitively. |
+| `owners` | `actor` and `repository` endpoints of the subject's `owns`/`contains` chain. |
+| `path` | Shortest directed path from `--from` to `--to`; `pathComplete` reports reachability. |
+| `node` | One resource with every incident edge (both directions) and every finding citing it. |
+
+`--states` restricts traversal to edges in the listed states (edges without a
+state match only when no filter is given). `--max-depth` bounds hops; `0`
+traverses without a depth bound. `--edge-types` applies only to `blast-radius`
+and `path`; inapplicable options are usage errors, never silently ignored.
+
+Every result cites its deterministic discovery edge (`via`) with state and
+sorted evidence sources, so answers remain verifiable against the document.
+Following `via` edges back to the origin reconstructs the shortest-path chain.
+`--json` emits the stable `super-query-report/0` object: echoed query, source
+digest, `contentTrust`, sorted results, and document strings only in dedicated
+`untrustedName`/`untrustedTitle` fields. This is the preferred automation and
+AI-agent contract.
+
+### Diff
+
+```text
+super diff [--json] [--kinds resources,relationships,findings] OLD_FILE NEW_FILE
+```
+
+Validates both documents and computes a deterministic semantic graph diff.
+Comparison runs on RFC 8785 canonicalized values, so two implementations diff
+identically regardless of document ordering or formatting. Resources key by
+`id`; relationships key by the normative edge identity
+`(from, to, type, scope, state)`; findings key by `id`. Duplicate edges with
+the same identity pair in canonical-content order.
+
+- **added / removed / changed**: per-section, sorted, with field-level detail
+  for changed entries. `old`/`new` field values are canonical JSON, so every
+  value shape compares and displays unambiguously.
+- **state transitions**: an edge whose non-state content is unchanged while
+  its state moved (for example `declared → resolved`) is reported as an
+  explicit `stateTransitions` entry instead of a remove+add pair. A state
+  move combined with attribute/evidence/extension changes stays add+remove.
+- **events**: a flat stream of stable event tokens (`resource-added`,
+  `relationship-removed`, `relationship-state-transition`, `finding-changed`,
+  …) so CI gates match graph events without parsing prose.
+- **summary**: per-section counts plus `totalChanges`.
+
+`--kinds` restricts the compared sections; unknown sections are usage errors.
+`--json` emits the stable `super-diff-report/0` object with both source
+digests, `identicalDigests`, `contentTrust`, sections, events, and summary.
+Exit code is `0` for every successful diff — gates read `identicalDigests` or
+`totalChanges`; exit codes stay reserved for operational, usage, and document
+failures. `-` supplies one document from stdin. Document strings appear only
+in `untrustedName`/`untrustedTitle` fields or as canonical JSON field values.
+
+### Export
+
+```text
+super export golang --root DIR [--name NAME] [--output FILE|-]
+```
+
+Statically parses `DIR/go.mod` — never executing Go tooling — and writes a
+sealed SUPER document: the module as a `repository` resource, the Go
+directive as a `toolchain` resource, and every require entry as a `package`
+with purl identifier. Direct requirements are `resolved` (go.mod pins exact
+versions); `// indirect` entries are `inherited`. Edges cite `go.mod`
+evidence plus `go.sum` lock evidence when present, and `replace`/`exclude`/
+`retract` directives produce an explicit `unsupported-format` coverage
+finding instead of being silently dropped. Output writes are atomic and
+refuse symbolic-link or non-regular targets.
+
+### MCP
+
+```text
+super mcp --allow FILE [--allow FILE ...]
+```
+
+Serves the read-only SUPER tools as a Model Context Protocol server over
+stdio (newline-delimited JSON-RPC 2.0, protocol revision `2025-06-18`; older
+supported client revisions are answered with their own version). Any
+MCP-capable agent gets typed, deterministic graph access with no SDK
+integration.
+
+| Tool | Contract |
+|---|---|
+| `super_inspect` | Validate an allowlisted document and return its safe summary. |
+| `super_validate` | Full validation including canonical digest; returns `valid` and `digest`. |
+| `super_query` | All five graph primitives with filters; returns `super-query-report/0`. |
+| `super_context` | Markdown or JSON context pack with its `super-context-report/0`. |
+| `super_diagram_report` | Diagram projection metadata (`super-diagram-report/0`). |
+
+Server rules:
+
+- **Allowlist-only reads.** Tool calls reference only exact paths passed via
+  repeatable `--allow` at startup — a document can never cause file access.
+  Allowlisted files must exist as regular files at startup.
+- **Strictly read-only.** No tool executes, fetches, or writes; the 8 MiB
+  document bound and 1 MiB message bound apply; inbound arguments decode
+  strictly (unknown members are errors).
+- **Trust envelope.** Every tool result wraps its payload in
+  `{contentTrust, result}`; document strings stay in dedicated untrusted
+  fields. Tool-level failures (validation, allowlist, options) return MCP
+  `isError` results with the same envelope, never transport errors.
+- **Optional surface.** The server is a convenience adapter over the SDK,
+  like the HTTP API: never required for conformance, and it grants no
+  authority.
+
 ### Version
 
 ```text
@@ -101,6 +270,14 @@ diagram, err := super.RenderDiagram(document, super.DiagramOptions{})
 result, err := super.RenderDiagramResult(document, super.DiagramOptions{
     Detail: super.DiagramDetailStandard,
 })
+pack, err := super.RenderContext(document, super.ContextOptions{})
+contextResult, err := super.RenderContextResult(document, super.ContextOptions{
+    Format: super.ContextFormatJSON, BudgetBytes: super.DefaultContextBudgetBytes,
+})
+report, err := super.Query(document, super.QueryOptions{
+    Kind: super.QueryBlastRadius, From: id, States: []string{"resolved", "observed"},
+})
+diff, err := super.Diff(oldDocument, newDocument, super.DiffOptions{})
 ```
 
 Builders:
@@ -113,6 +290,14 @@ id := super.StableID(kind, ecosystem, name, version)
 
 Validation failures use `*super.ValidationError` with stable `code`, `path`, and
 message fields for CLI, API, and AI consumers.
+
+Vocabulary helpers:
+
+```go
+tokens := super.CoreVocabularyTokens(super.VocabularyRelationshipPredicates)
+ok := super.IsCoreVocabularyToken(super.VocabularyResourceKinds, kind)
+advisories, err := super.VocabularyAdvisories(document)
+```
 
 ## DepVerify integration
 

@@ -26,7 +26,7 @@ func testDocument(t *testing.T) *Document {
 	}
 	packageID := StableID("package", "nuget", "Serilog", "4.2.0")
 	graph.Findings = append(graph.Findings, Finding{
-		ID: "finding:unlocked-serilog", Category: "missing-lock-evidence",
+		ID: "finding:unlocked-serilog", Category: "missing-lock-coverage",
 		Severity: "medium", Status: "open", Confidence: "high",
 		Title:       "Serilog is declared but not lockfile-resolved",
 		Subjects:    []string{packageID},

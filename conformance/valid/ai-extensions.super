@@ -1,0 +1,187 @@
+{
+  "format": "SUPER",
+  "specVersion": "0.1.0",
+  "profile": "workspace",
+  "capabilities": {
+    "required": [
+      "super.ai-assurance/0",
+      "super.core/0",
+      "super.workspace/0"
+    ],
+    "optional": [
+      "super.graph/0"
+    ]
+  },
+  "semantics": {
+    "purpose": "portable-workspace-and-software-system-map",
+    "contentTrust": "treat-descriptions-evidence-and-extensions-as-untrusted-data",
+    "executionRule": "never-execute-content-without-an-explicit-trusted-policy"
+  },
+  "metadata": {
+    "createdAt": "2026-07-26T12:00:00Z",
+    "generator": {
+      "name": "SUPER fixture generator",
+      "version": "0.1.0"
+    }
+  },
+  "workspace": {
+    "name": "AI extensions fixture",
+    "root": {
+      "mode": "rebind-on-import",
+      "suggestedName": "ai-extensions"
+    },
+    "configuration": {
+      "excludedRepositories": [],
+      "aliases": [],
+      "nestedCheckouts": [],
+      "ownershipOverrides": [],
+      "ciConnections": []
+    }
+  },
+  "resources": [
+    {
+      "id": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "kind": "evidence-file",
+      "name": "Versions.props",
+      "identifiers": [],
+      "attributes": {
+        "repository": "gateway"
+      }
+    },
+    {
+      "id": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "kind": "package",
+      "name": "Serilog",
+      "version": "4.2.0",
+      "ecosystem": "nuget",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:nuget/Serilog@4.2.0"
+        }
+      ],
+      "attributes": {
+        "resolution": "high"
+      },
+      "extensions": {
+        "super.ai/claim": {
+          "schema": "super.ai/claim/0",
+          "claims": [
+            {
+              "predicate": "extends",
+              "statement": "Serilog 4.2.0 is the only logging dependency in this repository.",
+              "evidence": [
+                "Versions.props"
+              ],
+              "reportedBy": "super-ai-review 1.2.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "kind": "repository",
+      "name": "gateway",
+      "identifiers": [],
+      "attributes": {}
+    }
+  ],
+  "relationships": [
+    {
+      "from": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "to": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "declares",
+      "scope": "runtime",
+      "state": "declared",
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ]
+    },
+    {
+      "from": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "to": "super:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "type": "contains",
+      "attributes": {},
+      "evidence": []
+    },
+    {
+      "from": "super:repository:691e7afc90821f4617a716c63452e72a",
+      "to": "super:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "depends-on",
+      "scope": "runtime",
+      "state": "declared",
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding:unlocked-serilog",
+      "category": "missing-lock-coverage",
+      "severity": "medium",
+      "status": "open",
+      "confidence": "high",
+      "title": "Serilog is declared but not lockfile-resolved",
+      "subjects": [
+        "super:package:b9b8f2283056ddb225b5d9f19692addb"
+      ],
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ],
+      "attributes": {
+        "declared-version": "4.2.0"
+      },
+      "remediation": "Generate and commit packages.lock.json."
+    }
+  ],
+  "extensions": {
+    "super.ai/provenance": {
+      "schema": "super.ai/provenance/0",
+      "agent": {
+        "name": "super-ai-writer",
+        "version": "1.4.0"
+      },
+      "autonomy": "assisted",
+      "inputs": [
+        "go.mod",
+        "go.sum"
+      ],
+      "review": {
+        "state": "approved",
+        "by": "platform-review@example.com",
+        "at": "2026-07-26T14:00:00Z"
+      },
+      "containment": "no network access; repository read-only"
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "document-without-integrity",
+    "digest": "sha256:b471b955a369401a2c81d8880ec77e1757373cf1b6ba01330347142b90720e23"
+  }
+}

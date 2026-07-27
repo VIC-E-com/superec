@@ -1,0 +1,10 @@
+{
+  "vocabulary": "finding-statuses",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "open",
+    "resolved",
+    "superseded"
+  ]
+}

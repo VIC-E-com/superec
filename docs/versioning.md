@@ -1,7 +1,8 @@
 # Versioning and compatibility
 
 `VERSION`, `version.go`, the schema directory, CLI build metadata, changelog,
-and specification document are checked together by build scripts.
+specification document, and `typescript/package.json` are checked together by
+build scripts on both PowerShell and POSIX surfaces.
 
 ## Specification
 

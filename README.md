@@ -71,6 +71,13 @@ super validate system.super
 super inspect --json system.super
 super diagram --detail auto --output architecture.mmd system.super
 super diagram --detail overview --output architecture.mmd --report-json system.super
+super context --budget-bytes 65536 system.super
+super context --format json --focus super:service:payments --output pack.json --report-json system.super
+super query blast-radius --from super:package:openssl --states resolved,observed system.super
+super query node super:service:payments --json system.super
+super diff --json old.super new.super
+super export golang --root . --output system.super
+super mcp --allow system.super
 super canonicalize --output canonical.json system.super
 ```
 
@@ -89,6 +96,7 @@ Design references:
 - [Extension contract](docs/extensions.md)
 - [Ecosystem analysis and product boundary](docs/ecosystem-analysis.md)
 - [DepVerify HTTP integration](docs/http-api.md)
+- [TypeScript SDK scaffold](typescript/README.md)
 
 ## Contributing — required reading
 

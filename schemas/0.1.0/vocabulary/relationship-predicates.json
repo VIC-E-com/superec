@@ -1,0 +1,28 @@
+{
+  "vocabulary": "relationship-predicates",
+  "specVersion": "0.1.0",
+  "status": "core",
+  "tokens": [
+    "affects",
+    "builds",
+    "calls",
+    "constrains",
+    "contains",
+    "declares",
+    "depends-on",
+    "deploys",
+    "governed-by",
+    "implements",
+    "imports",
+    "mitigates",
+    "owns",
+    "produces",
+    "publishes",
+    "reads",
+    "resolves-to",
+    "runs-on",
+    "supersedes",
+    "tests",
+    "writes"
+  ]
+}

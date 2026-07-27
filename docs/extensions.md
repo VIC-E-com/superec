@@ -58,6 +58,18 @@ extension to another object changes its context and is not preservation.
 
 Extension schemas SHOULD be published under an immutable versioned URL and
 SHOULD identify the compatible SUPER specification and capability versions.
+
+## Registered project extensions
+
+The SUPER project registers these keys in its reserved `super.*` owner space:
+
+| Key | Convention | Payload schema |
+|---|---|---|
+| `super.ai/claim` | Advisory AI assertions, separate from the evidence graph: [docs](extensions/super-ai-claim.md) | [schema](../schemas/0.1.0/extensions/super.ai.claim.schema.json) |
+| `super.ai/provenance` | Producer disclosure (agent, autonomy, review, containment): [docs](extensions/super-ai-provenance.md) | [schema](../schemas/0.1.0/extensions/super.ai.provenance.schema.json) |
+
+`conformance/valid/ai-extensions.super` carries both payloads and is
+validated by the conformance suite.
 Secrets and host-specific absolute paths remain forbidden even inside an
 extension.
 

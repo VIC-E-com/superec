@@ -29,6 +29,40 @@ jobs:
         shell: sh
         run: ./scripts/verify.sh
 
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: typescript/package-lock.json
+      - name: Test TypeScript SDK
+        working-directory: typescript
+        run: npm ci && npm test
+
+  agent-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Agent manifest (dogfood)
+        id: manifest
+        uses: ./actions/agent-manifest
+        with:
+          cli-source: build
+          super-checkout: .
+          golang-root: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: super-agent-manifest
+          path: ${{ steps.manifest.outputs.report-file }}
+          if-no-files-found: error
+
   build:
     needs: verify
     runs-on: ubuntu-latest
