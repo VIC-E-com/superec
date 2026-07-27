@@ -94,6 +94,23 @@ Versioning; specification stability is separate from SDK package stability.
   monotonic action-sensitivity annotations for AI agents (inert tokens only —
   imperative prose is unrepresentable by schema; consumers can never gain
   authority from any value), with payload schema and validated fixture.
+- `super export npm`: static package.json + package-lock.json (v2/v3)
+  exporter — declared ranges and lock-resolved pins as separate claims,
+  dev/peer/optional scopes, transitive lock packages as `inherited` edges,
+  canonical npm purls with percent-encoded scopes, lock integrity strings as
+  attributes, a `missing-lock-coverage` drift finding when manifest and lock
+  disagree, and explicit findings for workspaces, overrides, resolutions,
+  bundled dependencies, v1 lockfiles, and invalid names.
+- `super export backstage`: static, offline Backstage Software Catalog
+  importer following a normative mapping profile (docs/backstage-mapping.md)
+  — core kinds and forward relations become `declared`-state claims with
+  `backstage` typed identifiers and token-keyed provenance attributes,
+  unresolved references become counted stubs, and skipped kinds, unknown
+  relations, duplicates, and malformed references are accounted in a
+  coverage finding instead of disappearing.
+- AI-readiness contract (docs/ai-readiness.md): the complete AI plug-in
+  surface, predicted AI evolution vectors with their additive absorption
+  paths, and the named invariants every future extension must preserve.
 - Derived index sidecar contract (`super-index/0`, docs/super-index.md):
   deterministic `super index plan` entry lists with RFC 8785 per-resource
   content hashes, and `super index verify` freshness checking (source digest,

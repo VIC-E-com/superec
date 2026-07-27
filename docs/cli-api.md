@@ -200,6 +200,36 @@ finding instead of being silently dropped. Output writes are atomic and
 refuse symbolic-link or non-regular targets.
 
 ```text
+super export npm --root DIR [--name NAME] [--output FILE|-]
+```
+
+Statically parses `DIR/package.json` (and `DIR/package-lock.json` v2/v3 when
+present) — never executing npm — and writes a sealed SUPER document: the
+package as a `repository` resource, `engines.node` as a declared `toolchain`
+constraint, and every dependency as a `package` with a canonical npm purl
+(scope markers percent-encoded). Declared ranges and lock-resolved versions
+stay separate claims: direct dependencies are `resolved` with pinned versions
+and lock evidence when the lockfile covers them and `declared` otherwise;
+lock-only transitive packages are `inherited` with dev/optional scopes from
+lock flags. Manifest-vs-lock drift produces a `missing-lock-coverage`
+finding, and workspaces, overrides, resolutions, bundled dependencies, v1
+lockfiles, and invalid names are accounted in explicit findings instead of
+disappearing. Inputs are bounded (1 MiB manifest, 8 MiB lock).
+
+```text
+super export backstage --entities FILE [--name NAME] [--output FILE|-]
+```
+
+Maps a Backstage Software Catalog entities dump (bare array or `items`
+wrapper from the catalog API) onto a sealed document of `declared`-state
+claims, following the normative
+[Backstage mapping profile](backstage-mapping.md): core kinds and forward
+relations mapped, catalog locations carried as token-keyed attributes (never
+fabricated evidence paths), unresolved references materialized as counted
+stubs, and everything unrepresented accounted in an `unsupported-format`
+coverage finding. Static and offline; input bounded at 8 MiB.
+
+```text
 super export okf --output DIR [--report-json] FILE|-
 ```
 

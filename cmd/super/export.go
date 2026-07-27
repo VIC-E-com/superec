@@ -12,23 +12,127 @@ import (
 	"time"
 
 	super "vic-e.com/super"
+	"vic-e.com/super/internal/backstage"
 	"vic-e.com/super/internal/lockfile/golang"
+	"vic-e.com/super/internal/lockfile/npm"
 )
 
 func runExport(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
-		_, _ = fmt.Fprintln(stderr, "super export: a target is required (golang, okf)")
+		_, _ = fmt.Fprintln(stderr, "super export: a target is required (golang, npm, backstage, okf)")
 		return 2
 	}
 	switch args[0] {
 	case "golang":
 		return runExportGolang(args[1:], stdout, stderr)
+	case "npm":
+		return runExportNPM(args[1:], stdout, stderr)
+	case "backstage":
+		return runExportBackstage(args[1:], stdout, stderr)
 	case "okf":
 		return runExportOKF(args[1:], stdin, stdout, stderr)
 	default:
-		_, _ = fmt.Fprintf(stderr, "super export: unsupported target %q (want golang or okf)\n", args[0])
+		_, _ = fmt.Fprintf(stderr, "super export: unsupported target %q (want golang, npm, backstage, or okf)\n", args[0])
 		return 2
 	}
+}
+
+func runExportNPM(args []string, stdout, stderr io.Writer) int {
+	flags := flag.NewFlagSet("super export npm", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	root := flags.String("root", ".", "directory containing package.json")
+	name := flags.String("name", "", "workspace name; default is the package name")
+	output := flags.String("output", "-", `output file; "-" writes stdout`)
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
+	if flags.NArg() != 0 {
+		_, _ = fmt.Fprintln(stderr, "super export npm: positional arguments are not accepted; use --root DIR")
+		return 2
+	}
+	document, err := npm.Export(*root, npm.Options{
+		Name:      *name,
+		CreatedAt: time.Now().UTC(),
+		Generator: super.Generator{Name: "super export npm", Version: version},
+	})
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+		return 1
+	}
+	data, err := super.Marshal(document)
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+		return 1
+	}
+	if *output == "-" {
+		if err := writeComplete(stdout, data); err != nil {
+			_, _ = fmt.Fprintln(stderr, "super export npm output:", err)
+			return 1
+		}
+		return 0
+	}
+	if err := writeAtomic(*output, data); err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+		return 1
+	}
+	summary := super.Inspect(document)
+	_, _ = fmt.Fprintf(stdout, "SUPER export written: %s · %s · %d resources · %d relationships · %d findings\n",
+		*output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
+	return 0
+}
+
+func runExportBackstage(args []string, stdout, stderr io.Writer) int {
+	flags := flag.NewFlagSet("super export backstage", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	entities := flags.String("entities", "", "entities JSON file from the catalog API (required)")
+	name := flags.String("name", "", `workspace name; default is "backstage-catalog"`)
+	output := flags.String("output", "-", `output file; "-" writes stdout`)
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
+	if flags.NArg() != 0 {
+		_, _ = fmt.Fprintln(stderr, "super export backstage: positional arguments are not accepted; use --entities FILE")
+		return 2
+	}
+	if strings.TrimSpace(*entities) == "" {
+		_, _ = fmt.Fprintln(stderr, "super export backstage: --entities FILE is required")
+		return 2
+	}
+	document, err := backstage.ExportFile(*entities, backstage.Options{
+		Name:      *name,
+		CreatedAt: time.Now().UTC(),
+		Generator: super.Generator{Name: "super export backstage", Version: version},
+	})
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
+		return 1
+	}
+	data, err := super.Marshal(document)
+	if err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
+		return 1
+	}
+	if *output == "-" {
+		if err := writeComplete(stdout, data); err != nil {
+			_, _ = fmt.Fprintln(stderr, "super export backstage output:", err)
+			return 1
+		}
+		return 0
+	}
+	if err := writeAtomic(*output, data); err != nil {
+		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
+		return 1
+	}
+	summary := super.Inspect(document)
+	_, _ = fmt.Fprintf(stdout, "SUPER export written: %s · %s · %d resources · %d relationships · %d findings\n",
+		*output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
+	return 0
 }
 
 func runExportGolang(args []string, stdout, stderr io.Writer) int {
