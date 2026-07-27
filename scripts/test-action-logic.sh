@@ -37,6 +37,7 @@ digest=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => conso
 findings=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).findings))')
 echo "digest=$digest" >> "$GITHUB_OUTPUT"
 echo "findings=$findings" >> "$GITHUB_OUTPUT"
+echo "report-file=$WORK" >> "$GITHUB_OUTPUT"
 
 cp "$DOC" "$PROJECT/manifest.super"
 "$SUPER_BIN" diff --json "$PROJECT/manifest.super" "$DOC" > "$WORK/diff-report.json"

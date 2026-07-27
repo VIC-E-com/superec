@@ -40,7 +40,7 @@ inputs:
   golang-root:
     description: Directory containing go.mod for the exporter (used when super-file is empty).
     required: false
-    default: ${{ github.workspace }}
+    default: .
   base-file:
     description: >-
       Base manifest to diff against (typically manifest.super refreshed by a
@@ -147,7 +147,7 @@ runs:
         findings=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).findings))')
         echo "digest=$digest" >> "$GITHUB_OUTPUT"
         echo "findings=$findings" >> "$GITHUB_OUTPUT"
-        echo "report-file=$work" >> "$GITHUB_OUTPUT"
+        echo "report-file=$WORK" >> "$GITHUB_OUTPUT"
         total_changes=""
         if [ -f "${{ inputs.base-file }}" ]; then
           "$SUPER_BIN" diff --json "${{ inputs.base-file }}" "$DOC" > "$WORK/diff-report.json"

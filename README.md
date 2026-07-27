@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/super-icon.svg" alt="SUPER — three connected software record layers forming an abstract letter S" width="96" />
+</p>
+
 # SUPER
 
 SUPER (Software Unified Portable Ecosystem Record) is an open, graph-native
@@ -39,12 +43,16 @@ A conforming `.super` file is:
 
 ```text
 .
-├── cmd/super/             Reference CLI
-├── conformance/           Cross-SDK valid and invalid fixtures
-├── docs/                  Normative specification and architecture guidance
+├── cmd/super/             Reference CLI (11 commands)
+├── conformance/           Manifest-driven valid and invalid fixtures
+├── docs/                  Specification, drafts, and architecture guidance
+│   └── assets/            SUPER icon and documentation media
 ├── examples/              Human-readable SUPER documents
-├── schemas/               Immutable versioned JSON Schemas
+├── actions/               Composite agent-manifest GitHub Action
+├── internal/              MCP server, go.mod exporter, fixture generators
+├── schemas/               Immutable versioned schemas and core vocabularies
 ├── scripts/               Windows and POSIX verification entry points
+├── typescript/            TypeScript SDK scaffold
 ├── *.go                   Go reference SDK
 ├── GOVERNANCE.md
 ├── SECURITY.md

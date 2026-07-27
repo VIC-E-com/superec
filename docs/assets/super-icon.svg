@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>SUPER</title>
+  <desc>Three connected software record layers forming an abstract letter S.</desc>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="#071017"/>
+  <path d="M47 17H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17" fill="none" stroke="#71F1C4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
