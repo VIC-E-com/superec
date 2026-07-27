@@ -94,6 +94,28 @@ Versioning; specification stability is separate from SDK package stability.
   monotonic action-sensitivity annotations for AI agents (inert tokens only —
   imperative prose is unrepresentable by schema; consumers can never gain
   authority from any value), with payload schema and validated fixture.
+- `super export maven`, `super export pypi`, and `super export cargo`:
+  three more static ecosystem exporters on the shared recipe — Maven
+  `dependencyManagement` as central policy with single-hop `${property}`
+  resolution and range-aware constraint handling; pip `requirements.in` +
+  `requirements.txt` as declared source and compiled pin set with PEP 503
+  matching, marker/hash accounting, and drift findings; Cargo manifest and
+  lock through a bounded TOML-subset parser with rename/git/path handling,
+  checksum content hashes, and deliberate non-guessing when a lock holds
+  several versions of one crate. Each package carries 100% statement
+  coverage, deterministic output, and explicit coverage findings; the CLI
+  export runner is now shared across all six workspace exporters.
+- `super export dotnet`: static .NET workspace exporter implementing the
+  specification's central-version provenance model — nearest-ancestor
+  `Directory.Packages.props` governance with `central-policy` attributes and
+  `central-version` evidence, `VersionOverride` handling, single-hop
+  `$(Property)` resolution through `Directory.Build.props`/`Versions.props`
+  at medium confidence, unresolvable expressions preserved at low confidence
+  with an `unresolved-version` finding, `packages.lock.json` pins and
+  transitive/central-transitive edges, `global.json` toolchain constraints,
+  framework-divergent pin detection, and explicit accounting for conditions,
+  imports, `nuget.config`, and legacy `packages.config`; bounded walk and
+  inputs, deterministic output, 100% package statement coverage.
 - `super export npm`: static package.json + package-lock.json (v2/v3)
   exporter — declared ranges and lock-resolved pins as separate claims,
   dev/peer/optional scopes, transitive lock packages as `inherited` edges,

@@ -217,6 +217,57 @@ lockfiles, and invalid names are accounted in explicit findings instead of
 disappearing. Inputs are bounded (1 MiB manifest, 8 MiB lock).
 
 ```text
+super export dotnet --root DIR [--name NAME] [--output FILE|-]
+```
+
+Statically maps a .NET workspace — project files, central package management
+(`Directory.Packages.props`), `Directory.Build.props`/`Versions.props`
+property indirection, `packages.lock.json`, and `global.json` — onto a
+sealed document without executing MSBuild. Declaration, central policy,
+property resolution, and lock resolution stay separate claims with their own
+evidence and confidence: central edges carry a `central-policy` attribute
+and `central-version` evidence naming the exact governing props file, one
+bounded property hop resolves `$(Version)` indirection at medium confidence,
+and anything unprovable statically stays an expression with low confidence
+plus an `unresolved-version` finding. Framework-divergent lock pins,
+missing lock coverage, conditions, custom imports, and legacy files are all
+accounted in findings. The full static-semantics contract is
+[docs/dotnet-export.md](dotnet-export.md).
+
+```text
+super export maven --root DIR [--name NAME] [--output FILE|-]
+super export pypi --root DIR [--name NAME] [--output FILE|-]
+super export cargo --root DIR [--name NAME] [--output FILE|-]
+```
+
+Same static recipe for three more ecosystems, never executing their tools:
+
+- **maven** reads one `pom.xml`: `dependencyManagement` acts as the central
+  version policy (`central-policy` attribute + `central-version` evidence),
+  `${property}` indirection resolves through the pom's own properties in a
+  single bounded hop (medium confidence; `${project.version}` included), and
+  unprovable expressions stay constraints at low confidence with an
+  `unresolved-version` finding. Modules, profiles, BOM imports, exclusions,
+  system paths, and parent resolution beyond in-file coordinates are counted
+  in findings. Range constraints never become pins.
+- **pypi** reads `requirements.txt`, and when `requirements.in` is present
+  treats the pair as declared source + compiled pin set: `.in` entries
+  resolve against `.txt` `==` pins (manifest + lockfile evidence), compiled
+  transitive pins become `inherited` edges, and declared-but-unpinned
+  requirements produce a `missing-lock-coverage` finding. PEP 503 name
+  normalization drives matching and purls; markers become `conditional`
+  attributes; `--hash` counts, includes, editables, URL requirements, and
+  `pyproject.toml` are accounted.
+- **cargo** reads `Cargo.toml` + `Cargo.lock` through a bounded TOML-subset
+  parser: runtime/dev/build scopes, renames (`package =`) honored with an
+  `alias` attribute, git/path sources marked and counted, lock pins with
+  checksums as `content-hash`, lock-only crates as `inherited` edges, and —
+  when the lock holds several versions of one crate — the edge deliberately
+  stays declared with the candidates listed rather than guessing
+  (`ambiguous-lock-matches`). `rust-version` becomes a declared toolchain
+  constraint.
+
+```text
 super export backstage --entities FILE [--name NAME] [--output FILE|-]
 ```
 

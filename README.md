@@ -86,6 +86,10 @@ super query node super:service:payments --json system.super
 super diff --json old.super new.super
 super export golang --root . --output system.super
 super export npm --root . --output system.super
+super export dotnet --root . --output system.super
+super export maven --root . --output system.super
+super export pypi --root . --output system.super
+super export cargo --root . --output system.super
 super export backstage --entities entities.json --output catalog.super
 super export okf --output bundle/ --report-json system.super
 super mcp --allow system.super

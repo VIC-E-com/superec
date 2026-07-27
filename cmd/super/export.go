@@ -13,35 +13,115 @@ import (
 
 	super "vic-e.com/super"
 	"vic-e.com/super/internal/backstage"
+	"vic-e.com/super/internal/lockfile/cargo"
+	"vic-e.com/super/internal/lockfile/dotnet"
 	"vic-e.com/super/internal/lockfile/golang"
+	"vic-e.com/super/internal/lockfile/maven"
 	"vic-e.com/super/internal/lockfile/npm"
+	"vic-e.com/super/internal/lockfile/pypi"
 )
+
+// workspaceExporters are the directory-rooted ecosystem exporters. Each maps
+// a source tree onto a sealed document through the shared CLI contract.
+var workspaceExporters = map[string]struct {
+	rootUsage string
+	nameUsage string
+	export    func(root string, options exportOptions) (*super.Document, error)
+}{
+	"golang": {
+		rootUsage: "directory containing go.mod",
+		nameUsage: "workspace name; default is the module path",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return golang.Export(root, golang.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+	"npm": {
+		rootUsage: "directory containing package.json",
+		nameUsage: "workspace name; default is the package name",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return npm.Export(root, npm.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+	"dotnet": {
+		rootUsage: "workspace directory containing project files",
+		nameUsage: "workspace name; default is the root directory name",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return dotnet.Export(root, dotnet.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+	"maven": {
+		rootUsage: "directory containing pom.xml",
+		nameUsage: "workspace name; default is groupId:artifactId",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return maven.Export(root, maven.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+	"pypi": {
+		rootUsage: "directory containing requirements.txt",
+		nameUsage: "workspace name; default is the root directory name",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return pypi.Export(root, pypi.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+	"cargo": {
+		rootUsage: "directory containing Cargo.toml",
+		nameUsage: "workspace name; default is the crate name",
+		export: func(root string, options exportOptions) (*super.Document, error) {
+			return cargo.Export(root, cargo.Options{
+				Name: options.name, CreatedAt: options.createdAt, Generator: options.generator,
+			})
+		},
+	},
+}
+
+type exportOptions struct {
+	name      string
+	createdAt time.Time
+	generator super.Generator
+}
+
+const exportTargets = "golang, npm, dotnet, maven, pypi, cargo, backstage, okf"
 
 func runExport(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
-		_, _ = fmt.Fprintln(stderr, "super export: a target is required (golang, npm, backstage, okf)")
+		_, _ = fmt.Fprintf(stderr, "super export: a target is required (%s)\n", exportTargets)
 		return 2
 	}
+	if exporter, exists := workspaceExporters[args[0]]; exists {
+		return runWorkspaceExport(args[0], exporter.rootUsage, exporter.nameUsage, exporter.export,
+			args[1:], stdout, stderr)
+	}
 	switch args[0] {
-	case "golang":
-		return runExportGolang(args[1:], stdout, stderr)
-	case "npm":
-		return runExportNPM(args[1:], stdout, stderr)
 	case "backstage":
 		return runExportBackstage(args[1:], stdout, stderr)
 	case "okf":
 		return runExportOKF(args[1:], stdin, stdout, stderr)
 	default:
-		_, _ = fmt.Fprintf(stderr, "super export: unsupported target %q (want golang, npm, backstage, or okf)\n", args[0])
+		_, _ = fmt.Fprintf(stderr, "super export: unsupported target %q (want %s)\n", args[0], exportTargets)
 		return 2
 	}
 }
 
-func runExportNPM(args []string, stdout, stderr io.Writer) int {
-	flags := flag.NewFlagSet("super export npm", flag.ContinueOnError)
+func runWorkspaceExport(
+	target, rootUsage, nameUsage string,
+	export func(string, exportOptions) (*super.Document, error),
+	args []string, stdout, stderr io.Writer,
+) int {
+	command := "super export " + target
+	flags := flag.NewFlagSet(command, flag.ContinueOnError)
 	flags.SetOutput(stderr)
-	root := flags.String("root", ".", "directory containing package.json")
-	name := flags.String("name", "", "workspace name; default is the package name")
+	root := flags.String("root", ".", rootUsage)
+	name := flags.String("name", "", nameUsage)
 	output := flags.String("output", "-", `output file; "-" writes stdout`)
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -50,37 +130,41 @@ func runExportNPM(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	if flags.NArg() != 0 {
-		_, _ = fmt.Fprintln(stderr, "super export npm: positional arguments are not accepted; use --root DIR")
+		_, _ = fmt.Fprintf(stderr, "%s: positional arguments are not accepted; use --root DIR\n", command)
 		return 2
 	}
-	document, err := npm.Export(*root, npm.Options{
-		Name:      *name,
-		CreatedAt: time.Now().UTC(),
-		Generator: super.Generator{Name: "super export npm", Version: version},
+	document, err := export(*root, exportOptions{
+		name:      *name,
+		createdAt: time.Now().UTC(),
+		generator: super.Generator{Name: command, Version: version},
 	})
 	if err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+		_, _ = fmt.Fprintf(stderr, "%s: %v\n", command, err)
 		return 1
 	}
+	return writeExportedDocument(command, *output, document, stdout, stderr)
+}
+
+func writeExportedDocument(command, output string, document *super.Document, stdout, stderr io.Writer) int {
 	data, err := super.Marshal(document)
 	if err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+		_, _ = fmt.Fprintf(stderr, "%s: %v\n", command, err)
 		return 1
 	}
-	if *output == "-" {
+	if output == "-" {
 		if err := writeComplete(stdout, data); err != nil {
-			_, _ = fmt.Fprintln(stderr, "super export npm output:", err)
+			_, _ = fmt.Fprintf(stderr, "%s output: %v\n", command, err)
 			return 1
 		}
 		return 0
 	}
-	if err := writeAtomic(*output, data); err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export npm:", err)
+	if err := writeAtomic(output, data); err != nil {
+		_, _ = fmt.Fprintf(stderr, "%s: %v\n", command, err)
 		return 1
 	}
 	summary := super.Inspect(document)
 	_, _ = fmt.Fprintf(stdout, "SUPER export written: %s · %s · %d resources · %d relationships · %d findings\n",
-		*output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
+		output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
 	return 0
 }
 
@@ -113,74 +197,7 @@ func runExportBackstage(args []string, stdout, stderr io.Writer) int {
 		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
 		return 1
 	}
-	data, err := super.Marshal(document)
-	if err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
-		return 1
-	}
-	if *output == "-" {
-		if err := writeComplete(stdout, data); err != nil {
-			_, _ = fmt.Fprintln(stderr, "super export backstage output:", err)
-			return 1
-		}
-		return 0
-	}
-	if err := writeAtomic(*output, data); err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export backstage:", err)
-		return 1
-	}
-	summary := super.Inspect(document)
-	_, _ = fmt.Fprintf(stdout, "SUPER export written: %s · %s · %d resources · %d relationships · %d findings\n",
-		*output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
-	return 0
-}
-
-func runExportGolang(args []string, stdout, stderr io.Writer) int {
-	flags := flag.NewFlagSet("super export golang", flag.ContinueOnError)
-	flags.SetOutput(stderr)
-	root := flags.String("root", ".", "directory containing go.mod")
-	name := flags.String("name", "", "workspace name; default is the module path")
-	output := flags.String("output", "-", `output file; "-" writes stdout`)
-	if err := flags.Parse(args); err != nil {
-		if errors.Is(err, flag.ErrHelp) {
-			return 0
-		}
-		return 2
-	}
-	if flags.NArg() != 0 {
-		_, _ = fmt.Fprintln(stderr, "super export golang: positional arguments are not accepted; use --root DIR")
-		return 2
-	}
-
-	document, err := golang.Export(*root, golang.Options{
-		Name:      *name,
-		CreatedAt: time.Now().UTC(),
-		Generator: super.Generator{Name: "super export golang", Version: version},
-	})
-	if err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export golang:", err)
-		return 1
-	}
-	data, err := super.Marshal(document)
-	if err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export golang:", err)
-		return 1
-	}
-	if *output == "-" {
-		if err := writeComplete(stdout, data); err != nil {
-			_, _ = fmt.Fprintln(stderr, "super export golang output:", err)
-			return 1
-		}
-		return 0
-	}
-	if err := writeAtomic(*output, data); err != nil {
-		_, _ = fmt.Fprintln(stderr, "super export golang:", err)
-		return 1
-	}
-	summary := super.Inspect(document)
-	_, _ = fmt.Fprintf(stdout, "SUPER export written: %s · %s · %d resources · %d relationships · %d findings\n",
-		*output, summary.Digest, summary.Resources, summary.Relationships, summary.Findings)
-	return 0
+	return writeExportedDocument("super export backstage", *output, document, stdout, stderr)
 }
 
 func runExportOKF(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
