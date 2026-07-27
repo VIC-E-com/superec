@@ -29,11 +29,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Agent manifest
         id: manifest
-        uses: super-dev/super/actions/agent-manifest@v0.1.0
+        uses: VIC-E-com/super/actions/agent-manifest@v0.1.0
         with:
           cli-source: download
           super-version: "0.1.0"
-          release-repository: super-dev/super
+          release-repository: VIC-E-com/super
           super-sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
           golang-root: .
           base-file: manifest.super
@@ -53,11 +53,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Agent manifest
         id: manifest
-        uses: super-dev/super/actions/agent-manifest@v0.1.0
+        uses: VIC-E-com/super/actions/agent-manifest@v0.1.0
         with:
           cli-source: download
           super-version: "0.1.0"
-          release-repository: super-dev/super
+          release-repository: VIC-E-com/super
           golang-root: .
       - name: Commit refreshed manifest
         run: |

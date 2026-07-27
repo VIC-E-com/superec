@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://super.dev/schemas/0.1.0/conformance-result.schema.json",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/conformance-result.schema.json",
   "title": "SUPER conformance result 0.1.0",
   "description": "Minimum machine-readable reporting shape for an evidence-backed SUPER conformance claim, as defined by CONFORMANCE.md section 5.",
   "type": "object",

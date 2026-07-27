@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://super.dev/schemas/0.1.0/conformance-manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/conformance-manifest.schema.json",
   "title": "SUPER conformance manifest 0.1.0",
   "description": "Versioned fixture vector list for the SUPER conformance suite. Every fixture file in the suite appears exactly once, with its expected outcome and, for invalid fixtures, the expected stable diagnostic code and path substring.",
   "type": "object",

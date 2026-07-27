@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://super.dev/schemas/0.1.0/extensions/super.ai.claim.schema.json",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/extensions/super.ai.claim.schema.json",
   "title": "SUPER super.ai/claim extension payload 0.1.0",
   "description": "Advisory AI assertions carried separately from the evidence graph. See docs/extensions/super-ai-claim.md.",
   "type": "object",

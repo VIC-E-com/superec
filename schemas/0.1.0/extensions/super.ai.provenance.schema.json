@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://super.dev/schemas/0.1.0/extensions/super.ai.provenance.schema.json",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/extensions/super.ai.provenance.schema.json",
   "title": "SUPER super.ai/provenance extension payload 0.1.0",
   "description": "Producer disclosure for AI-generated or AI-modified documents. See docs/extensions/super-ai-provenance.md.",
   "type": "object",

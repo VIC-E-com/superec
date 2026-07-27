@@ -80,6 +80,34 @@ Versioning; specification stability is separate from SDK package stability.
   build-from-checkout CLI modes and a dogfooding CI job.
 - Registered `super.ai/claim` and `super.ai/provenance` extension conventions
   with payload schemas and a validated fixture.
+- Deterministic `export okf` SDK/CLI projection: Open Knowledge Format v0.2
+  bundles (one markdown concept per resource and finding, per-kind and root
+  `index.md`, reserved `log.md`) with evidence-derived `sources`,
+  metadata-derived `generated`, supersession-derived `status`, a verifiable
+  `super_source` block on every concept, quoted/sanitized untrusted strings
+  with bracket-neutralized link text, bounded source lists with explicit
+  elision counts, and a strict never-emit-`verified` honesty rule; the CLI
+  writes atomically into a new or empty directory only.
+- Machine-readable `super-okf-report/0` with concept/index/file/byte counts,
+  evidence-elision accounting, source digest, and producer actor.
+
+### Changed
+
+- Every schema `$id` now points at the tag-pinned GitHub location
+  (`raw.githubusercontent.com/VIC-E-com/super/v0.1.0/…`) instead of vendor
+  domains (`vic-e.com`, unowned `super.dev`), so nothing about the format
+  depends on any vendor-operated server; readers never fetch these URLs
+  (identifiers, not endpoints), and the pre-publication draft is the only
+  window in which this identity can change without breaking consumers.
+- Agent-manifest action references now name the canonical repository
+  (`VIC-E-com/super`) instead of a nonexistent `super-dev` organization.
+- The media type is the project-anchored vendor-tree name
+  `application/vnd.super+json` (CycloneDX precedent) across the
+  specification, HTTP API contract, Go SDK, and TypeScript SDK, so the wire
+  format carries no vendor name. A completed, ready-to-submit IANA
+  registration template ships in `docs/media-type-registration.md`; a
+  standards-tree successor (`application/super+json`) is planned for the
+  standardization phase.
 - Version checks now also enforce the specification document title,
   CHANGELOG version mention, and `typescript/package.json` version on both
   PowerShell and POSIX surfaces.

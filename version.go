@@ -5,7 +5,7 @@ const (
 	SpecVersion           = "0.1.0"
 	WorkspaceProfile      = "workspace"
 	FileExtension         = ".super"
-	MediaType             = "application/vnd.vic-e.super+json"
+	MediaType             = "application/vnd.super+json"
 	MaxDocumentBytes      = 8 << 20
 	MaxResources          = 100000
 	MaxRelationships      = 250000

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vic-e.com/super/schemas/0.1.0/super.schema.json",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/super.schema.json",
   "title": "SUPER Software Unified Portable Ecosystem Record 0.1.0",
   "type": "object",
   "additionalProperties": false,

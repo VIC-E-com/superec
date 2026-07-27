@@ -199,6 +199,37 @@ evidence plus `go.sum` lock evidence when present, and `replace`/`exclude`/
 finding instead of being silently dropped. Output writes are atomic and
 refuse symbolic-link or non-regular targets.
 
+```text
+super export okf --output DIR [--report-json] FILE|-
+```
+
+Renders a sealed SUPER document as a deterministic
+[Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+v0.2 bundle: one markdown concept per resource under
+`resources/<kind>/`, one per finding under `findings/`, per-directory
+`index.md` files, and a bundle-root `index.md` declaring `okf_version`. The
+full mapping contract is [docs/okf-export.md](okf-export.md); the invariants
+are:
+
+- **Deterministic.** Same document digest in, byte-identical bundle out.
+  Concepts sort by stable ID; slugs are lowercase, traversal-safe segments;
+  colliding slugs get counted suffixes.
+- **Evidence-backed trust fields, never invented ones.** OKF `generated`
+  derives from document metadata and `sources` from edge/finding evidence. No
+  concept ever carries an OKF `verified` entry: the SUPER core model records
+  no human confirmation facts, so concepts are honestly unverified tier.
+- **Verifiable back to the record.** Every concept carries a `super_source`
+  frontmatter block with the node ID and source document digest.
+- **Untrusted data stays quoted.** Every document string is sanitized,
+  quoted, and bannered exactly like context packs; markdown link text is
+  bracket-neutralized so content cannot forge link structure.
+- **Empty target only.** `--output DIR` must be new or empty so concepts
+  removed from a newer document never linger as stale files. Writes are
+  atomic and refuse symbolic-link targets.
+- `--report-json` prints a stable `super-okf-report/0` object (concept,
+  index, file, and byte counts, explicit evidence-source elision counts,
+  source digest, producer actor).
+
 ### MCP
 
 ```text

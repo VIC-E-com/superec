@@ -30,6 +30,7 @@ Usage:
   super query        node ID [--json] FILE|-
   super diff         [--json] [--kinds resources,relationships,findings] OLD_FILE NEW_FILE
   super export       golang --root DIR [--name NAME] [--output FILE|-]
+  super export       okf --output DIR [--report-json] FILE|-
   super mcp          --allow FILE [--allow FILE ...]
   super canonicalize [--output FILE|-] FILE|-
   super migrate      [--target VERSION] [--output FILE|-] FILE|-

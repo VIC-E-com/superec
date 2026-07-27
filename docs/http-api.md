@@ -14,7 +14,7 @@ oversized body returns `413`.
 
 ```http
 GET /api/super/v1/workspaces/{workspaceId}?include=inventory
-Accept: application/vnd.vic-e.super+json
+Accept: application/vnd.super+json
 ```
 
 `include=inventory` runs offline dependency discovery and adds resources,
@@ -22,14 +22,14 @@ relationships, conflicts, warnings, and coverage findings. Omitting the query
 exports only portable workspace configuration.
 
 The response is a `.super` attachment with media type
-`application/vnd.vic-e.super+json`. `HEAD` returns the same metadata without a
+`application/vnd.super+json`. `HEAD` returns the same metadata without a
 body.
 
 ## Validate
 
 ```http
 POST /api/super/v1/validate
-Content-Type: application/vnd.vic-e.super+json
+Content-Type: application/vnd.super+json
 
 { ...SUPER document... }
 ```
@@ -56,7 +56,7 @@ media type.
 
 ```http
 POST /api/super/v1/diagram?excludeFindings=false
-Content-Type: application/vnd.vic-e.super+json
+Content-Type: application/vnd.super+json
 
 { ...SUPER document... }
 ```

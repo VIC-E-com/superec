@@ -85,6 +85,7 @@ super query blast-radius --from super:package:openssl --states resolved,observed
 super query node super:service:payments --json system.super
 super diff --json old.super new.super
 super export golang --root . --output system.super
+super export okf --output bundle/ --report-json system.super
 super mcp --allow system.super
 super canonicalize --output canonical.json system.super
 ```

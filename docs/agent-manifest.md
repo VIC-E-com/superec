@@ -21,11 +21,11 @@ For each run it:
 ## Usage
 
 ```yaml
-- uses: super-dev/super/actions/agent-manifest@v0.1.0
+- uses: VIC-E-com/super/actions/agent-manifest@v0.1.0
   with:
     cli-source: download
     super-version: "0.1.0"
-    release-repository: super-dev/super
+    release-repository: VIC-E-com/super
     super-sha256: "0123…"        # strict pin; or omit to verify against SHA256SUMS
     golang-root: .
     base-file: manifest.super
