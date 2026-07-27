@@ -1,4 +1,4 @@
-// SUPER system-map TypeScript SDK scaffold: constants, defensive parse,
+// SUPEREC system-map TypeScript SDK scaffold: constants, defensive parse,
 // validation, RFC 8785 canonicalization, integrity digest, and inspect.
 
 export {

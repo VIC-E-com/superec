@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -16,7 +16,7 @@ const (
 )
 
 // DiffReportFormat is the stable machine-report token for graph diffs.
-const DiffReportFormat = "super-diff-report/0"
+const DiffReportFormat = "superec-diff-report/0"
 
 // Stable diff-event tokens so CI gates and agents match graph events without
 // parsing prose.

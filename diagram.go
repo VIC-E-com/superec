@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -159,7 +159,7 @@ func newDiagramResult(document *Document, format DiagramFormat, requested, produ
 	return &DiagramResult{
 		Data: data,
 		Report: DiagramReport{
-			ReportFormat:        "super-diagram-report/0",
+			ReportFormat:        "superec-diagram-report/0",
 			Format:              format,
 			RequestedDetail:     requested,
 			ProducedDetail:      produced,
@@ -377,7 +377,7 @@ func renderMermaidOverview(document *Document, requested DiagramDetail, reason s
 		renderOverviewFindings(&output, document.Findings, resourceGroup, groupIDs)
 	}
 	if reason != "" && reason != "requested overview" {
-		output.WriteString("  superContinuation[[\"Black box · complete detail remains in canonical SUPER record\"]]\n")
+		output.WriteString("  superContinuation[[\"Black box · complete detail remains in canonical SUPEREC record\"]]\n")
 		blackBoxes = append(blackBoxes, "superContinuation")
 	}
 	if len(blackBoxes) > 0 {
@@ -441,7 +441,7 @@ func renderOverviewFindings(output *bytes.Buffer, findings []Finding, resourceGr
 }
 
 func writeDiagramHeader(output *bytes.Buffer, requested, produced DiagramDetail, reason string, document *Document, includeFindings bool) {
-	_, _ = fmt.Fprintf(output, "%%%% SUPER projection: %s\n", produced)
+	_, _ = fmt.Fprintf(output, "%%%% SUPEREC projection: %s\n", produced)
 	_, _ = fmt.Fprintf(output, "%%%% requested detail: %s; produced detail: %s\n", requested, produced)
 	_, _ = fmt.Fprintf(output, "%%%% accounted: %d resources; %d relationships; %d findings\n", len(document.Resources), len(document.Relationships), includedFindingCount(document, includeFindings))
 	if reason != "" {

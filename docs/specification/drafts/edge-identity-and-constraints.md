@@ -1,12 +1,12 @@
 # Draft: Edge identity and typed constraints
 
-Status: **Draft for SUPER 0.2.0** (2026-07-26). Nothing in this document
-changes SUPER 0.1.0. Section 4 defines a 0.1.0-compatible interim form so
+Status: **Draft for SUPEREC 0.2.0** (2026-07-26). Nothing in this document
+changes SUPEREC 0.1.0. Section 4 defines a 0.1.0-compatible interim form so
 writers can cite edges today.
 
 ## 1. Problem
 
-Findings, reports, and external systems need to cite a relationship. SUPER
+Findings, reports, and external systems need to cite a relationship. SUPEREC
 0.1.0 gives relationships no identifier, so a finding that is *about* an edge
 must either invent a fake resource or cite both endpoints and hope the reader
 infers which relationship is meant. Separately, dependency constraints travel
@@ -17,7 +17,7 @@ as free-text attributes, so two writers encode the same pin differently.
 The citable identifier of a relationship is:
 
 ```text
-super:edge:<lowercase-hex sha256>
+superec:edge:<lowercase-hex sha256>
 ```
 
 computed over the NUL-joined tuple `(from, to, type, scope)`:
@@ -34,9 +34,9 @@ Design rules:
 - The ID is derivable by any implementation from the edge alone — no registry,
   no ordering, no attributes.
 - The **diff identity** is the 5-tuple `(from, to, type, scope, state)` (see
-  `docs/cli-api.md`, `super diff`). Citation and diffing answer different
+  `docs/cli-api.md`, `superec diff`). Citation and diffing answer different
   questions: a citation must survive a state move; a diff must detect one.
-- `super:edge:` IDs are not resources. They never appear in `resources` and
+- `superec:edge:` IDs are not resources. They never appear in `resources` and
   never satisfy `from`/`to` references.
 
 ## 3. Typed constraint object
@@ -61,7 +61,7 @@ Rules:
 
 ## 4. Findings citing edges
 
-**0.2.0 form (draft):** `finding.subjects` MAY contain `super:edge:` IDs
+**0.2.0 form (draft):** `finding.subjects` MAY contain `superec:edge:` IDs
 alongside resource IDs. Validation resolves them against the document's
 relationships.
 
@@ -71,7 +71,7 @@ relationships.
 2. placing the edge ID in `attributes["edge"]`.
 
 Consumers reading either form can reconstruct the citation deterministically.
-The shipped fixture `conformance/valid/edge-identity.super` demonstrates the
+The shipped fixture `conformance/valid/edge-identity.superec` demonstrates the
 interim form and is verified self-consistent by the conformance suite (the
 embedded ID recomputes from the edge).
 

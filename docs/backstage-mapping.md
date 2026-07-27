@@ -1,8 +1,8 @@
 # Backstage catalog mapping profile
 
-`super export backstage --entities FILE` maps a Backstage Software Catalog
+`superec export backstage --entities FILE` maps a Backstage Software Catalog
 entities dump (the JSON returned by the catalog's entities API, either a bare
-array or an `{"items": []}` wrapper) onto a sealed SUPER document. The
+array or an `{"items": []}` wrapper) onto a sealed SUPEREC document. The
 exporter is static and offline: it never contacts a Backstage instance, and
 it accounts for everything it does not represent instead of dropping it.
 
@@ -14,13 +14,13 @@ same catalog identically.
 Catalog content enters the graph as **claims** (`state: "declared"`), never
 as verified reality. The point of the import is reconciliation: once build
 reality arrives from manifest/lockfile exporters (`resolved`/`observed`
-edges), `super diff` and findings can surface where the catalog disagrees
+edges), `superec diff` and findings can surface where the catalog disagrees
 with what is actually built — the drift the catalog itself has no mechanism
 to represent.
 
 ## Kinds
 
-| Backstage kind | SUPER kind |
+| Backstage kind | SUPEREC kind |
 |---|---|
 | Component | `spec.type` when it is a valid token (`service`, `library`, `website`, …), else `component` |
 | Resource | `spec.type` when it is a valid token (`database`, `queue`, …), else `resource` |
@@ -53,7 +53,7 @@ Only forward relation types produce edges; inverse types (`ownerOf`,
 `parentOf`) are the same edge seen from the other end and are dropped to
 avoid duplicates.
 
-| Backstage relation | SUPER edge |
+| Backstage relation | SUPEREC edge |
 |---|---|
 | `ownedBy` | owner `owns` entity |
 | `partOf`, `childOf` | parent `contains` entity |
@@ -68,7 +68,7 @@ Every edge carries `state: "declared"` and the attribute
 
 ## Evidence versus URLs (resolved question)
 
-SUPER evidence sources are repository-relative portable paths by
+SUPEREC evidence sources are repository-relative portable paths by
 specification; catalog locations are URLs. The profile therefore never
 fabricates evidence: imported edges carry **no** evidence entries, and the
 provenance lives in token-keyed resource attributes instead —

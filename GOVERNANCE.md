@@ -1,6 +1,6 @@
 # Governance
 
-SUPER is stewarded by VIC-E.com during the draft phase with the goal of
+SUPEREC is stewarded by VIC-E.com during the draft phase with the goal of
 vendor-neutral governance before a 1.0 specification.
 
 ## Principles
@@ -40,7 +40,7 @@ or URI-owned namespaces and cannot redefine core semantics.
   described in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Apache-2.0 Section 3 provides the operative patent terms for Contributions.
 - [PATENT-POLICY.md](PATENT-POLICY.md) records VIC-E.com's adopted
-  royalty-free specification implementation grant for SUPER 0.1.0.
+  royalty-free specification implementation grant for SUPEREC 0.1.0.
 - Project names, logos, and certification claims are governed separately by
   [TRADEMARKS.md](TRADEMARKS.md).
 - Technical conformance cannot depend on trademark permission, paid services,
@@ -57,7 +57,7 @@ evidence, self-tested claims, and the minimum requirements for any future
 certification program.
 
 During 0.x, the project accepts evidence-backed self-tested claims but does not
-authorize `SUPER Certified` or an official certification badge. A future
+authorize `SUPEREC Certified` or an official certification badge. A future
 program must use public criteria, reproducible tests, conflict-free review,
 reasoned decisions, and an independent appeal process.
 

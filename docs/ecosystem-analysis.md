@@ -1,9 +1,9 @@
 # Ecosystem analysis and product boundary
 
 No credible universal format should attempt to replace every successful
-software standard. SUPER's opportunity is the missing joined map between them.
+software standard. SUPEREC's opportunity is the missing joined map between them.
 
-| Existing system | What it does exceptionally well | What SUPER should do |
+| Existing system | What it does exceptionally well | What SUPEREC should do |
 |---|---|---|
 | SPDX, CycloneDX | SBOM components, licenses, security metadata | Preserve IDs and relationships; connect them to architecture and evidence |
 | purl, CPE, SWID | Component identity | Reuse unchanged |
@@ -21,7 +21,7 @@ software standard. SUPER's opportunity is the missing joined map between them.
 
 ## The defensible differentiator
 
-SUPER is useful when a question crosses tool boundaries:
+SUPEREC is useful when a question crosses tool boundaries:
 
 - Which central `.NET` `Versions.props` value governs this project, and what
   lock/build/deployment evidence confirms it?
@@ -38,7 +38,7 @@ and trust semantics in one portable artifact.
 
 ## Adoption test
 
-SUPER should not call itself a stable universal standard until:
+SUPEREC should not call itself a stable universal standard until:
 
 1. at least two independent SDKs read and write identical conformance fixtures;
 2. large polyglot repositories can round-trip without losing owned extensions;

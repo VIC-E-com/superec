@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"crypto/sha256"
@@ -90,7 +90,7 @@ func NewWorkspaceDocument(input WorkspaceInput, graph Graph, options BuildOption
 
 func StableID(kind, ecosystem, name, version string) string {
 	sum := sha256.Sum256([]byte(kind + "\x00" + strings.ToLower(ecosystem) + "\x00" + name + "\x00" + version))
-	return "super:" + kind + ":" + hex.EncodeToString(sum[:16])
+	return "superec:" + kind + ":" + hex.EncodeToString(sum[:16])
 }
 
 func normalizeConfiguration(configuration Configuration) Configuration {

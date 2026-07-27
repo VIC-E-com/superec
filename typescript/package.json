@@ -1,8 +1,8 @@
 {
-  "name": "super-sdk-typescript",
+  "name": "superec-sdk-typescript",
   "version": "0.1.0",
   "private": true,
-  "description": "SUPER system-map TypeScript SDK scaffold (validation, RFC 8785 canonicalization, integrity, parse, inspect). Unpublished until the project name decision lands.",
+  "description": "SUPEREC system-map TypeScript SDK scaffold (validation, RFC 8785 canonicalization, integrity, parse, inspect). First release pending v0.1.0 tag.",
   "type": "module",
   "exports": {
     ".": "./dist/index.js"

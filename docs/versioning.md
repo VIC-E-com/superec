@@ -8,7 +8,7 @@ build scripts on both PowerShell and POSIX surfaces.
 
 The release version changes only by a deliberate release decision. CI and
 nightly builds are identified with SemVer build metadata instead:
-`super-0.1.0+ci.42` is precedence-equal to `0.1.0` while remaining unique per
+`superec-0.1.0+ci.42` is precedence-equal to `0.1.0` while remaining unique per
 run (`BUILD_METADATA=ci.<run-number>` in CI, `-BuildMetadata` /
 `BUILD_METADATA` in the build scripts). Build metadata never changes the
 specification version, document `specVersion`, or migration keys.
@@ -21,11 +21,11 @@ A release is a deliberate act, driven by a tag, never by a build:
    `version.go`, `schemas/<version>/`, `docs/specification/<version>.md`,
    `CHANGELOG.md`, and `typescript/package.json`.
 2. `scripts/check-version.ps1`/`.sh` must pass (CI enforces it again).
-3. Tag and push: `git tag -a v0.1.1 -m "SUPER 0.1.1" && git push origin v0.1.1`.
+3. Tag and push: `git tag -a v0.1.1 -m "SUPEREC 0.1.1" && git push origin v0.1.1`.
 4. The [release workflow](../.github/workflows/release.yml) resolves the tag,
    rejects it when it disagrees with `VERSION`, runs the full POSIX
    verification gate and the TypeScript suite, builds the six-target matrix
-   with plain `super-<version>-<os>-<arch>` names, and publishes a GitHub
+   with plain `superec-<version>-<os>-<arch>` names, and publishes a GitHub
    Release with `SHA256SUMS`. Tag suffixes (`v0.2.0-rc.1`) publish as
    prereleases. `workflow_dispatch` offers the same flow without a tag.
 

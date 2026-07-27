@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -98,7 +98,7 @@ func TestCoreVocabulariesMatchPublishedFiles(t *testing.T) {
 func TestVocabularyAdvisoriesCoverEveryField(t *testing.T) {
 	document := contextTestDocument(t, Graph{
 		Resources: []Resource{{
-			ID: "super:widget:1", Kind: "widget", Name: "Widget",
+			ID: "superec:widget:1", Kind: "widget", Name: "Widget",
 			Identifiers: []Identifier{{Type: "arn", Value: "arn:aws:example"}},
 		}},
 		Relationships: []Relationship{},
@@ -106,15 +106,15 @@ func TestVocabularyAdvisoriesCoverEveryField(t *testing.T) {
 	})
 	document.Relationships = []Relationship{
 		{
-			From: "super:widget:1", To: "super:widget:1", Type: "frobnicate", State: "guessed",
+			From: "superec:widget:1", To: "superec:widget:1", Type: "frobnicate", State: "guessed",
 			Evidence: []Evidence{{Source: "README.md", Confidence: "exact", Kind: "tea-leaves"}},
 		},
-		{From: "super:widget:1", To: "super:widget:1", Type: "contains"},
+		{From: "superec:widget:1", To: "superec:widget:1", Type: "contains"},
 	}
 	document.Findings = []Finding{{
 		ID: "finding:widget", Category: "vibes", Severity: "catastrophic", Status: "shrug",
 		Confidence: "exact", Title: "Widget vibes",
-		Subjects: []string{"super:widget:1"},
+		Subjects: []string{"superec:widget:1"},
 		Evidence: []Evidence{{Source: "README.md", Confidence: "exact"}},
 	}}
 	data, err := Marshal(document)
@@ -186,7 +186,7 @@ func TestVocabularyAdvisoriesCleanDocumentsAndErrors(t *testing.T) {
 		}
 	}
 	// The shipped real-project example must stay on-registry.
-	example, err := ReadFile(filepath.Join("examples", "real-projects", "hermes-agent", "hermes-agent.super"))
+	example, err := ReadFile(filepath.Join("examples", "real-projects", "hermes-agent", "hermes-agent.superec"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"fmt"
@@ -26,7 +26,7 @@ const (
 )
 
 // QueryReportFormat is the stable machine-report token for query results.
-const QueryReportFormat = "super-query-report/0"
+const QueryReportFormat = "superec-query-report/0"
 
 // QueryOptions selects a graph primitive and its inputs. Zero-value options
 // are invalid; Kind and the kind's subject arguments are required. States and

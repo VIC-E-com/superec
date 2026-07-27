@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability privately
-    url: https://github.com/VIC-E-com/super/blob/main/SECURITY.md
+    url: https://github.com/VIC-E-com/superec/blob/main/SECURITY.md
     about: Read the private email instructions. Do not disclose vulnerabilities in a public issue.
   - name: Read the contribution guide
-    url: https://github.com/VIC-E-com/super/blob/main/CONTRIBUTING.md
+    url: https://github.com/VIC-E-com/superec/blob/main/CONTRIBUTING.md
     about: Learn how to register your contribution identity and open a reviewable pull request.

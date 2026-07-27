@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"crypto/sha256"
@@ -9,11 +9,11 @@ import (
 
 func TestEdgeIDContract(t *testing.T) {
 	relationship := Relationship{
-		From: "super:repository:fixture", To: "super:package:fixture",
+		From: "superec:repository:fixture", To: "superec:package:fixture",
 		Type: "depends-on", Scope: "runtime", State: "declared",
 	}
-	sum := sha256.Sum256([]byte("super:repository:fixture\x00super:package:fixture\x00depends-on\x00runtime"))
-	want := "super:edge:" + hex.EncodeToString(sum[:])
+	sum := sha256.Sum256([]byte("superec:repository:fixture\x00superec:package:fixture\x00depends-on\x00runtime"))
+	want := "superec:edge:" + hex.EncodeToString(sum[:])
 	if got := EdgeID(relationship); got != want {
 		t.Fatalf("EdgeID = %q, want %q", got, want)
 	}
@@ -44,7 +44,7 @@ func TestEdgeIDContract(t *testing.T) {
 	if EdgeID(rich) != want {
 		t.Fatal("edge ID depends on attributes or evidence")
 	}
-	if !strings.HasPrefix(want, "super:edge:") || len(want) != len("super:edge:")+64 {
+	if !strings.HasPrefix(want, "superec:edge:") || len(want) != len("superec:edge:")+64 {
 		t.Fatalf("edge ID shape = %q", want)
 	}
 }
@@ -52,7 +52,7 @@ func TestEdgeIDContract(t *testing.T) {
 // The shipped edge-identity fixture must stay self-consistent: the edge ID
 // embedded in the finding's attributes recomputes from the cited edge.
 func TestEdgeIdentityFixtureIsSelfConsistent(t *testing.T) {
-	document, err := ReadFile("conformance/valid/edge-identity.super")
+	document, err := ReadFile("conformance/valid/edge-identity.superec")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 const (
@@ -20,44 +20,44 @@ func main() {
 	root, err := os.Getwd()
 	must(err)
 	document := hermesDocument()
-	data, err := super.Marshal(document)
+	data, err := superec.Marshal(document)
 	must(err)
-	target := filepath.Join(root, "examples", "real-projects", "hermes-agent", "hermes-agent.super")
+	target := filepath.Join(root, "examples", "real-projects", "hermes-agent", "hermes-agent.superec")
 	must(os.MkdirAll(filepath.Dir(target), 0o755))
 	must(os.WriteFile(target, data, 0o644))
 	fmt.Printf("Generated %s\n", target)
 }
 
-func hermesDocument() *super.Document {
-	resources := map[string]super.Resource{}
-	var relationships []super.Relationship
-	addResource := func(resource super.Resource) string {
+func hermesDocument() *superec.Document {
+	resources := map[string]superec.Resource{}
+	var relationships []superec.Relationship
+	addResource := func(resource superec.Resource) string {
 		resources[resource.ID] = resource
 		return resource.ID
 	}
 	addRelationship := func(from, to, relationshipType, state, source, confidence string, attributes map[string]string) {
-		evidence := []super.Evidence{}
+		evidence := []superec.Evidence{}
 		if source != "" {
-			evidence = append(evidence, super.Evidence{Source: source, Confidence: confidence, Kind: "source-manifest"})
+			evidence = append(evidence, superec.Evidence{Source: source, Confidence: confidence, Kind: "source-manifest"})
 		}
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: from, To: to, Type: relationshipType, State: state,
 			Attributes: attributes, Evidence: evidence,
 		})
 	}
-	systemID := addResource(super.Resource{
-		ID:   super.StableID("system", "", "Hermes Agent", "0.19.0"),
+	systemID := addResource(superec.Resource{
+		ID:   superec.StableID("system", "", "Hermes Agent", "0.19.0"),
 		Kind: "system", Name: "Hermes Agent", Version: "0.19.0",
-		Identifiers: []super.Identifier{{Type: "homepage", Value: "https://hermes-agent.nousresearch.com"}},
+		Identifiers: []superec.Identifier{{Type: "homepage", Value: "https://hermes-agent.nousresearch.com"}},
 		Attributes: map[string]string{
 			"description": "Self-improving AI agent", "license": "MIT",
 			"source-commit": hermesCommit,
 		},
 	})
-	repositoryID := addResource(super.Resource{
-		ID:   super.StableID("repository", "", "NousResearch/hermes-agent", hermesCommit),
+	repositoryID := addResource(superec.Resource{
+		ID:   superec.StableID("repository", "", "NousResearch/hermes-agent", hermesCommit),
 		Kind: "repository", Name: "NousResearch/hermes-agent", Version: hermesCommit,
-		Identifiers: []super.Identifier{{Type: "git", Value: hermesRepo + ".git#" + hermesCommit}},
+		Identifiers: []superec.Identifier{{Type: "git", Value: hermesRepo + ".git#" + hermesCommit}},
 		Attributes: map[string]string{
 			"default-branch": "main", "license": "MIT",
 			"source-captured-at": "2026-07-25T22:10:00Z",
@@ -78,37 +78,37 @@ func hermesDocument() *super.Document {
 		if digest != "" {
 			attributes["sha256"] = strings.TrimPrefix(digest, "sha256:")
 		}
-		id := addResource(super.Resource{
-			ID:   super.StableID("evidence-file", "", "NousResearch/hermes-agent/"+source, hermesCommit),
-			Kind: "evidence-file", Name: source, Identifiers: []super.Identifier{},
+		id := addResource(superec.Resource{
+			ID:   superec.StableID("evidence-file", "", "NousResearch/hermes-agent/"+source, hermesCommit),
+			Kind: "evidence-file", Name: source, Identifiers: []superec.Identifier{},
 			Attributes: attributes,
 		})
 		evidenceIDs[source] = id
 		addRelationship(repositoryID, id, "contains", "observed", source, "high", map[string]string{})
 	}
 
-	pythonBuildID := addResource(super.Resource{
-		ID:   super.StableID("build-unit", "", "hermes-agent Python package", "0.19.0"),
+	pythonBuildID := addResource(superec.Resource{
+		ID:   superec.StableID("build-unit", "", "hermes-agent Python package", "0.19.0"),
 		Kind: "build-unit", Name: "Hermes Agent Python package", Version: "0.19.0",
-		Identifiers: []super.Identifier{},
+		Identifiers: []superec.Identifier{},
 		Attributes: map[string]string{
 			"build-system": "hatchling", "python-constraint": ">=3.11,<3.14",
 			"lockfile": "uv.lock",
 		},
 	})
-	nodeBuildID := addResource(super.Resource{
-		ID:   super.StableID("build-unit", "", "hermes-agent JavaScript workspace", "1.0.0"),
+	nodeBuildID := addResource(superec.Resource{
+		ID:   superec.StableID("build-unit", "", "hermes-agent JavaScript workspace", "1.0.0"),
 		Kind: "build-unit", Name: "Hermes Agent JavaScript workspace", Version: "1.0.0",
-		Identifiers: []super.Identifier{},
+		Identifiers: []superec.Identifier{},
 		Attributes: map[string]string{
 			"package-manager": "npm", "node-constraint": ">=20.0.0",
 			"lockfile": "package-lock.json", "workspace-count": "5",
 		},
 	})
-	containerBuildID := addResource(super.Resource{
-		ID:   super.StableID("build-unit", "", "Hermes Agent container image", hermesCommit),
+	containerBuildID := addResource(superec.Resource{
+		ID:   superec.StableID("build-unit", "", "Hermes Agent container image", hermesCommit),
 		Kind: "build-unit", Name: "Hermes Agent container image",
-		Identifiers: []super.Identifier{},
+		Identifiers: []superec.Identifier{},
 		Attributes: map[string]string{
 			"builder": "docker-buildkit", "target-platforms": "linux/amd64,linux/arm64",
 		},
@@ -126,8 +126,8 @@ func hermesDocument() *super.Document {
 
 	for _, raw := range hermesPythonDependencies {
 		name, version, constraint := parsePythonRequirement(raw)
-		packageID := addResource(super.Resource{
-			ID:   super.StableID("package", "pypi", name, version),
+		packageID := addResource(superec.Resource{
+			ID:   superec.StableID("package", "pypi", name, version),
 			Kind: "package", Name: name, Version: version, Ecosystem: "pypi",
 			Identifiers: packageIdentifiers("pypi", name, version),
 			Attributes:  map[string]string{"declared-requirement": raw},
@@ -143,10 +143,10 @@ func hermesDocument() *super.Document {
 		{"@streamdown/math", "^1.0.2"},
 		{"agent-browser", "^0.26.0"},
 	} {
-		packageID := addResource(super.Resource{
-			ID:   super.StableID("package", "npm", dependency.name, ""),
+		packageID := addResource(superec.Resource{
+			ID:   superec.StableID("package", "npm", dependency.name, ""),
 			Kind: "package", Name: dependency.name, Ecosystem: "npm",
-			Identifiers: []super.Identifier{},
+			Identifiers: []superec.Identifier{},
 			Attributes:  map[string]string{"declared-requirement": dependency.constraint},
 		})
 		addRelationship(nodeBuildID, packageID, "depends-on", "declared", "package.json", "high", map[string]string{
@@ -166,12 +166,12 @@ func hermesDocument() *super.Document {
 	}
 	var debianID string
 	for _, image := range baseImages {
-		identifiers := []super.Identifier{{Type: "oci", Value: image.name + ":" + image.version}}
+		identifiers := []superec.Identifier{{Type: "oci", Value: image.name + ":" + image.version}}
 		if image.digest != "" {
-			identifiers = append(identifiers, super.Identifier{Type: "sha256", Value: strings.TrimPrefix(image.digest, "sha256:")})
+			identifiers = append(identifiers, superec.Identifier{Type: "sha256", Value: strings.TrimPrefix(image.digest, "sha256:")})
 		}
-		imageID := addResource(super.Resource{
-			ID:   super.StableID("container-image", "oci", image.name, image.version),
+		imageID := addResource(superec.Resource{
+			ID:   superec.StableID("container-image", "oci", image.name, image.version),
 			Kind: "container-image", Name: image.name, Version: image.version,
 			Ecosystem: "oci", Identifiers: identifiers,
 			Attributes: map[string]string{"digest-pinned": fmt.Sprintf("%t", image.digest != "")},
@@ -182,21 +182,21 @@ func hermesDocument() *super.Document {
 		}
 	}
 
-	resourceList := make([]super.Resource, 0, len(resources))
+	resourceList := make([]superec.Resource, 0, len(resources))
 	for _, resource := range resources {
 		resourceList = append(resourceList, resource)
 	}
 	sort.Slice(resourceList, func(i, j int) bool { return resourceList[i].ID < resourceList[j].ID })
-	graph := super.Graph{
+	graph := superec.Graph{
 		Resources: resourceList, Relationships: relationships,
-		Findings: []super.Finding{
+		Findings: []superec.Finding{
 			{
 				ID:       "finding:hermes:debian-base-not-digest-pinned",
 				Category: "reproducibility", Severity: "medium", Status: "open",
 				Confidence: "high", Title: "Final Debian base image is tag-pinned but not digest-pinned",
 				Description: "The uv and Node stages use SHA-256 digests; the final debian:13.4 stage does not.",
 				Subjects:    []string{containerBuildID, debianID},
-				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
+				Evidence:    []superec.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
 				Attributes:  map[string]string{"image": "debian:13.4"},
 				Remediation: "Pin the final Debian image by immutable OCI digest and update it through reviewed automation.",
 			},
@@ -206,34 +206,34 @@ func hermesDocument() *super.Document {
 				Confidence: "high", Title: "APT build dependencies are not version-pinned",
 				Description: "The container installs named Debian packages after apt-get update without exact package versions.",
 				Subjects:    []string{containerBuildID},
-				Evidence:    []super.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
+				Evidence:    []superec.Evidence{{Source: "Dockerfile", Confidence: "high", Kind: "source-manifest"}},
 				Attributes:  map[string]string{"package-manager": "apt"},
 				Remediation: "Use a controlled snapshot repository or record resolved package versions in build provenance.",
 			},
 		},
 	}
-	document, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	document, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		SourceID: hermesCommit, Name: "Hermes Agent",
 		SuggestedRootName: "hermes-agent",
-	}, graph, super.BuildOptions{
+	}, graph, superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 25, 22, 10, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "SUPER real-project example generator", Version: super.SpecVersion},
-		Capabilities: super.Capabilities{
-			Required: []string{super.CoreCapability, super.WorkspaceCapability, super.AIAssuranceCapability},
-			Optional: []string{super.GraphCapability, super.BuildCapability},
+		Generator: superec.Generator{Name: "SUPEREC real-project example generator", Version: superec.SpecVersion},
+		Capabilities: superec.Capabilities{
+			Required: []string{superec.CoreCapability, superec.WorkspaceCapability, superec.AIAssuranceCapability},
+			Optional: []string{superec.GraphCapability, superec.BuildCapability},
 		},
 	})
 	must(err)
 	return document
 }
 
-func packageIdentifiers(ecosystem, name, version string) []super.Identifier {
+func packageIdentifiers(ecosystem, name, version string) []superec.Identifier {
 	if version == "" {
-		return []super.Identifier{}
+		return []superec.Identifier{}
 	}
 	purlName := strings.ReplaceAll(name, "[", "%5B")
 	purlName = strings.ReplaceAll(purlName, "]", "%5D")
-	return []super.Identifier{{Type: "purl", Value: "pkg:" + ecosystem + "/" + purlName + "@" + version}}
+	return []superec.Identifier{{Type: "purl", Value: "pkg:" + ecosystem + "/" + purlName + "@" + version}}
 }
 
 func parsePythonRequirement(requirement string) (name, version, constraint string) {

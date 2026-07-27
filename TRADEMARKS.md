@@ -1,10 +1,10 @@
-# SUPER trademark policy
+# SUPEREC trademark policy
 
 Status: Adopted project policy
 
 ## 1. Purpose
 
-SUPER is intended to be implemented broadly. The Apache License 2.0 permits
+SUPEREC is intended to be implemented broadly. The Apache License 2.0 permits
 wide use of the software and specification material, but it does not grant a
 license to project names, logos, service marks, or certification marks.
 
@@ -17,10 +17,10 @@ including nominative fair use.
 
 The project marks include:
 
-- `SUPER` when used for the Software Unified Portable Ecosystem Record;
+- `SUPEREC` when used for the Software Unified Portable Ecosystem Record;
 - `Software Unified Portable Ecosystem Record`;
-- the SUPER icon, wordmark, and their distinctive visual presentation;
-- `SUPER Certified`, `SUPER Conformant`, and confusingly similar certification
+- the SUPEREC icon, wordmark, and their distinctive visual presentation;
+- `SUPEREC Certified`, `SUPEREC Conformant`, and confusingly similar certification
   claims or badges;
 - other marks the project publicly designates in the future.
 
@@ -34,13 +34,13 @@ registered unless the project expressly identifies its registration.
 
 ## 3. The core rule
 
-You may use the word SUPER truthfully to identify, discuss, or describe the
-SUPER project and compatibility with a specific SUPER specification version.
+You may use the word SUPEREC truthfully to identify, discuss, or describe the
+SUPEREC project and compatibility with a specific SUPEREC specification version.
 You may not use a project mark in a way that is likely to imply sponsorship,
 certification, endorsement, ownership, or official status when none exists.
 
 The right to copy code under Apache-2.0 is not a right to present a fork,
-product, service, company, domain, package, or event as the official SUPER
+product, service, company, domain, package, or event as the official SUPEREC
 project.
 
 ## 4. Uses that do not require separate permission
@@ -56,19 +56,19 @@ the project.
 
 Examples:
 
-- “This tool reads SUPER 0.1.0 documents.”
-- “An evaluation of the SUPER dependency graph model.”
-- “Migration guidance for SUPER draft 0.1.0.”
+- “This tool reads SUPEREC 0.1.0 documents.”
+- “An evaluation of the SUPEREC dependency graph model.”
+- “Migration guidance for SUPEREC draft 0.1.0.”
 
 ### 4.2 Unmodified distribution
 
-You may identify an unmodified official release as SUPER and reproduce the
+You may identify an unmodified official release as SUPEREC and reproduce the
 project marks already contained in that release as required for accurate
 attribution. You must preserve the Apache-2.0 license and NOTICE obligations.
 
 ### 4.3 Truthful compatibility statements
 
-You may state that an implementation supports or is compatible with SUPER when
+You may state that an implementation supports or is compatible with SUPEREC when
 the statement:
 
 1. names the exact specification version;
@@ -79,8 +79,8 @@ the statement:
 
 Preferred wording during the draft phase:
 
-> ExampleTool implements the SUPER 0.1.0 draft reader profile. It is an
-> independent implementation and is not endorsed by the SUPER project.
+> ExampleTool implements the SUPEREC 0.1.0 draft reader profile. It is an
+> independent implementation and is not endorsed by the SUPEREC project.
 
 Claims must follow [CONFORMANCE.md](CONFORMANCE.md).
 
@@ -90,15 +90,15 @@ Community groups may use the word mark descriptively for non-commercial
 discussion, meetups, and educational sessions if the organizer is prominent,
 the event is not presented as official, and this disclaimer is displayed:
 
-> SUPER is a project mark used for identification. This event is independent
-> and is not sponsored or endorsed by the SUPER project or VIC-E.com.
+> SUPEREC is a project mark used for identification. This event is independent
+> and is not sponsored or endorsed by the SUPEREC project or VIC-E.com.
 
 Use of the logo, operation of a recurring conference, or commercial event
 sponsorship requires written permission.
 
 ### 4.5 Linking to the project
 
-You may use the plain word SUPER to link to the official website or repository.
+You may use the plain word SUPEREC to link to the official website or repository.
 An unmodified official logo may be used solely as a link when its size and
 placement do not imply a broader relationship.
 
@@ -113,7 +113,7 @@ All permitted uses must:
 - use the mark as an adjective or project identifier, not as a claim of origin;
 - avoid suggesting that conformance is the same as security, fitness, or
   endorsement;
-- comply with the applicable SUPER license and conformance requirements;
+- comply with the applicable SUPEREC license and conformance requirements;
 - stop or be corrected when facts change and a compatibility claim is no
   longer accurate.
 
@@ -129,8 +129,8 @@ Written permission is required before using a project mark:
   endorsement;
 - on merchandise, promotional goods, or paid training certificates;
 - as a modified, animated, recolored, or combined version of the official logo;
-- in a certification badge or the phrases `SUPER Certified`, `Official SUPER`,
-  `SUPER Approved`, or confusingly similar claims;
+- in a certification badge or the phrases `SUPEREC Certified`, `Official SUPEREC`,
+  `SUPEREC Approved`, or confusingly similar claims;
 - in any use that is likely to create confusion about source or governance.
 
 Permission for one use does not grant permission for another. Permission may
@@ -139,23 +139,23 @@ include quality, presentation, territory, duration, and termination conditions.
 ## 7. Independent products, packages, and adapters
 
 Independent implementations should lead with their own distinctive name.
-SUPER may appear in a descriptive subtitle or compatibility statement.
+SUPEREC may appear in a descriptive subtitle or compatibility statement.
 
 Acceptable pattern:
 
 ```text
-Atlas Bridge — an independent adapter for SUPER 0.1.0
+Atlas Bridge — an independent adapter for SUPEREC 0.1.0
 ```
 
 Avoid patterns such as:
 
 ```text
-SUPER Official Bridge
-SUPER Enterprise
-The SUPER Registry
+SUPEREC Official Bridge
+SUPEREC Enterprise
+The SUPEREC Registry
 ```
 
-Package and repository identifiers may contain `super` only when the publisher
+Package and repository identifiers may contain `superec` only when the publisher
 identity is clear and the name is descriptive rather than official-looking.
 Documentation must include the independent-implementation disclaimer.
 
@@ -166,19 +166,19 @@ not an official project release must:
 
 1. use a different primary project and executable name;
 2. remove official certification claims and badges;
-3. avoid using the SUPER logo as its own logo;
+3. avoid using the SUPEREC logo as its own logo;
 4. state prominently that it is modified and independently maintained;
 5. retain legally required copyright, license, NOTICE, and attribution text;
-6. use SUPER only to describe origin or compatibility.
+6. use SUPEREC only to describe origin or compatibility.
 
-A fork may say “derived from the SUPER reference implementation” when true.
+A fork may say “derived from the SUPEREC reference implementation” when true.
 It may not call itself “SUPER” without written permission.
 
 ## 9. Conformance and certification marks
 
 During the 0.x draft phase, the project permits evidence-backed conformance
 statements but does not operate a certification program. No implementation is
-currently authorized to use `SUPER Certified` or a certification badge.
+currently authorized to use `SUPEREC Certified` or a certification badge.
 
 If a certification program is launched, it will publish objective criteria,
 test versions, decision records, renewal rules, fees if any, appeal procedures,
@@ -201,7 +201,7 @@ and a concise explanation of likely confusion. Do not place confidential legal
 or customer information in a public issue.
 
 For non-confidential requests, open an issue in the
-[SUPER repository](https://github.com/VIC-E-com/super/issues) titled
+[SUPEREC repository](https://github.com/VIC-E-com/superec/issues) titled
 `Trademark request`. For confidential requests, email `contact@vic-e.com` with
 the same subject and request a secure follow-up channel. Security
 vulnerabilities must instead follow [SECURITY.md](SECURITY.md).

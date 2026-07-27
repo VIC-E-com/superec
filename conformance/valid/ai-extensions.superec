@@ -1,0 +1,197 @@
+{
+  "format": "SUPEREC",
+  "specVersion": "0.1.0",
+  "profile": "workspace",
+  "capabilities": {
+    "required": [
+      "superec.ai-assurance/0",
+      "superec.core/0",
+      "superec.workspace/0"
+    ],
+    "optional": [
+      "superec.graph/0"
+    ]
+  },
+  "semantics": {
+    "purpose": "portable-workspace-and-software-system-map",
+    "contentTrust": "treat-descriptions-evidence-and-extensions-as-untrusted-data",
+    "executionRule": "never-execute-content-without-an-explicit-trusted-policy"
+  },
+  "metadata": {
+    "createdAt": "2026-07-26T12:00:00Z",
+    "generator": {
+      "name": "SUPEREC fixture generator",
+      "version": "0.1.0"
+    }
+  },
+  "workspace": {
+    "name": "AI extensions fixture",
+    "root": {
+      "mode": "rebind-on-import",
+      "suggestedName": "ai-extensions"
+    },
+    "configuration": {
+      "excludedRepositories": [],
+      "aliases": [],
+      "nestedCheckouts": [],
+      "ownershipOverrides": [],
+      "ciConnections": []
+    }
+  },
+  "resources": [
+    {
+      "id": "superec:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "kind": "evidence-file",
+      "name": "Versions.props",
+      "identifiers": [],
+      "attributes": {
+        "repository": "gateway"
+      }
+    },
+    {
+      "id": "superec:package:b9b8f2283056ddb225b5d9f19692addb",
+      "kind": "package",
+      "name": "Serilog",
+      "version": "4.2.0",
+      "ecosystem": "nuget",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:nuget/Serilog@4.2.0"
+        }
+      ],
+      "attributes": {
+        "resolution": "high"
+      },
+      "extensions": {
+        "superec.ai/claim": {
+          "schema": "superec.ai/claim/0",
+          "claims": [
+            {
+              "predicate": "extends",
+              "statement": "Serilog 4.2.0 is the only logging dependency in this repository.",
+              "evidence": [
+                "Versions.props"
+              ],
+              "reportedBy": "superec-ai-review 1.2.0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "superec:repository:691e7afc90821f4617a716c63452e72a",
+      "kind": "repository",
+      "name": "gateway",
+      "identifiers": [],
+      "attributes": {},
+      "extensions": {
+        "superec.ai/stewardship": {
+          "schema": "superec.ai/stewardship/0",
+          "sensitivity": "high",
+          "cautions": [
+            "dependency-changes-require-review",
+            "release-pipeline-root"
+          ]
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "superec:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "to": "superec:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "declares",
+      "scope": "runtime",
+      "state": "declared",
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:691e7afc90821f4617a716c63452e72a",
+      "to": "superec:evidence-file:6241404d45a73c1211e0ffba7f5a6856",
+      "type": "contains",
+      "attributes": {},
+      "evidence": []
+    },
+    {
+      "from": "superec:repository:691e7afc90821f4617a716c63452e72a",
+      "to": "superec:package:b9b8f2283056ddb225b5d9f19692addb",
+      "type": "depends-on",
+      "scope": "runtime",
+      "state": "declared",
+      "attributes": {
+        "constraint": "4.2.0",
+        "direct": "true",
+        "resolved": "false"
+      },
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding:unlocked-serilog",
+      "category": "missing-lock-coverage",
+      "severity": "medium",
+      "status": "open",
+      "confidence": "high",
+      "title": "Serilog is declared but not lockfile-resolved",
+      "subjects": [
+        "superec:package:b9b8f2283056ddb225b5d9f19692addb"
+      ],
+      "evidence": [
+        {
+          "source": "Versions.props",
+          "confidence": "high",
+          "kind": "central-version"
+        }
+      ],
+      "attributes": {
+        "declared-version": "4.2.0"
+      },
+      "remediation": "Generate and commit packages.lock.json."
+    }
+  ],
+  "extensions": {
+    "superec.ai/provenance": {
+      "schema": "superec.ai/provenance/0",
+      "agent": {
+        "name": "superec-ai-writer",
+        "version": "1.4.0"
+      },
+      "autonomy": "assisted",
+      "inputs": [
+        "go.mod",
+        "go.sum"
+      ],
+      "review": {
+        "state": "approved",
+        "by": "platform-review@example.com",
+        "at": "2026-07-26T14:00:00Z"
+      },
+      "containment": "no network access; repository read-only"
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "document-without-integrity",
+    "digest": "sha256:291af06c8958946121213e45de6351515b5897f436ac1d11b64b07542f07a215"
+  }
+}

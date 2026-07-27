@@ -1,13 +1,13 @@
-package super
+package superec
 
 import "encoding/json"
 
 // Extensions contains optional, losslessly preserved JSON values keyed by a
 // reverse-DNS namespace and a semantic name, for example
-// "com.example.build/provenance". The "super.*" namespace is reserved.
+// "com.example.build/provenance". The "superec.*" namespace is reserved.
 type Extensions map[string]json.RawMessage
 
-// Document is the graph-native SUPER envelope. Parsing this type never grants
+// Document is the graph-native SUPEREC envelope. Parsing this type never grants
 // authority to execute content, retrieve URLs, access secrets, or mutate state.
 type Document struct {
 	Format        string         `json:"format"`

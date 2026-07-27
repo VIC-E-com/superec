@@ -1,21 +1,21 @@
-# SUPER support
+# SUPEREC support
 
-SUPER is an open-source public draft. Community support is best-effort and does
+SUPEREC is an open-source public draft. Community support is best-effort and does
 not create a service-level agreement.
 
 ## Choose a channel
 
 | Need | Channel |
 | --- | --- |
-| Reproducible defect | [Bug report](https://github.com/VIC-E-com/super/issues/new/choose) |
-| Feature or integration idea | [Feature request](https://github.com/VIC-E-com/super/issues/new/choose) |
+| Reproducible defect | [Bug report](https://github.com/VIC-E-com/superec/issues/new/choose) |
+| Feature or integration idea | [Feature request](https://github.com/VIC-E-com/superec/issues/new/choose) |
 | Specification or semantic change | Normative-change issue form |
 | Contribution workflow question | GitHub issue referencing `CONTRIBUTING.md` |
 | Security vulnerability | [Private reporting instructions](SECURITY.md) |
 | Conduct concern | Private process in `CODE_OF_CONDUCT.md` |
 
 Follow the complete [issue submission guide](ISSUES.md). Search existing issues
-before opening a new one. Include the SUPER version,
+before opening a new one. Include the SUPEREC version,
 operating system, command or API operation, minimal sanitized input, actual
 result, expected result, and exact reproduction steps.
 

@@ -1,4 +1,4 @@
-// Package pypi exports a Python workspace's pip requirements into a SUPER
+// Package pypi exports a Python workspace's pip requirements into a SUPEREC
 // system-map document. It is deliberately static: the exporter reads
 // requirements.txt (and requirements.in when present as the declared
 // source, treating requirements.txt as its compiled pin set), never
@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxFileBytes bounds a requirements input; real files are kilobytes.
@@ -33,7 +33,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // requirement is one parsed requirement line.
@@ -57,9 +57,9 @@ type fileStats struct {
 }
 
 // Export reads dir/requirements.txt (and dir/requirements.in when present)
-// and builds a validated SUPER document. It never executes pip and never
+// and builds a validated SUPEREC document. It never executes pip and never
 // follows include references to other files.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("pypi export: creation time is required")
 	}
@@ -92,17 +92,17 @@ func Export(dir string, options Options) (*super.Document, error) {
 	}
 
 	rootName := strings.TrimSpace(filepath.Base(filepath.Clean(dir)))
-	repositoryID := super.StableID("repository", "", rootName, "")
-	resources := []super.Resource{{
+	repositoryID := superec.StableID("repository", "", rootName, "")
+	resources := []superec.Resource{{
 		ID: repositoryID, Kind: "repository", Name: rootName,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"ecosystem": "pypi"},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"ecosystem": "pypi"},
 	}}
-	relationships := []super.Relationship{}
+	relationships := []superec.Relationship{}
 	seenPackages := map[string]bool{}
 
-	manifestEvidence := []super.Evidence{{Source: "requirements.in", Confidence: "high", Kind: "source-manifest"}}
-	compiledAsLock := []super.Evidence{{Source: "requirements.txt", Confidence: "high", Kind: "lockfile"}}
-	compiledAsManifest := []super.Evidence{{Source: "requirements.txt", Confidence: "high", Kind: "source-manifest"}}
+	manifestEvidence := []superec.Evidence{{Source: "requirements.in", Confidence: "high", Kind: "source-manifest"}}
+	compiledAsLock := []superec.Evidence{{Source: "requirements.txt", Confidence: "high", Kind: "lockfile"}}
+	compiledAsManifest := []superec.Evidence{{Source: "requirements.txt", Confidence: "high", Kind: "source-manifest"}}
 
 	pins := map[string]requirement{}
 	for _, entry := range compiled {
@@ -128,12 +128,12 @@ func Export(dir string, options Options) (*super.Document, error) {
 				if pin.hashes > 0 {
 					attributes["hashes"] = fmt.Sprintf("%d", pin.hashes)
 				}
-				evidence = append(append([]super.Evidence(nil), manifestEvidence...), compiledAsLock...)
+				evidence = append(append([]superec.Evidence(nil), manifestEvidence...), compiledAsLock...)
 			} else {
 				uncompiled = appendBounded(uncompiled, entry.name, maxListed)
 			}
 			packageID := addPackage(&resources, seenPackages, entry, version)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: state,
 				Scope: "runtime", Attributes: attributes, Evidence: evidence,
 			})
@@ -150,7 +150,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 				attributes["resolution"] = "lock"
 			}
 			packageID := addPackage(&resources, seenPackages, entry, version)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: "inherited",
 				Scope: "runtime", Attributes: attributes, Evidence: compiledAsLock,
 			})
@@ -160,23 +160,23 @@ func Export(dir string, options Options) (*super.Document, error) {
 			attributes := requirementAttributes(entry)
 			version := entry.exact
 			packageID := addPackage(&resources, seenPackages, entry, version)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: "declared",
 				Scope: "runtime", Attributes: attributes, Evidence: compiledAsManifest,
 			})
 		}
 	}
 
-	findings := []super.Finding{}
+	findings := []superec.Finding{}
 	if len(uncompiled) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:pypi:declared-but-uncompiled", Category: "missing-lock-coverage",
 			Severity: "medium", Status: "open", Confidence: "high",
 			Title: "Declared requirements are missing exact pins in requirements.txt",
 			Description: "requirements.in declares requirements that requirements.txt does not pin " +
 				"exactly; the declared source and the compiled pin set are out of sync.",
 			Subjects: []string{repositoryID},
-			Evidence: append(append([]super.Evidence(nil), manifestEvidence...), compiledAsLock...),
+			Evidence: append(append([]superec.Evidence(nil), manifestEvidence...), compiledAsLock...),
 			Attributes: map[string]string{
 				"count":    fmt.Sprintf("%d", len(uncompiled)),
 				"packages": strings.Join(uncompiled, ","),
@@ -210,7 +210,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		features = append(features, "pyproject-toml")
 	}
 	if len(features) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:pypi:unrepresented-features", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "Requirement-file content is not represented in this export",
@@ -232,11 +232,11 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if suggested == "" {
 		suggested = rootName
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: suggested,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources: resources, Relationships: relationships, Findings: findings,
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -274,8 +274,8 @@ func sortedRequirements(entries []requirement) []requirement {
 	return deduped
 }
 
-func addPackage(resources *[]super.Resource, seen map[string]bool, entry requirement, version string) string {
-	packageID := super.StableID("package", "pypi", entry.normal, version)
+func addPackage(resources *[]superec.Resource, seen map[string]bool, entry requirement, version string) string {
+	packageID := superec.StableID("package", "pypi", entry.normal, version)
 	key := entry.normal + "@" + version
 	if !seen[key] {
 		seen[key] = true
@@ -283,9 +283,9 @@ func addPackage(resources *[]super.Resource, seen map[string]bool, entry require
 		if version != "" {
 			purl += "@" + version
 		}
-		resource := super.Resource{
+		resource := superec.Resource{
 			ID: packageID, Kind: "package", Name: entry.name, Ecosystem: "pypi",
-			Identifiers: []super.Identifier{{Type: "purl", Value: purl}},
+			Identifiers: []superec.Identifier{{Type: "purl", Value: purl}},
 			Attributes:  map[string]string{},
 		}
 		if version != "" {

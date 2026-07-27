@@ -1,4 +1,4 @@
-// Package dotnet exports a .NET workspace into a SUPER system-map document.
+// Package dotnet exports a .NET workspace into a SUPEREC system-map document.
 // It is deliberately static: the exporter reads project files, central
 // package management props, packages.lock.json, and global.json — never
 // executing MSBuild — and keeps declaration, central policy, property
@@ -22,14 +22,14 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 const (
 	// maxFileBytes bounds project, props, and configuration inputs.
 	maxFileBytes = 1 << 20
 	// maxLockBytes bounds a packages.lock.json input.
-	maxLockBytes = super.MaxDocumentBytes
+	maxLockBytes = superec.MaxDocumentBytes
 	// maxWalkEntries bounds directory traversal before failing closed.
 	maxWalkEntries = 200000
 	// maxProjects bounds the number of project files one export represents.
@@ -54,7 +54,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // msbuildFile is the tolerated subset of an MSBuild XML file (projects and
@@ -146,9 +146,9 @@ type globalJSON struct {
 	} `json:"sdk"`
 }
 
-// Export reads a .NET workspace rooted at dir and builds a validated SUPER
+// Export reads a .NET workspace rooted at dir and builds a validated SUPEREC
 // document. It never executes MSBuild, NuGet, or the dotnet CLI.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("dotnet export: creation time is required")
 	}
@@ -179,13 +179,13 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if suggested == "" {
 		suggested = rootName
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: suggested,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources:     builder.resources,
 		Relationships: builder.relationships,
 		Findings:      builder.findings(),
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -274,8 +274,8 @@ type builder struct {
 	root  string
 	found *discovery
 
-	resources     []super.Resource
-	relationships []super.Relationship
+	resources     []superec.Resource
+	relationships []superec.Relationship
 
 	repositoryID string
 	unitIDs      map[string]string // project rel path -> resource ID
@@ -305,15 +305,15 @@ func newBuilder(root string, found *discovery) *builder {
 
 func (state *builder) run() error {
 	repositoryName := filepath.Base(filepath.Clean(state.root))
-	state.repositoryID = super.StableID("repository", "", repositoryName, "")
-	state.resources = append(state.resources, super.Resource{
+	state.repositoryID = superec.StableID("repository", "", repositoryName, "")
+	state.resources = append(state.resources, superec.Resource{
 		ID: state.repositoryID, Kind: "repository", Name: repositoryName,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"ecosystem": "nuget"},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"ecosystem": "nuget"},
 	})
 	// Pre-register every discovered project's unit ID so a ProjectReference
 	// processed before its target can never mint a colliding stub resource.
 	for _, projectRel := range state.found.projects {
-		state.unitIDs[projectRel] = super.StableID("build-unit", "dotnet", projectRel, "")
+		state.unitIDs[projectRel] = superec.StableID("build-unit", "dotnet", projectRel, "")
 	}
 	if err := state.addToolchain(); err != nil {
 		return err
@@ -356,20 +356,20 @@ func (state *builder) addToolchain() error {
 	if version == "" {
 		return nil
 	}
-	toolchainID := super.StableID("toolchain", "dotnet", "dotnet-sdk", version)
-	state.resources = append(state.resources, super.Resource{
+	toolchainID := superec.StableID("toolchain", "dotnet", "dotnet-sdk", version)
+	state.resources = append(state.resources, superec.Resource{
 		ID: toolchainID, Kind: "toolchain", Name: "dotnet-sdk", Version: version,
-		Ecosystem: "dotnet", Identifiers: []super.Identifier{}, Attributes: map[string]string{},
+		Ecosystem: "dotnet", Identifiers: []superec.Identifier{}, Attributes: map[string]string{},
 	})
 	attributes := map[string]string{"constraint": version}
 	if parsed.SDK.RollForward != "" {
 		attributes["roll-forward"] = parsed.SDK.RollForward
 	}
-	state.relationships = append(state.relationships, super.Relationship{
+	state.relationships = append(state.relationships, superec.Relationship{
 		From: state.repositoryID, To: toolchainID, Type: "depends-on", State: "declared",
 		Scope:      "language",
 		Attributes: attributes,
-		Evidence:   []super.Evidence{{Source: "global.json", Confidence: "high", Kind: "source-manifest"}},
+		Evidence:   []superec.Evidence{{Source: "global.json", Confidence: "high", Kind: "source-manifest"}},
 	})
 	return nil
 }
@@ -511,12 +511,12 @@ func (state *builder) addProject(projectRel string) error {
 	centrallyManaged := governingRel != "" &&
 		!strings.EqualFold(project.properties["ManagePackageVersionsCentrally"], "false")
 	attributes["central-package-management"] = fmt.Sprintf("%t", centrallyManaged)
-	state.resources = append(state.resources, super.Resource{
+	state.resources = append(state.resources, superec.Resource{
 		ID: unitID, Kind: "build-unit", Name: stem,
-		Identifiers: []super.Identifier{}, Attributes: attributes,
+		Identifiers: []superec.Identifier{}, Attributes: attributes,
 	})
-	projectEvidence := []super.Evidence{{Source: projectRel, Confidence: "high", Kind: "source-manifest"}}
-	state.relationships = append(state.relationships, super.Relationship{
+	projectEvidence := []superec.Evidence{{Source: projectRel, Confidence: "high", Kind: "source-manifest"}}
+	state.relationships = append(state.relationships, superec.Relationship{
 		From: state.repositoryID, To: unitID, Type: "contains", State: "declared",
 		Attributes: map[string]string{}, Evidence: projectEvidence,
 	})
@@ -566,11 +566,11 @@ func (state *builder) addProject(projectRel string) error {
 			edgeAttributes["conditional"] = "true"
 			state.conditional++
 		}
-		evidence := append([]super.Evidence(nil), super.Evidence{
+		evidence := append([]superec.Evidence(nil), superec.Evidence{
 			Source: projectRel, Confidence: confidence, Kind: "source-manifest",
 		})
 		if sourceRel != "" {
-			evidence = append(evidence, super.Evidence{
+			evidence = append(evidence, superec.Evidence{
 				Source: sourceRel, Confidence: confidence, Kind: "central-version",
 			})
 		}
@@ -581,14 +581,14 @@ func (state *builder) addProject(projectRel string) error {
 			edgeState = "resolved"
 			edgeAttributes["pinned-version"] = entry.resolved
 			edgeAttributes["resolution"] = "lock"
-			evidence = append(evidence, super.Evidence{
+			evidence = append(evidence, superec.Evidence{
 				Source: lockRel, Confidence: "high", Kind: "lockfile",
 			})
 		} else if lock != nil {
 			state.unlocked = appendBounded(state.unlocked, []string{projectRel + " " + name}, maxListed)
 		}
 		packageID := state.addPackage(name, version, direct[key].contentHash)
-		state.relationships = append(state.relationships, super.Relationship{
+		state.relationships = append(state.relationships, superec.Relationship{
 			From: unitID, To: packageID, Type: "depends-on", State: edgeState,
 			Scope:      "runtime",
 			Attributes: edgeAttributes,
@@ -614,11 +614,11 @@ func (state *builder) addProject(projectRel string) error {
 			attributes["central-transitive"] = "true"
 		}
 		packageID := state.addPackage(entry.name, entry.resolved, entry.contentHash)
-		state.relationships = append(state.relationships, super.Relationship{
+		state.relationships = append(state.relationships, superec.Relationship{
 			From: unitID, To: packageID, Type: "depends-on", State: "inherited",
 			Scope:      "runtime",
 			Attributes: attributes,
-			Evidence: []super.Evidence{
+			Evidence: []superec.Evidence{
 				{Source: projectRel, Confidence: "high", Kind: "source-manifest"},
 				{Source: lockRel, Confidence: "high", Kind: "lockfile"},
 			},
@@ -663,7 +663,7 @@ func (state *builder) resolveReference(
 }
 
 func (state *builder) addProjectReferences(
-	project *parsedFile, projectRel, projectDirectory, unitID string, evidence []super.Evidence,
+	project *parsedFile, projectRel, projectDirectory, unitID string, evidence []superec.Evidence,
 ) {
 	for _, include := range project.projectRefs {
 		normalized := path.Clean(path.Join(projectDirectory, filepath.ToSlash(include)))
@@ -675,16 +675,16 @@ func (state *builder) addProjectReferences(
 		}
 		targetID, exists := state.unitIDs[normalized]
 		if !exists {
-			targetID = super.StableID("build-unit", "dotnet", normalized, "")
+			targetID = superec.StableID("build-unit", "dotnet", normalized, "")
 			state.unitIDs[normalized] = targetID
 			stem := strings.TrimSuffix(path.Base(normalized), path.Ext(normalized))
-			state.resources = append(state.resources, super.Resource{
+			state.resources = append(state.resources, superec.Resource{
 				ID: targetID, Kind: "build-unit", Name: stem,
-				Identifiers: []super.Identifier{},
+				Identifiers: []superec.Identifier{},
 				Attributes:  map[string]string{"path": normalized},
 			})
 		}
-		state.relationships = append(state.relationships, super.Relationship{
+		state.relationships = append(state.relationships, superec.Relationship{
 			From: unitID, To: targetID, Type: "depends-on", State: "declared",
 			Scope:      "project",
 			Attributes: map[string]string{},
@@ -776,7 +776,7 @@ func flattenLock(lock *lockFile) (direct, transitive map[string]lockEntry, diver
 }
 
 func (state *builder) addPackage(name, version, contentHash string) string {
-	packageID := super.StableID("package", "nuget", strings.ToLower(name), version)
+	packageID := superec.StableID("package", "nuget", strings.ToLower(name), version)
 	key := strings.ToLower(name) + "@" + version
 	if !state.packageIDs[key] {
 		state.packageIDs[key] = true
@@ -788,9 +788,9 @@ func (state *builder) addPackage(name, version, contentHash string) string {
 		if version != "" {
 			purl += "@" + version
 		}
-		resource := super.Resource{
+		resource := superec.Resource{
 			ID: packageID, Kind: "package", Name: name, Ecosystem: "nuget",
-			Identifiers: []super.Identifier{{Type: "purl", Value: purl}},
+			Identifiers: []superec.Identifier{{Type: "purl", Value: purl}},
 			Attributes:  attributes,
 		}
 		if version != "" {
@@ -801,10 +801,10 @@ func (state *builder) addPackage(name, version, contentHash string) string {
 	return packageID
 }
 
-func (state *builder) findings() []super.Finding {
-	findings := []super.Finding{}
+func (state *builder) findings() []superec.Finding {
+	findings := []superec.Finding{}
 	if state.unresolvedRefs > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:dotnet:unresolved-versions", Category: "unresolved-version",
 			Severity: "medium", Status: "open", Confidence: "high",
 			Title: "Version expressions could not be resolved statically",
@@ -812,7 +812,7 @@ func (state *builder) findings() []super.Finding {
 				"cannot prove without executing MSBuild; the raw expressions are preserved as " +
 				"constraints with low-confidence evidence.",
 			Subjects: []string{state.repositoryID},
-			Evidence: []super.Evidence{},
+			Evidence: []superec.Evidence{},
 			Attributes: map[string]string{
 				"count":   fmt.Sprintf("%d", state.unresolvedRefs),
 				"samples": strings.Join(state.unresolved, ","),
@@ -828,27 +828,27 @@ func (state *builder) findings() []super.Finding {
 		if state.projectsNoLock > 0 {
 			attributes["projects-without-lock"] = fmt.Sprintf("%d", state.projectsNoLock)
 		}
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:dotnet:missing-lock-coverage", Category: "missing-lock-coverage",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "Declared dependencies are not fully covered by packages.lock.json",
 			Description: "Some projects have no lock file, or declare references their lock file " +
 				"does not resolve; declared and resolved claims diverge accordingly.",
 			Subjects:    []string{state.repositoryID},
-			Evidence:    []super.Evidence{},
+			Evidence:    []superec.Evidence{},
 			Attributes:  attributes,
 			Remediation: "Enable RestorePackagesWithLockFile and commit regenerated lock files.",
 		})
 	}
 	if len(state.tfmDivergent) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:dotnet:framework-divergent-resolutions", Category: "dependency-conflict",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "Packages resolve to different versions across target frameworks",
 			Description: "The lock file pins different versions of the same package for different " +
 				"target frameworks; the first sorted framework's pin is represented.",
 			Subjects:    []string{state.repositoryID},
-			Evidence:    []super.Evidence{},
+			Evidence:    []superec.Evidence{},
 			Attributes:  map[string]string{"samples": strings.Join(state.tfmDivergent, ",")},
 			Remediation: "Review the divergent pins if a single version is intended.",
 		})
@@ -870,7 +870,7 @@ func (state *builder) findings() []super.Finding {
 		features = append(features, fmt.Sprintf("invalid-package-ids:%d", state.invalidNames))
 	}
 	if len(features) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:dotnet:unrepresented-features", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "MSBuild features are not represented in this export",
@@ -879,7 +879,7 @@ func (state *builder) findings() []super.Finding {
 				"semantics must inspect the files directly. Conditional items are represented " +
 				"and marked, not evaluated.",
 			Subjects:    []string{state.repositoryID},
-			Evidence:    []super.Evidence{},
+			Evidence:    []superec.Evidence{},
 			Attributes:  map[string]string{"features": strings.Join(features, ",")},
 			Remediation: "Review the listed features and export their semantics with a build-aware tool.",
 		})

@@ -1,8 +1,8 @@
-# SUPER roles and maintainers
+# SUPEREC roles and maintainers
 
 ## Current stewardship
 
-SUPER is in its pre-1.0 draft phase.
+SUPEREC is in its pre-1.0 draft phase.
 
 | Participant | Public role | Responsibility |
 | --- | --- | --- |

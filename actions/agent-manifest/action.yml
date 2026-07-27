@@ -1,7 +1,7 @@
-name: SUPER Agent Manifest
+name: SUPEREC Agent Manifest
 
 description: >-
-  Produce a sealed SUPER system map for the current commit, validate it,
+  Produce a sealed SUPEREC system map for the current commit, validate it,
   render its architecture diagram with machine reports, diff it against the
   repository's base manifest when one exists, and gate the job on findings or
   graph changes. Convention-level: advisory by default, blocking only when
@@ -10,43 +10,43 @@ description: >-
 inputs:
   cli-source:
     description: >-
-      How to obtain the super CLI: "download" (pinned release binary with
-      SHA-256 verification) or "build" (compile from a super checkout).
+      How to obtain the superec CLI: "download" (pinned release binary with
+      SHA-256 verification) or "build" (compile from a superec checkout).
     required: false
     default: download
-  super-version:
+  superec-version:
     description: CLI version to download (without the leading "v"), e.g. 0.1.0. Required when cli-source is download.
     required: false
     default: ""
   release-repository:
-    description: GitHub "owner/repo" that hosts super releases. Required when cli-source is download.
+    description: GitHub "owner/repo" that hosts superec releases. Required when cli-source is download.
     required: false
     default: ""
-  super-sha256:
+  superec-sha256:
     description: >-
       Optional strict pin: expected lowercase SHA-256 of the downloaded
       binary. When empty, the binary is verified against the release's own
       SHA256SUMS manifest instead.
     required: false
     default: ""
-  super-checkout:
-    description: Path of a super repository checkout (cli-source build).
+  superec-checkout:
+    description: Path of a superec repository checkout (cli-source build).
     required: false
     default: ""
-  super-file:
-    description: Path to an existing SUPER document. When empty, the action exports one from go.mod.
+  superec-file:
+    description: Path to an existing SUPEREC document. When empty, the action exports one from go.mod.
     required: false
     default: ""
   golang-root:
-    description: Directory containing go.mod for the exporter (used when super-file is empty).
+    description: Directory containing go.mod for the exporter (used when superec-file is empty).
     required: false
     default: .
   base-file:
     description: >-
-      Base manifest to diff against (typically manifest.super refreshed by a
+      Base manifest to diff against (typically manifest.superec refreshed by a
       scheduled job). The diff is skipped when this file does not exist.
     required: false
-    default: manifest.super
+    default: manifest.superec
   fail-on-findings:
     description: Fail the job when the document carries one or more findings.
     required: false
@@ -73,23 +73,23 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Resolve super CLI
+    - name: Resolve superec CLI
       shell: bash
       run: |
         set -euo pipefail
-        BIN="$RUNNER_TEMP/super-cli"
+        BIN="$RUNNER_TEMP/superec-cli"
         mkdir -p "$BIN"
         case "${{ inputs.cli-source }}" in
           build)
-            if [ -z "${{ inputs.super-checkout }}" ]; then
-              echo "::error::cli-source=build requires the super-checkout input" >&2
+            if [ -z "${{ inputs.superec-checkout }}" ]; then
+              echo "::error::cli-source=build requires the superec-checkout input" >&2
               exit 2
             fi
-            (cd "${{ inputs.super-checkout }}" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$BIN/super" ./cmd/super)
+            (cd "${{ inputs.superec-checkout }}" && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$BIN/superec" ./cmd/superec)
             ;;
           download)
-            if [ -z "${{ inputs.super-version }}" ] || [ -z "${{ inputs.release-repository }}" ]; then
-              echo "::error::cli-source=download requires super-version and release-repository" >&2
+            if [ -z "${{ inputs.superec-version }}" ] || [ -z "${{ inputs.release-repository }}" ]; then
+              echo "::error::cli-source=download requires superec-version and release-repository" >&2
               exit 2
             fi
             os=$(uname -s | tr '[:upper:]' '[:lower:]')
@@ -104,17 +104,17 @@ runs:
               aarch64|arm64) arch=arm64 ;;
               *) echo "::error::unsupported runner architecture: $arch" >&2; exit 2 ;;
             esac
-            asset="super-${{ inputs.super-version }}-${os}-${arch}"
+            asset="superec-${{ inputs.superec-version }}-${os}-${arch}"
             if [ "$os" = windows ]; then
               asset="$asset.exe"
             fi
-            base="https://github.com/${{ inputs.release-repository }}/releases/download/v${{ inputs.super-version }}"
-            curl -fsSL "$base/$asset" -o "$BIN/super"
-            if [ -n "${{ inputs.super-sha256 }}" ]; then
-              echo "${{ inputs.super-sha256 }}  $BIN/super" | sha256sum -c -
+            base="https://github.com/${{ inputs.release-repository }}/releases/download/v${{ inputs.superec-version }}"
+            curl -fsSL "$base/$asset" -o "$BIN/superec"
+            if [ -n "${{ inputs.superec-sha256 }}" ]; then
+              echo "${{ inputs.superec-sha256 }}  $BIN/superec" | sha256sum -c -
             else
               curl -fsSL "$base/SHA256SUMS" -o "$BIN/SHA256SUMS"
-              (cd "$BIN" && grep "  $asset\$" SHA256SUMS | sed "s|  $asset\$|  super|" > expected.sha256 && sha256sum -c expected.sha256)
+              (cd "$BIN" && grep "  $asset\$" SHA256SUMS | sed "s|  $asset\$|  superec|" > expected.sha256 && sha256sum -c expected.sha256)
             fi
             ;;
           *)
@@ -122,22 +122,22 @@ runs:
             exit 2
             ;;
         esac
-        chmod +x "$BIN/super"
-        "$BIN/super" version
-        echo "SUPER_BIN=$BIN/super" >> "$GITHUB_ENV"
+        chmod +x "$BIN/superec"
+        "$BIN/superec" version
+        echo "SUPEREC_BIN=$BIN/superec" >> "$GITHUB_ENV"
 
-    - name: Produce SUPER document
+    - name: Produce SUPEREC document
       shell: bash
       run: |
         set -euo pipefail
-        WORK="$RUNNER_TEMP/super-manifest"
+        WORK="$RUNNER_TEMP/superec-manifest"
         mkdir -p "$WORK"
-        if [ -n "${{ inputs.super-file }}" ]; then
-          cp "${{ inputs.super-file }}" "$WORK/system.super"
+        if [ -n "${{ inputs.superec-file }}" ]; then
+          cp "${{ inputs.superec-file }}" "$WORK/system.superec"
         elif [ -f "${{ inputs.golang-root }}/go.mod" ]; then
-          "$SUPER_BIN" export golang --root "${{ inputs.golang-root }}" --output "$WORK/system.super"
+          "$SUPEREC_BIN" export golang --root "${{ inputs.golang-root }}" --output "$WORK/system.superec"
         else
-          echo "::error::no super-file input and no go.mod at ${{ inputs.golang-root }}; provide one" >&2
+          echo "::error::no superec-file input and no go.mod at ${{ inputs.golang-root }}; provide one" >&2
           exit 2
         fi
         echo "WORK=$WORK" >> "$GITHUB_ENV"
@@ -147,10 +147,10 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        DOC="$WORK/system.super"
-        "$SUPER_BIN" validate --advisory "$DOC"
-        "$SUPER_BIN" diagram --detail auto --output "$WORK/architecture.mmd" --report-json "$DOC" > "$WORK/diagram-report.json"
-        inspect=$("$SUPER_BIN" inspect --json "$DOC")
+        DOC="$WORK/system.superec"
+        "$SUPEREC_BIN" validate --advisory "$DOC"
+        "$SUPEREC_BIN" diagram --detail auto --output "$WORK/architecture.mmd" --report-json "$DOC" > "$WORK/diagram-report.json"
+        inspect=$("$SUPEREC_BIN" inspect --json "$DOC")
         digest=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).digest))')
         findings=$(printf '%s' "$inspect" | node -e 'process.stdin.once("data", d => console.log(JSON.parse(d).findings))')
         echo "digest=$digest" >> "$GITHUB_OUTPUT"
@@ -158,12 +158,12 @@ runs:
         echo "report-file=$WORK" >> "$GITHUB_OUTPUT"
         total_changes=""
         if [ -f "${{ inputs.base-file }}" ]; then
-          "$SUPER_BIN" diff --json "${{ inputs.base-file }}" "$DOC" > "$WORK/diff-report.json"
+          "$SUPEREC_BIN" diff --json "${{ inputs.base-file }}" "$DOC" > "$WORK/diff-report.json"
           total_changes=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).summary.totalChanges)' "$WORK/diff-report.json")
           echo "total-changes=$total_changes" >> "$GITHUB_OUTPUT"
         fi
         {
-          echo "## SUPER agent manifest"
+          echo "## SUPEREC agent manifest"
           echo
           echo "- digest: \`$digest\`"
           echo "- findings: **$findings**"

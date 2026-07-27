@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"fmt"
@@ -7,7 +7,7 @@ import (
 )
 
 // OKF projection: a deterministic Open Knowledge Format bundle rendered from a
-// sealed SUPER document. The bundle is a derived artifact — the sealed
+// sealed SUPEREC document. The bundle is a derived artifact — the sealed
 // document remains the record; every concept names its source node ID and the
 // source document digest so consumers can verify facts against the record.
 const (
@@ -15,7 +15,7 @@ const (
 	// projection targets, declared as okf_version in the bundle-root index.md.
 	OKFBundleVersion = "0.2"
 	// OKFReportFormat is the stable machine-report token.
-	OKFReportFormat = "super-okf-report/0"
+	OKFReportFormat = "superec-okf-report/0"
 
 	// okfMaxConceptSources bounds a concept's frontmatter source list; sources
 	// beyond the bound are explicitly counted, never silently dropped.
@@ -75,7 +75,7 @@ type OKFResult struct {
 // Format v0.2 bundle: one markdown concept per resource and finding, per-kind
 // index files, and a bundle-root index carrying okf_version. Every
 // document-provided string is sanitized and quoted as untrusted data, and no
-// concept ever carries an OKF "verified" entry: the SUPER core model records
+// concept ever carries an OKF "verified" entry: the SUPEREC core model records
 // no human confirmation facts, so concepts are honestly unverified tier.
 func RenderOKF(document *Document, options OKFOptions) (*OKFResult, error) {
 	if err := Validate(document); err != nil {
@@ -365,7 +365,7 @@ func okfEdgeSuffix(relationship Relationship, ids map[string]string) string {
 
 func okfElisionTrailer(output *strings.Builder, elided int) {
 	if elided > 0 {
-		_, _ = fmt.Fprintf(output, "- …and %d more evidence sources retained in the sealed SUPER document\n", elided)
+		_, _ = fmt.Fprintf(output, "- …and %d more evidence sources retained in the sealed SUPEREC document\n", elided)
 	}
 }
 
@@ -405,11 +405,11 @@ func renderOKFResource(plan *okfPlan, resource Resource) ([]byte, int) {
 	okfFrontmatterSources(&output, ordered, ids)
 	okfFrontmatterSuperSource(&output, plan, resource.ID)
 	output.WriteByte('\n')
-	okfBanner(&output, "super-okf-concept", plan.document.Integrity.Digest)
+	okfBanner(&output, "superec-okf-concept", plan.document.Integrity.Digest)
 	_, _ = fmt.Fprintf(&output, "\n# %s (%s)\n\n",
 		quoteContextString(resource.Name, contextLabelRunes),
 		quoteContextString(resource.Kind, contextLabelRunes))
-	_, _ = fmt.Fprintf(&output, "- SUPER ID: %s\n", quoteContextString(resource.ID, contextIDRunes))
+	_, _ = fmt.Fprintf(&output, "- SUPEREC ID: %s\n", quoteContextString(resource.ID, contextIDRunes))
 	if resource.Version != "" {
 		_, _ = fmt.Fprintf(&output, "- version: %s\n", quoteContextString(resource.Version, contextLabelRunes))
 	}
@@ -476,7 +476,7 @@ func renderOKFFinding(plan *okfPlan, finding Finding) ([]byte, int) {
 	okfFrontmatterSources(&output, ordered, ids)
 	okfFrontmatterSuperSource(&output, plan, finding.ID)
 	output.WriteByte('\n')
-	okfBanner(&output, "super-okf-concept", plan.document.Integrity.Digest)
+	okfBanner(&output, "superec-okf-concept", plan.document.Integrity.Digest)
 	_, _ = fmt.Fprintf(&output, "\n# %s (finding)\n\n", quoteContextString(finding.Title, contextLabelRunes))
 	_, _ = fmt.Fprintf(&output, "- category: %s\n", quoteContextString(finding.Category, contextLabelRunes))
 	_, _ = fmt.Fprintf(&output, "- severity: %s\n", quoteContextString(finding.Severity, contextLabelRunes))
@@ -536,13 +536,13 @@ func renderOKFIndexes(plan *okfPlan) []OKFFile {
 	root.WriteString("---\n")
 	_, _ = fmt.Fprintf(&root, "okf_version: %q\n", OKFBundleVersion)
 	root.WriteString("---\n")
-	okfBanner(&root, "super-okf-bundle", plan.document.Integrity.Digest)
+	okfBanner(&root, "superec-okf-bundle", plan.document.Integrity.Digest)
 	_, _ = fmt.Fprintf(&root, "\n# OKF bundle: %s\n\n", quoteContextString(plan.document.Workspace.Name, contextLabelRunes))
-	_, _ = fmt.Fprintf(&root, "This bundle is a deterministic projection of a sealed SUPER document (digest %s) produced by %s. ",
+	_, _ = fmt.Fprintf(&root, "This bundle is a deterministic projection of a sealed SUPEREC document (digest %s) produced by %s. ",
 		quoteContextString(plan.document.Integrity.Digest, contextIDRunes),
 		quoteContextString(plan.producedBy, contextLabelRunes))
 	root.WriteString("Every concept carries a super_source block naming its node ID so facts stay verifiable against the record. ")
-	root.WriteString("No concept carries a verified entry: the SUPER core model records no human confirmation facts, so every concept is honestly unverified tier.\n")
+	root.WriteString("No concept carries a verified entry: the SUPEREC core model records no human confirmation facts, so every concept is honestly unverified tier.\n")
 	root.WriteString("\n## Directories\n\n")
 	for _, directory := range directories {
 		_, _ = fmt.Fprintf(&root, "- [%s](/%s/%s) — %d concepts\n", directory, directory, okfIndexFile, len(plan.directories[directory]))
@@ -563,7 +563,7 @@ func renderOKFLog(plan *okfPlan) string {
 	// The heading must be a bare ISO 8601 date per the OKF log convention;
 	// createdAt is schema-validated RFC 3339, sanitized here as defense.
 	_, _ = fmt.Fprintf(&output, "## %s\n\n", sanitizeContextText(date, contextLabelRunes))
-	_, _ = fmt.Fprintf(&output, "- **Generated** bundle from sealed SUPER document %s by %s.\n",
+	_, _ = fmt.Fprintf(&output, "- **Generated** bundle from sealed SUPEREC document %s by %s.\n",
 		quoteContextString(plan.document.Integrity.Digest, contextIDRunes),
 		quoteContextString(plan.producedBy, contextLabelRunes))
 	return output.String()

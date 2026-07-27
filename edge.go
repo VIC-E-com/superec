@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"crypto/sha256"
@@ -7,7 +7,7 @@ import (
 
 // EdgeID returns the deterministic citable identifier of a relationship:
 //
-//	"super:edge:" + lowercase-hex( sha256( from + NUL + to + NUL + type + NUL + scope ) )
+//	"superec:edge:" + lowercase-hex( sha256( from + NUL + to + NUL + type + NUL + scope ) )
 //
 // State is deliberately not part of edge identity: an edge keeps its ID
 // across declared → resolved transitions, so findings, reports, and external
@@ -18,5 +18,5 @@ import (
 func EdgeID(relationship Relationship) string {
 	sum := sha256.Sum256([]byte(relationship.From + "\x00" + relationship.To + "\x00" +
 		relationship.Type + "\x00" + relationship.Scope))
-	return "super:edge:" + hex.EncodeToString(sum[:])
+	return "superec:edge:" + hex.EncodeToString(sum[:])
 }

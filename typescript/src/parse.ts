@@ -6,7 +6,7 @@ import type { SuperDocument } from "./document.js";
 import { MaxDocumentBytes } from "./constants.js";
 
 /**
- * Parses a SUPER document defensively: size and UTF-8 bounds, duplicate
+ * Parses a SUPEREC document defensively: size and UTF-8 bounds, duplicate
  * member and nesting scan, full validation, then integrity digest
  * verification. Accepts UTF-8 text or bytes; never accepts objects, so a
  * caller cannot smuggle an unverified structure past the digest check.
@@ -39,7 +39,7 @@ export function parse(data: string | Uint8Array): SuperDocument {
   try {
     value = JSON.parse(text);
   } catch (error) {
-    throw validationError("json", "", `decode SUPER document: ${(error as Error).message}`);
+    throw validationError("json", "", `decode SUPEREC document: ${(error as Error).message}`);
   }
   const document = validate(value);
   const calculated = digest(document);

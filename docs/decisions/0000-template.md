@@ -30,7 +30,7 @@ each was not selected.
 ## Ecosystem and interoperability evidence
 
 Identify relevant standards, implementations, fixtures, or measured evidence.
-Explain why SUPER should map or reference rather than reinvent existing meaning.
+Explain why SUPEREC should map or reference rather than reinvent existing meaning.
 
 ## Compatibility and migration
 

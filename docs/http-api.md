@@ -1,9 +1,9 @@
 # DepVerify HTTP integration
 
-The SUPER format and SDK do not require an HTTP service. DepVerify exposes this
+The SUPEREC format and SDK do not require an HTTP service. DepVerify exposes this
 optional loopback API for its UI and local automation.
 
-Base path: `/api/super/v1`
+Base path: `/api/superec/v1`
 
 Every response containing private workspace state uses `Cache-Control:
 no-store`. Request bodies are bounded by the same 8 MiB limit as the SDK.
@@ -13,25 +13,25 @@ oversized body returns `413`.
 ## Export a workspace
 
 ```http
-GET /api/super/v1/workspaces/{workspaceId}?include=inventory
-Accept: application/vnd.super+json
+GET /api/superec/v1/workspaces/{workspaceId}?include=inventory
+Accept: application/vnd.superec+json
 ```
 
 `include=inventory` runs offline dependency discovery and adds resources,
 relationships, conflicts, warnings, and coverage findings. Omitting the query
 exports only portable workspace configuration.
 
-The response is a `.super` attachment with media type
-`application/vnd.super+json`. `HEAD` returns the same metadata without a
+The response is a `.superec` attachment with media type
+`application/vnd.superec+json`. `HEAD` returns the same metadata without a
 body.
 
 ## Validate
 
 ```http
-POST /api/super/v1/validate
-Content-Type: application/vnd.super+json
+POST /api/superec/v1/validate
+Content-Type: application/vnd.superec+json
 
-{ ...SUPER document... }
+{ ...SUPEREC document... }
 ```
 
 Success:
@@ -39,7 +39,7 @@ Success:
 ```json
 {
   "valid": true,
-  "format": "SUPER",
+  "format": "SUPEREC",
   "specVersion": "0.1.0",
   "profile": "workspace",
   "digest": "sha256:...",
@@ -55,10 +55,10 @@ media type.
 ## Render a diagram
 
 ```http
-POST /api/super/v1/diagram?excludeFindings=false
-Content-Type: application/vnd.super+json
+POST /api/superec/v1/diagram?excludeFindings=false
+Content-Type: application/vnd.superec+json
 
-{ ...SUPER document... }
+{ ...SUPEREC document... }
 ```
 
 The response is deterministic Mermaid text (`text/plain; charset=utf-8`).
@@ -68,11 +68,11 @@ executes Mermaid or opens a browser.
 ## Import a workspace
 
 ```http
-POST /api/super/v1/workspaces
+POST /api/superec/v1/workspaces
 Content-Type: application/json
 
 {
-  "document": { "...": "SUPER document" },
+  "document": { "...": "SUPEREC document" },
   "reposRoot": "C:\\Source\\Product",
   "name": "Optional local name"
 }

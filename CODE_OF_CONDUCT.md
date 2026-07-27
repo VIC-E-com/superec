@@ -1,8 +1,8 @@
-# SUPER code of conduct
+# SUPEREC code of conduct
 
 ## Our commitment
 
-SUPER is built for broad, cross-vendor interoperability. We are committed to a
+SUPEREC is built for broad, cross-vendor interoperability. We are committed to a
 professional environment where people can participate regardless of experience,
 identity, disability, nationality, location, employer, commercial affiliation,
 or technical viewpoint.
@@ -47,13 +47,13 @@ views are not conduct violations.
 ## Scope
 
 This code applies in repository activity, project meetings, project-operated
-communications, and public situations where someone represents SUPER or uses an
+communications, and public situations where someone represents SUPEREC or uses an
 official project role.
 
 ## Reporting
 
 Report conduct concerns privately to `contact@vic-e.com` with subject
-`SUPER conduct report`. Include relevant links, dates, context, and the outcome
+`SUPEREC conduct report`. Include relevant links, dates, context, and the outcome
 you seek. Do not include unnecessary sensitive personal information.
 
 If the report concerns the person receiving that mailbox, state the conflict in

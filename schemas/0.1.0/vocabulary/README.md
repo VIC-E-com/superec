@@ -1,12 +1,12 @@
 # Core vocabularies
 
-Machine-readable token lists for the open SUPER vocabularies. Each file names
+Machine-readable token lists for the open SUPEREC vocabularies. Each file names
 one vocabulary, the specification version it belongs to, and the sorted core
 tokens writers SHOULD use for interoperability.
 
 Core vocabularies are **open**: a document may use any well-formed token and
 remains valid. Tokens outside these lists are inert data — readers must not
-fail on them, and the `super validate --advisory` command and the SDK
+fail on them, and the `superec validate --advisory` command and the SDK
 `VocabularyAdvisories` function report them as advisory notices so writers can
 align deliberately.
 

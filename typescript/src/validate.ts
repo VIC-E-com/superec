@@ -617,7 +617,7 @@ function validateIntegrity(value: unknown): void {
 }
 
 /**
- * Validates a parsed SUPER document in place: envelope, version, capabilities,
+ * Validates a parsed SUPEREC document in place: envelope, version, capabilities,
  * trust semantics, workspace, graph referential integrity, paths, extensions,
  * sizes, and integrity shape. Returns the same value, typed. Throws
  * ValidationError with a stable code and path on the first violation.

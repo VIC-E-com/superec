@@ -1,6 +1,6 @@
 # .NET export: static semantics
 
-`super export dotnet --root DIR` maps a .NET workspace onto a sealed SUPER
+`superec export dotnet --root DIR` maps a .NET workspace onto a sealed SUPEREC
 document without executing MSBuild, NuGet, or the dotnet CLI. This document
 is normative for the exporter's static approximations, so consumers know
 exactly which claims are proven, which are constrained, and which are

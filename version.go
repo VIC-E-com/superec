@@ -1,11 +1,11 @@
-package super
+package superec
 
 const (
-	Format                = "SUPER"
+	Format                = "SUPEREC"
 	SpecVersion           = "0.1.0"
 	WorkspaceProfile      = "workspace"
-	FileExtension         = ".super"
-	MediaType             = "application/vnd.super+json"
+	FileExtension         = ".superec"
+	MediaType             = "application/vnd.superec+json"
 	MaxDocumentBytes      = 8 << 20
 	MaxResources          = 100000
 	MaxRelationships      = 250000
@@ -14,11 +14,11 @@ const (
 	RootModeRebind        = "rebind-on-import"
 	Canonicalization      = "JCS-RFC8785"
 	IntegrityScope        = "document-without-integrity"
-	CoreCapability        = "super.core/0"
-	WorkspaceCapability   = "super.workspace/0"
-	GraphCapability       = "super.graph/0"
-	BuildCapability       = "super.build/0"
-	AIAssuranceCapability = "super.ai-assurance/0"
+	CoreCapability        = "superec.core/0"
+	WorkspaceCapability   = "superec.workspace/0"
+	GraphCapability       = "superec.graph/0"
+	BuildCapability       = "superec.build/0"
+	AIAssuranceCapability = "superec.ai-assurance/0"
 )
 
 const (

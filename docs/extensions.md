@@ -1,6 +1,6 @@
 # Extension contract
 
-SUPER is strict at its core and extensible at explicit boundaries. This avoids
+SUPEREC is strict at its core and extensible at explicit boundaries. This avoids
 the two common failure modes of long-lived formats: readers silently accepting
 misspelled core fields, or writers being unable to carry domain-specific data.
 
@@ -24,7 +24,7 @@ The owner has two or more lowercase DNS labels. The name is a lowercase
 semantic token of 1–128 bytes. Owners control the meaning and compatibility of
 their keys.
 
-The `super.*` owner space is reserved for the SUPER project. Implementations
+The `superec.*` owner space is reserved for the SUPEREC project. Implementations
 MUST NOT mint private keys in that space.
 
 ## Placement
@@ -57,19 +57,19 @@ they were found unless the caller explicitly requests their removal. Moving an
 extension to another object changes its context and is not preservation.
 
 Extension schemas SHOULD be published under an immutable versioned URL and
-SHOULD identify the compatible SUPER specification and capability versions.
+SHOULD identify the compatible SUPEREC specification and capability versions.
 
 ## Registered project extensions
 
-The SUPER project registers these keys in its reserved `super.*` owner space:
+The SUPEREC project registers these keys in its reserved `superec.*` owner space:
 
 | Key | Convention | Payload schema |
 |---|---|---|
-| `super.ai/claim` | Advisory AI assertions, separate from the evidence graph: [docs](extensions/super-ai-claim.md) | [schema](../schemas/0.1.0/extensions/super.ai.claim.schema.json) |
-| `super.ai/provenance` | Producer disclosure (agent, autonomy, review, containment): [docs](extensions/super-ai-provenance.md) | [schema](../schemas/0.1.0/extensions/super.ai.provenance.schema.json) |
-| `super.ai/stewardship` | Caution-only action-sensitivity annotations; monotonic, never permission: [docs](extensions/super-ai-stewardship.md) | [schema](../schemas/0.1.0/extensions/super.ai.stewardship.schema.json) |
+| `superec.ai/claim` | Advisory AI assertions, separate from the evidence graph: [docs](extensions/superec-ai-claim.md) | [schema](../schemas/0.1.0/extensions/superec.ai.claim.schema.json) |
+| `superec.ai/provenance` | Producer disclosure (agent, autonomy, review, containment): [docs](extensions/superec-ai-provenance.md) | [schema](../schemas/0.1.0/extensions/superec.ai.provenance.schema.json) |
+| `superec.ai/stewardship` | Caution-only action-sensitivity annotations; monotonic, never permission: [docs](extensions/superec-ai-stewardship.md) | [schema](../schemas/0.1.0/extensions/superec.ai.stewardship.schema.json) |
 
-`conformance/valid/ai-extensions.super` carries all three payloads and is
+`conformance/valid/ai-extensions.superec` carries all three payloads and is
 validated by the conformance suite.
 Secrets and host-specific absolute paths remain forbidden even inside an
 extension.
@@ -92,7 +92,7 @@ must declare the corresponding capability.
 
 ## Promotion
 
-A broadly adopted extension can become a SUPER capability through the public
+A broadly adopted extension can become a SUPEREC capability through the public
 governance process. Promotion defines:
 
 - the owning extension key and its published versions;

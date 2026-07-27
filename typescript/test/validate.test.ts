@@ -9,7 +9,7 @@ const repositoryRoot = join(import.meta.dirname, "..", "..", "..");
 type AnyRecord = Record<string, unknown>;
 
 function validDocument(): AnyRecord {
-  const text = readFileSync(join(repositoryRoot, "conformance", "valid", "minimal-workspace.super"), "utf8");
+  const text = readFileSync(join(repositoryRoot, "conformance", "valid", "minimal-workspace.superec"), "utf8");
   return JSON.parse(text) as AnyRecord;
 }
 
@@ -31,9 +31,9 @@ function expectReject(name: string, mutate: (document: AnyRecord) => void, code:
 
 test("accepts every shipped valid document structure", () => {
   for (const path of [
-    join("conformance", "valid", "minimal-workspace.super"),
-    join("examples", "payments.workspace.super"),
-    join("examples", "real-projects", "hermes-agent", "hermes-agent.super"),
+    join("conformance", "valid", "minimal-workspace.superec"),
+    join("examples", "payments.workspace.superec"),
+    join("examples", "real-projects", "hermes-agent", "hermes-agent.superec"),
   ]) {
     const document = JSON.parse(readFileSync(join(repositoryRoot, path), "utf8"));
     assert.equal(validate(document), document);
@@ -47,10 +47,10 @@ expectReject("unknown required capability", (d) => {
   (d.capabilities as AnyRecord).required = [...((d.capabilities as AnyRecord).required as string[]), "vendor.unknown/9"];
 }, "capability");
 expectReject("missing required capability", (d) => {
-  (d.capabilities as AnyRecord).required = ["super.core/0"];
+  (d.capabilities as AnyRecord).required = ["superec.core/0"];
 }, "capability");
 expectReject("duplicate capability", (d) => {
-  (d.capabilities as AnyRecord).optional = ["super.core/0"];
+  (d.capabilities as AnyRecord).optional = ["superec.core/0"];
 }, "capability");
 expectReject("malformed optional capability", (d) => {
   (d.capabilities as AnyRecord).optional = ["BAD"];

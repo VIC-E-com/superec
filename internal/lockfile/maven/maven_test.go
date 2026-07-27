@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 const pomFixture = `<project>
@@ -92,7 +92,7 @@ const pomFixture = `<project>
 func testOptions() Options {
 	return Options{
 		CreatedAt: time.Date(2026, 7, 27, 17, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "maven tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "maven tests", Version: "0.1.0"},
 	}
 }
 
@@ -105,7 +105,7 @@ func writePom(t *testing.T, content string) string {
 	return dir
 }
 
-func resourceNamed(t *testing.T, document *super.Document, kind, name string) super.Resource {
+func resourceNamed(t *testing.T, document *superec.Document, kind, name string) superec.Resource {
 	t.Helper()
 	for _, resource := range document.Resources {
 		if resource.Kind == kind && resource.Name == name {
@@ -113,10 +113,10 @@ func resourceNamed(t *testing.T, document *super.Document, kind, name string) su
 		}
 	}
 	t.Fatalf("no %s resource named %q", kind, name)
-	return super.Resource{}
+	return superec.Resource{}
 }
 
-func edgeTo(t *testing.T, document *super.Document, target string) super.Relationship {
+func edgeTo(t *testing.T, document *superec.Document, target string) superec.Relationship {
 	t.Helper()
 	for _, relationship := range document.Relationships {
 		if relationship.To == target {
@@ -124,7 +124,7 @@ func edgeTo(t *testing.T, document *super.Document, target string) super.Relatio
 		}
 	}
 	t.Fatalf("no relationship to %q", target)
-	return super.Relationship{}
+	return superec.Relationship{}
 }
 
 func TestExportMapsCoordinatesPolicyAndProperties(t *testing.T) {
@@ -192,7 +192,7 @@ func TestExportMapsCoordinatesPolicyAndProperties(t *testing.T) {
 		t.Fatal("range constraint lost")
 	}
 
-	var unresolved, features super.Finding
+	var unresolved, features superec.Finding
 	for _, finding := range document.Findings {
 		switch finding.ID {
 		case "finding:maven:unresolved-versions":
@@ -220,7 +220,7 @@ func TestExportIsDeterministicAndHonorsOptions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	firstData, err := super.Marshal(first)
+	firstData, err := superec.Marshal(first)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,7 +228,7 @@ func TestExportIsDeterministicAndHonorsOptions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	secondData, err := super.Marshal(second)
+	secondData, err := superec.Marshal(second)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -255,7 +255,7 @@ func TestExportFailsClosed(t *testing.T) {
 		t.Fatal("zero creation time accepted")
 	}
 	anonymous := testOptions()
-	anonymous.Generator = super.Generator{}
+	anonymous.Generator = superec.Generator{}
 	if _, err := Export(valid, anonymous); err == nil {
 		t.Fatal("anonymous generator accepted")
 	}

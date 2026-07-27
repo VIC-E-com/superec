@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -13,11 +13,11 @@ func indexFixture(t *testing.T) *Document {
 		Name: "Index fixture", SuggestedRootName: "index",
 	}, Graph{
 		Resources: []Resource{
-			{ID: "super:service:a", Kind: "service", Name: "Service A"},
-			{ID: "super:service:b", Kind: "service", Name: "Service B"},
+			{ID: "superec:service:a", Kind: "service", Name: "Service A"},
+			{ID: "superec:service:b", Kind: "service", Name: "Service B"},
 		},
 		Relationships: []Relationship{{
-			From: "super:service:a", To: "super:service:b", Type: "depends-on", State: "declared",
+			From: "superec:service:a", To: "superec:service:b", Type: "depends-on", State: "declared",
 		}},
 	}, BuildOptions{
 		CreatedAt: time.Date(2026, 7, 27, 12, 0, 0, 0, time.UTC),
@@ -84,7 +84,7 @@ func TestBuildIndexPlanIsDeterministicAndSorted(t *testing.T) {
 }
 
 func TestResourceContentHashContract(t *testing.T) {
-	resource := Resource{ID: "super:service:a", Kind: "service", Name: "Service A"}
+	resource := Resource{ID: "superec:service:a", Kind: "service", Name: "Service A"}
 	first, err := ResourceContentHash(resource)
 	if err != nil {
 		t.Fatal(err)
@@ -122,7 +122,7 @@ func TestParseIndexManifestFailsClosed(t *testing.T) {
 	if _, err := ParseIndexManifest(valid); err != nil {
 		t.Fatal(err)
 	}
-	tolerant := []byte(`{"index":"super-index/0","sourceDigest":"sha256:ab","future":true,"entries":[]}`)
+	tolerant := []byte(`{"index":"superec-index/0","sourceDigest":"sha256:ab","future":true,"entries":[]}`)
 	if _, err := ParseIndexManifest(tolerant); err != nil {
 		t.Fatalf("additive manifest member rejected: %v", err)
 	}
@@ -131,8 +131,8 @@ func TestParseIndexManifestFailsClosed(t *testing.T) {
 		"oversized":        make([]byte, MaxIndexManifestBytes+1),
 		"invalid json":     []byte("{"),
 		"wrong format":     []byte(`{"index":"other/0","sourceDigest":"sha256:ab"}`),
-		"missing digest":   []byte(`{"index":"super-index/0"}`),
-		"entry incomplete": []byte(`{"index":"super-index/0","sourceDigest":"sha256:ab","entries":[{"resourceId":"x"}]}`),
+		"missing digest":   []byte(`{"index":"superec-index/0"}`),
+		"entry incomplete": []byte(`{"index":"superec-index/0","sourceDigest":"sha256:ab","entries":[{"resourceId":"x"}]}`),
 	}
 	for name, data := range cases {
 		if _, err := ParseIndexManifest(data); err == nil {
@@ -140,7 +140,7 @@ func TestParseIndexManifestFailsClosed(t *testing.T) {
 		}
 	}
 	var entries strings.Builder
-	entries.WriteString(`{"index":"super-index/0","sourceDigest":"sha256:ab","entries":[`)
+	entries.WriteString(`{"index":"superec-index/0","sourceDigest":"sha256:ab","entries":[`)
 	for index := 0; index <= MaxResources; index++ {
 		if index > 0 {
 			entries.WriteByte(',')
@@ -152,7 +152,7 @@ func TestParseIndexManifestFailsClosed(t *testing.T) {
 		t.Fatal("oversized entry collection accepted")
 	}
 	var files strings.Builder
-	files.WriteString(`{"index":"super-index/0","sourceDigest":"sha256:ab","files":[`)
+	files.WriteString(`{"index":"superec-index/0","sourceDigest":"sha256:ab","files":[`)
 	for index := 0; index <= MaxIndexFiles; index++ {
 		if index > 0 {
 			files.WriteByte(',')
@@ -182,14 +182,14 @@ func TestVerifyIndexManifestFreshStaleUnknownAndPartial(t *testing.T) {
 	stale, err := VerifyIndexManifest(document, manifestFor(t, plan, func(manifest *IndexManifest) {
 		manifest.Entries[0].ContentHash = "sha256:" + strings.Repeat("0", 64)
 		manifest.Entries = append(manifest.Entries, IndexManifestEntry{
-			ResourceID: "super:service:ghost", ContentHash: "sha256:" + strings.Repeat("1", 64),
+			ResourceID: "superec:service:ghost", ContentHash: "sha256:" + strings.Repeat("1", 64),
 		})
 	}))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if stale.Valid || len(stale.StaleEntries) != 1 || len(stale.UnknownEntries) != 1 ||
-		stale.StaleEntries[0] != plan.Entries[0].ResourceID || stale.UnknownEntries[0] != "super:service:ghost" {
+		stale.StaleEntries[0] != plan.Entries[0].ResourceID || stale.UnknownEntries[0] != "superec:service:ghost" {
 		t.Fatalf("stale verification = %#v", stale)
 	}
 	moved, err := VerifyIndexManifest(document, manifestFor(t, plan, func(manifest *IndexManifest) {

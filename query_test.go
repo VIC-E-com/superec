@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -18,46 +18,46 @@ func queryTestDocument(t *testing.T) *Document {
 	t.Helper()
 	graph := Graph{
 		Resources: []Resource{
-			{ID: "super:actor:team", Kind: "actor", Name: "Team Payments"},
-			{ID: "super:repository:repo", Kind: "repository", Name: "payments-api"},
-			{ID: "super:service:a", Kind: "service", Name: "Service A", Version: "1.0.0", Ecosystem: "test"},
-			{ID: "super:service:b", Kind: "service", Name: "Service B"},
-			{ID: "super:service:c", Kind: "service", Name: "Service C"},
-			{ID: "super:database:db", Kind: "database", Name: "billing-primary"},
-			{ID: "super:policy:pci", Kind: "policy", Name: "PCI DSS"},
-			{ID: "super:evidence-file:lock", Kind: "evidence-file", Name: "versions.lock"},
-			{ID: "super:system:platform", Kind: "system", Name: "Platform"},
+			{ID: "superec:actor:team", Kind: "actor", Name: "Team Payments"},
+			{ID: "superec:repository:repo", Kind: "repository", Name: "payments-api"},
+			{ID: "superec:service:a", Kind: "service", Name: "Service A", Version: "1.0.0", Ecosystem: "test"},
+			{ID: "superec:service:b", Kind: "service", Name: "Service B"},
+			{ID: "superec:service:c", Kind: "service", Name: "Service C"},
+			{ID: "superec:database:db", Kind: "database", Name: "billing-primary"},
+			{ID: "superec:policy:pci", Kind: "policy", Name: "PCI DSS"},
+			{ID: "superec:evidence-file:lock", Kind: "evidence-file", Name: "versions.lock"},
+			{ID: "superec:system:platform", Kind: "system", Name: "Platform"},
 		},
 		Relationships: []Relationship{
-			{From: "super:system:platform", To: "super:service:a", Type: "owns", State: "observed",
+			{From: "superec:system:platform", To: "superec:service:a", Type: "owns", State: "observed",
 				Evidence: []Evidence{{Source: "CODEOWNERS", Confidence: "high", Kind: "source-manifest"}}},
-			{From: "super:repository:repo", To: "super:service:a", Type: "contains", State: "observed"},
-			{From: "super:repository:repo", To: "super:service:b", Type: "contains", State: "observed"},
-			{From: "super:actor:team", To: "super:repository:repo", Type: "owns", State: "observed"},
-			{From: "super:service:a", To: "super:service:b", Type: "depends-on", State: "resolved",
+			{From: "superec:repository:repo", To: "superec:service:a", Type: "contains", State: "observed"},
+			{From: "superec:repository:repo", To: "superec:service:b", Type: "contains", State: "observed"},
+			{From: "superec:actor:team", To: "superec:repository:repo", Type: "owns", State: "observed"},
+			{From: "superec:service:a", To: "superec:service:b", Type: "depends-on", State: "resolved",
 				Evidence: []Evidence{{Source: "go.mod", Confidence: "high", Kind: "source-manifest"}}},
-			{From: "super:service:b", To: "super:database:db", Type: "depends-on", State: "declared", Scope: "runtime",
+			{From: "superec:service:b", To: "superec:database:db", Type: "depends-on", State: "declared", Scope: "runtime",
 				Evidence: []Evidence{
 					{Source: "go.sum", Confidence: "medium", Kind: "lockfile"},
 					{Source: "go.mod", Confidence: "high", Kind: "source-manifest"},
 					{Source: "go.mod", Confidence: "high", Kind: "source-manifest"},
 				}},
-			{From: "super:service:b", To: "super:database:db", Type: "reads"},
-			{From: "super:service:a", To: "super:policy:pci", Type: "governed-by", State: "declared"},
-			{From: "super:evidence-file:lock", To: "super:service:b", Type: "constrains", State: "observed"},
-			{From: "super:service:c", To: "super:service:a", Type: "depends-on", State: "desired"},
-			{From: "super:service:c", To: "super:service:a", Type: "depends-on", State: "resolved", Scope: "runtime"},
-			{From: "super:service:c", To: "super:service:a", Type: "depends-on", State: "declared", Scope: "runtime"},
-			{From: "super:service:c", To: "super:service:a", Type: "tests", State: "observed"},
-			{From: "super:service:a", To: "super:service:c", Type: "calls", State: "observed"},
+			{From: "superec:service:b", To: "superec:database:db", Type: "reads"},
+			{From: "superec:service:a", To: "superec:policy:pci", Type: "governed-by", State: "declared"},
+			{From: "superec:evidence-file:lock", To: "superec:service:b", Type: "constrains", State: "observed"},
+			{From: "superec:service:c", To: "superec:service:a", Type: "depends-on", State: "desired"},
+			{From: "superec:service:c", To: "superec:service:a", Type: "depends-on", State: "resolved", Scope: "runtime"},
+			{From: "superec:service:c", To: "superec:service:a", Type: "depends-on", State: "declared", Scope: "runtime"},
+			{From: "superec:service:c", To: "superec:service:a", Type: "tests", State: "observed"},
+			{From: "superec:service:a", To: "superec:service:c", Type: "calls", State: "observed"},
 		},
 		Findings: []Finding{
 			{ID: "finding:f-b", Category: "vulnerable-component", Severity: "high", Status: "open", Confidence: "high",
-				Title: "B vulnerable", Subjects: []string{"super:service:b", "super:service:a"}},
+				Title: "B vulnerable", Subjects: []string{"superec:service:b", "superec:service:a"}},
 			{ID: "finding:f-a", Category: "missing-lock-coverage", Severity: "medium", Status: "open", Confidence: "medium",
-				Title: "A unlocked", Subjects: []string{"super:service:a"}},
+				Title: "A unlocked", Subjects: []string{"superec:service:a"}},
 			{ID: "finding:f-db", Category: "reproducibility", Severity: "low", Status: "open", Confidence: "low",
-				Title: "DB unpinned", Subjects: []string{"super:database:db"}},
+				Title: "DB unpinned", Subjects: []string{"superec:database:db"}},
 		},
 	}
 	return contextTestDocument(t, graph)
@@ -65,13 +65,13 @@ func queryTestDocument(t *testing.T) *Document {
 
 func TestQueryBlastRadius(t *testing.T) {
 	document := queryTestDocument(t)
-	report, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "super:database:db"})
+	report, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "superec:database:db"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if report.ReportFormat != QueryReportFormat || report.SourceDigest != document.Integrity.Digest ||
 		report.ContentTrust != ContentTrustRule || report.Query.Kind != QueryBlastRadius ||
-		report.Query.From != "super:database:db" || report.PathComplete != nil || report.Node != nil {
+		report.Query.From != "superec:database:db" || report.PathComplete != nil || report.Node != nil {
 		t.Fatalf("report header = %#v", report)
 	}
 	if len(report.Results) != 7 {
@@ -81,14 +81,14 @@ func TestQueryBlastRadius(t *testing.T) {
 	for _, result := range report.Results {
 		byID[result.ID] = result
 	}
-	svcB := byID["super:service:b"]
+	svcB := byID["superec:service:b"]
 	if svcB.Depth != 1 || svcB.Via == nil || svcB.Via.Type != "depends-on" || svcB.Via.State != "declared" ||
 		svcB.Via.Scope != "runtime" || svcB.Via.Confidence != "" ||
 		len(svcB.Via.Evidence) != 2 || svcB.Via.Evidence[0] != "go.mod" || svcB.Via.Evidence[1] != "go.sum" {
 		t.Fatalf("svc-b entry = %#v", svcB)
 	}
-	if byID["super:service:a"].Depth != 2 || byID["super:service:c"].Depth != 3 ||
-		byID["super:service:a"].Via.Type != "depends-on" {
+	if byID["superec:service:a"].Depth != 2 || byID["superec:service:c"].Depth != 3 ||
+		byID["superec:service:a"].Via.Type != "depends-on" {
 		t.Fatalf("depths wrong: %#v", report.Results)
 	}
 	// Results are sorted by ID, not by depth.
@@ -102,7 +102,7 @@ func TestQueryBlastRadius(t *testing.T) {
 	}
 
 	filtered, err := Query(document, QueryOptions{
-		Kind: QueryBlastRadius, From: "super:database:db", States: []string{"resolved"},
+		Kind: QueryBlastRadius, From: "superec:database:db", States: []string{"resolved"},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -114,18 +114,18 @@ func TestQueryBlastRadius(t *testing.T) {
 		t.Fatalf("echo = %#v", filtered.Query)
 	}
 	typed, err := Query(document, QueryOptions{
-		Kind: QueryBlastRadius, From: "super:database:db", EdgeTypes: []string{"depends-on"}, MaxDepth: 1,
+		Kind: QueryBlastRadius, From: "superec:database:db", EdgeTypes: []string{"depends-on"}, MaxDepth: 1,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(typed.Results) != 1 || typed.Results[0].ID != "super:service:b" {
+	if len(typed.Results) != 1 || typed.Results[0].ID != "superec:service:b" {
 		t.Fatalf("typed depth-1 blast radius = %#v", typed.Results)
 	}
 	if typed.Query.EdgeTypes[0] != "depends-on" || typed.Query.MaxDepth != 1 {
 		t.Fatalf("echo = %#v", typed.Query)
 	}
-	unlimited, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "super:service:c"})
+	unlimited, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "superec:service:c"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -133,16 +133,16 @@ func TestQueryBlastRadius(t *testing.T) {
 	for _, result := range unlimited.Results {
 		found[result.ID] = true
 	}
-	if len(unlimited.Results) != 4 || !found["super:service:a"] || !found["super:repository:repo"] ||
-		!found["super:system:platform"] || !found["super:actor:team"] ||
-		found["super:service:c"] || found["super:service:b"] {
+	if len(unlimited.Results) != 4 || !found["superec:service:a"] || !found["superec:repository:repo"] ||
+		!found["superec:system:platform"] || !found["superec:actor:team"] ||
+		found["superec:service:c"] || found["superec:service:b"] {
 		t.Fatalf("blast radius from svc-c = %#v", unlimited.Results)
 	}
 }
 
 func TestQueryGovernsAndOwners(t *testing.T) {
 	document := queryTestDocument(t)
-	governs, err := Query(document, QueryOptions{Kind: QueryGoverns, ID: "super:service:a"})
+	governs, err := Query(document, QueryOptions{Kind: QueryGoverns, ID: "superec:service:a"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -153,37 +153,37 @@ func TestQueryGovernsAndOwners(t *testing.T) {
 	for _, result := range governs.Results {
 		byID[result.ID] = result
 	}
-	if byID["super:policy:pci"].Via.Type != "governed-by" || byID["super:system:platform"].Via.Type != "owns" {
+	if byID["superec:policy:pci"].Via.Type != "governed-by" || byID["superec:system:platform"].Via.Type != "owns" {
 		t.Fatalf("governs = %#v", governs.Results)
 	}
-	constrained, err := Query(document, QueryOptions{Kind: QueryGoverns, ID: "super:service:b"})
+	constrained, err := Query(document, QueryOptions{Kind: QueryGoverns, ID: "superec:service:b"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(constrained.Results) != 1 || constrained.Results[0].ID != "super:evidence-file:lock" ||
+	if len(constrained.Results) != 1 || constrained.Results[0].ID != "superec:evidence-file:lock" ||
 		constrained.Results[0].Via.Type != "constrains" {
 		t.Fatalf("governs svc-b = %#v", constrained.Results)
 	}
 
-	owners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "super:service:b"})
+	owners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "superec:service:b"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(owners.Results) != 2 || owners.Results[0].ID != "super:actor:team" ||
-		owners.Results[1].ID != "super:repository:repo" {
+	if len(owners.Results) != 2 || owners.Results[0].ID != "superec:actor:team" ||
+		owners.Results[1].ID != "superec:repository:repo" {
 		t.Fatalf("owners = %#v", owners.Results)
 	}
 	if owners.Results[1].Via.Type != "contains" || owners.Results[0].Depth != 2 {
 		t.Fatalf("owners chain = %#v", owners.Results)
 	}
-	deepOwners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "super:service:a"})
+	deepOwners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "superec:service:a"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(deepOwners.Results) != 2 {
 		t.Fatalf("owners svc-a = %#v", deepOwners.Results)
 	}
-	noOwners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "super:policy:pci"})
+	noOwners, err := Query(document, QueryOptions{Kind: QueryOwners, ID: "superec:policy:pci"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +195,7 @@ func TestQueryGovernsAndOwners(t *testing.T) {
 func TestQueryPath(t *testing.T) {
 	document := queryTestDocument(t)
 	report, err := Query(document, QueryOptions{
-		Kind: QueryPath, From: "super:service:c", To: "super:database:db",
+		Kind: QueryPath, From: "superec:service:c", To: "superec:database:db",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -207,7 +207,7 @@ func TestQueryPath(t *testing.T) {
 		t.Fatalf("path = %#v", report.Results)
 	}
 	origin := report.Results[0]
-	if origin.ID != "super:service:c" || origin.Via != nil || origin.Depth != 0 {
+	if origin.ID != "superec:service:c" || origin.Via != nil || origin.Depth != 0 {
 		t.Fatalf("path origin = %#v", origin)
 	}
 	for index := 1; index < len(report.Results); index++ {
@@ -219,7 +219,7 @@ func TestQueryPath(t *testing.T) {
 		}
 	}
 
-	self, err := Query(document, QueryOptions{Kind: QueryPath, From: "super:service:a", To: "super:service:a"})
+	self, err := Query(document, QueryOptions{Kind: QueryPath, From: "superec:service:a", To: "superec:service:a"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,7 +228,7 @@ func TestQueryPath(t *testing.T) {
 	}
 
 	blocked, err := Query(document, QueryOptions{
-		Kind: QueryPath, From: "super:service:c", To: "super:database:db", EdgeTypes: []string{"calls"},
+		Kind: QueryPath, From: "superec:service:c", To: "superec:database:db", EdgeTypes: []string{"calls"},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -237,7 +237,7 @@ func TestQueryPath(t *testing.T) {
 		t.Fatalf("blocked path = %#v", blocked)
 	}
 	limited, err := Query(document, QueryOptions{
-		Kind: QueryPath, From: "super:service:c", To: "super:database:db", MaxDepth: 2,
+		Kind: QueryPath, From: "superec:service:c", To: "superec:database:db", MaxDepth: 2,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -245,7 +245,7 @@ func TestQueryPath(t *testing.T) {
 	if *limited.PathComplete {
 		t.Fatalf("depth-limited path = %#v", limited)
 	}
-	reverse, err := Query(document, QueryOptions{Kind: QueryPath, From: "super:database:db", To: "super:service:c"})
+	reverse, err := Query(document, QueryOptions{Kind: QueryPath, From: "superec:database:db", To: "superec:service:c"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -256,7 +256,7 @@ func TestQueryPath(t *testing.T) {
 
 func TestQueryNode(t *testing.T) {
 	document := queryTestDocument(t)
-	report, err := Query(document, QueryOptions{Kind: QueryNode, ID: "super:service:a"})
+	report, err := Query(document, QueryOptions{Kind: QueryNode, ID: "superec:service:a"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -293,7 +293,7 @@ func TestQueryNode(t *testing.T) {
 		t.Fatalf("node findings = %#v", node.Findings)
 	}
 
-	plain, err := Query(document, QueryOptions{Kind: QueryNode, ID: "super:service:b"})
+	plain, err := Query(document, QueryOptions{Kind: QueryNode, ID: "superec:service:b"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -312,23 +312,23 @@ func TestQueryOptionErrors(t *testing.T) {
 		"nil document":         {nil, QueryOptions{Kind: QueryNode, ID: "x"}, CodeEnvelope},
 		"unknown kind":         {document, QueryOptions{Kind: "frobnicate"}, CodeEnvelope},
 		"empty kind":           {document, QueryOptions{}, CodeEnvelope},
-		"negative depth":       {document, QueryOptions{Kind: QueryNode, ID: "super:service:a", MaxDepth: -1}, CodeEnvelope},
-		"bad edge type token":  {document, QueryOptions{Kind: QueryBlastRadius, From: "super:database:db", EdgeTypes: []string{"BAD"}}, CodeEnvelope},
-		"bad state token":      {document, QueryOptions{Kind: QueryBlastRadius, From: "super:database:db", States: []string{"!!"}}, CodeEnvelope},
+		"negative depth":       {document, QueryOptions{Kind: QueryNode, ID: "superec:service:a", MaxDepth: -1}, CodeEnvelope},
+		"bad edge type token":  {document, QueryOptions{Kind: QueryBlastRadius, From: "superec:database:db", EdgeTypes: []string{"BAD"}}, CodeEnvelope},
+		"bad state token":      {document, QueryOptions{Kind: QueryBlastRadius, From: "superec:database:db", States: []string{"!!"}}, CodeEnvelope},
 		"missing from":         {document, QueryOptions{Kind: QueryBlastRadius}, CodeGraph},
-		"missing path from":    {document, QueryOptions{Kind: QueryPath, To: "super:service:a"}, CodeGraph},
-		"missing path to":      {document, QueryOptions{Kind: QueryPath, From: "super:service:a"}, CodeGraph},
+		"missing path from":    {document, QueryOptions{Kind: QueryPath, To: "superec:service:a"}, CodeGraph},
+		"missing path to":      {document, QueryOptions{Kind: QueryPath, From: "superec:service:a"}, CodeGraph},
 		"missing id":           {document, QueryOptions{Kind: QueryNode}, CodeGraph},
 		"missing governs id":   {document, QueryOptions{Kind: QueryGoverns}, CodeGraph},
 		"missing owners id":    {document, QueryOptions{Kind: QueryOwners}, CodeGraph},
-		"edge types on node":   {document, QueryOptions{Kind: QueryNode, ID: "super:service:a", EdgeTypes: []string{"reads"}}, CodeEnvelope},
-		"edge types on owners": {document, QueryOptions{Kind: QueryOwners, ID: "super:service:a", EdgeTypes: []string{"owns"}}, CodeEnvelope},
-		"depth on node":        {document, QueryOptions{Kind: QueryNode, ID: "super:service:a", MaxDepth: 2}, CodeEnvelope},
-		"states on node":       {document, QueryOptions{Kind: QueryNode, ID: "super:service:a", States: []string{"observed"}}, CodeEnvelope},
-		"unknown from":         {document, QueryOptions{Kind: QueryBlastRadius, From: "super:missing"}, CodeGraph},
-		"unknown path from":    {document, QueryOptions{Kind: QueryPath, From: "super:missing", To: "super:service:a"}, CodeGraph},
-		"unknown path to":      {document, QueryOptions{Kind: QueryPath, From: "super:service:a", To: "super:missing"}, CodeGraph},
-		"unknown id":           {document, QueryOptions{Kind: QueryNode, ID: "super:missing"}, CodeGraph},
+		"edge types on node":   {document, QueryOptions{Kind: QueryNode, ID: "superec:service:a", EdgeTypes: []string{"reads"}}, CodeEnvelope},
+		"edge types on owners": {document, QueryOptions{Kind: QueryOwners, ID: "superec:service:a", EdgeTypes: []string{"owns"}}, CodeEnvelope},
+		"depth on node":        {document, QueryOptions{Kind: QueryNode, ID: "superec:service:a", MaxDepth: 2}, CodeEnvelope},
+		"states on node":       {document, QueryOptions{Kind: QueryNode, ID: "superec:service:a", States: []string{"observed"}}, CodeEnvelope},
+		"unknown from":         {document, QueryOptions{Kind: QueryBlastRadius, From: "superec:missing"}, CodeGraph},
+		"unknown path from":    {document, QueryOptions{Kind: QueryPath, From: "superec:missing", To: "superec:service:a"}, CodeGraph},
+		"unknown path to":      {document, QueryOptions{Kind: QueryPath, From: "superec:service:a", To: "superec:missing"}, CodeGraph},
+		"unknown id":           {document, QueryOptions{Kind: QueryNode, ID: "superec:missing"}, CodeGraph},
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, err := Query(testCase.document, testCase.options)
@@ -350,12 +350,12 @@ func TestQueryIsDeterministicAndPure(t *testing.T) {
 		t.Fatal(err)
 	}
 	queries := []QueryOptions{
-		{Kind: QueryBlastRadius, From: "super:database:db"},
-		{Kind: QueryBlastRadius, From: "super:service:c", States: []string{"observed", "resolved"}},
-		{Kind: QueryGoverns, ID: "super:service:a"},
-		{Kind: QueryOwners, ID: "super:service:b"},
-		{Kind: QueryPath, From: "super:service:c", To: "super:database:db"},
-		{Kind: QueryNode, ID: "super:service:a"},
+		{Kind: QueryBlastRadius, From: "superec:database:db"},
+		{Kind: QueryBlastRadius, From: "superec:service:c", States: []string{"observed", "resolved"}},
+		{Kind: QueryGoverns, ID: "superec:service:a"},
+		{Kind: QueryOwners, ID: "superec:service:b"},
+		{Kind: QueryPath, From: "superec:service:c", To: "superec:database:db"},
+		{Kind: QueryNode, ID: "superec:service:a"},
 	}
 	for index, options := range queries {
 		first, err := Query(document, options)

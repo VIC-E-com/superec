@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 type manifestEntry struct {
@@ -34,7 +34,7 @@ func loadManifest(t *testing.T) manifest {
 	if err := json.Unmarshal(data, &parsed); err != nil {
 		t.Fatal(err)
 	}
-	if parsed.ManifestFormat != "super-conformance-manifest/0" || parsed.SpecVersion != super.SpecVersion {
+	if parsed.ManifestFormat != "superec-conformance-manifest/0" || parsed.SpecVersion != superec.SpecVersion {
 		t.Fatalf("manifest header = %#v", parsed)
 	}
 	seen := map[string]bool{}
@@ -81,7 +81,7 @@ func loadManifest(t *testing.T) manifest {
 			t.Fatal(err)
 		}
 		for _, entry := range entries {
-			if entry.IsDir() || filepath.Ext(entry.Name()) != super.FileExtension {
+			if entry.IsDir() || filepath.Ext(entry.Name()) != superec.FileExtension {
 				continue
 			}
 			file := group + "/" + entry.Name()
@@ -100,7 +100,7 @@ func TestConformanceFixtures(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			_, parseError := super.Parse(data)
+			_, parseError := superec.Parse(data)
 			if entry.Expect == "valid" {
 				if parseError != nil {
 					t.Fatalf("valid fixture rejected: %v", parseError)
@@ -110,7 +110,7 @@ func TestConformanceFixtures(t *testing.T) {
 			if parseError == nil {
 				t.Fatal("invalid fixture accepted")
 			}
-			var validation *super.ValidationError
+			var validation *superec.ValidationError
 			if !errors.As(parseError, &validation) {
 				t.Fatalf("invalid fixture produced unstructured error: %T %v", parseError, parseError)
 			}

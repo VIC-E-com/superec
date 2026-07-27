@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/conformance-result.schema.json",
-  "title": "SUPER conformance result 0.1.0",
-  "description": "Minimum machine-readable reporting shape for an evidence-backed SUPER conformance claim, as defined by CONFORMANCE.md section 5.",
+  "$id": "https://raw.githubusercontent.com/VIC-E-com/superec/v0.1.0/schemas/0.1.0/conformance-result.schema.json",
+  "title": "SUPEREC conformance result 0.1.0",
+  "description": "Minimum machine-readable reporting shape for an evidence-backed SUPEREC conformance claim, as defined by CONFORMANCE.md section 5.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -19,7 +19,7 @@
     "limitations"
   ],
   "properties": {
-    "resultFormat": { "const": "super-conformance-result/0" },
+    "resultFormat": { "const": "superec-conformance-result/0" },
     "specificationVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "implementation": {
       "type": "object",

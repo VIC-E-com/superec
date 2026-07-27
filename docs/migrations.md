@@ -1,12 +1,12 @@
 # Migrations
 
-SUPER upgrades are explicit transformations, never permissive parsing of a
+SUPEREC upgrades are explicit transformations, never permissive parsing of a
 newer or older semantic contract.
 
 ## CLI
 
 ```text
-super migrate [--target VERSION] [--output FILE|-] [--report-json] FILE|-
+superec migrate [--target VERSION] [--output FILE|-] [--report-json] FILE|-
 ```
 
 The current `0.1.0` registry supports an idempotent `0.1.0 → 0.1.0` validation
@@ -20,7 +20,7 @@ to stderr so document bytes remain clean on stdout.
 ## SDK
 
 ```go
-registry, err := super.NewMigrationRegistry(steps...)
+registry, err := superec.NewMigrationRegistry(steps...)
 plan, err := registry.Plan(fromVersion, targetVersion)
 output, report, err := registry.Migrate(input, targetVersion)
 ```

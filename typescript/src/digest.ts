@@ -4,7 +4,7 @@ import { validationError } from "./errors.js";
 import type { SuperDocument } from "./document.js";
 
 /**
- * Computes the SUPER integrity digest: SHA-256 over the RFC 8785 canonical
+ * Computes the SUPEREC integrity digest: SHA-256 over the RFC 8785 canonical
  * form of the document with its integrity values zeroed (the
  * "document-without-integrity" scope). Matches the Go SDK byte for byte, so
  * digests verify across implementations.

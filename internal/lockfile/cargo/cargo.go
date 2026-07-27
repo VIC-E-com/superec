@@ -1,5 +1,5 @@
 // Package cargo exports a Rust crate's Cargo.toml (and Cargo.lock when
-// present) into a SUPER system-map document. It is deliberately static: the
+// present) into a SUPEREC system-map document. It is deliberately static: the
 // exporter reads the two files through a bounded TOML-subset parser (never
 // executing cargo), keeps declared requirements and lock pins as separate
 // claims, refuses to guess when a lock holds several versions of one crate,
@@ -16,14 +16,14 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxManifestBytes bounds a Cargo.toml input; real files are kilobytes.
 const maxManifestBytes = 1 << 20
 
 // maxLockBytes bounds a Cargo.lock input like documents are bounded.
-const maxLockBytes = super.MaxDocumentBytes
+const maxLockBytes = superec.MaxDocumentBytes
 
 // maxListed bounds sample lists inside coverage findings.
 const maxListed = 32
@@ -37,7 +37,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // tomlSection is one [section] or [[section]] table with raw string values.
@@ -63,9 +63,9 @@ type lockPackage struct {
 }
 
 // Export reads dir/Cargo.toml (and dir/Cargo.lock when present as lock
-// evidence) and builds a validated SUPER document. It never executes cargo
+// evidence) and builds a validated SUPEREC document. It never executes cargo
 // and never follows package content beyond the two files.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("cargo export: creation time is required")
 	}
@@ -150,10 +150,10 @@ func Export(dir string, options Options) (*super.Document, error) {
 		crateName = "cargo-workspace"
 	}
 
-	repositoryID := super.StableID("repository", "", crateName, "")
-	repository := super.Resource{
+	repositoryID := superec.StableID("repository", "", crateName, "")
+	repository := superec.Resource{
 		ID: repositoryID, Kind: "repository", Name: crateName,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"ecosystem": "cargo"},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"ecosystem": "cargo"},
 	}
 	if crateVersion != "" {
 		repository.Version = crateVersion
@@ -161,19 +161,19 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if edition != "" {
 		repository.Attributes["edition"] = edition
 	}
-	resources := []super.Resource{repository}
-	manifestEvidence := []super.Evidence{{Source: "Cargo.toml", Confidence: "high", Kind: "source-manifest"}}
-	lockEvidence := append(append([]super.Evidence(nil), manifestEvidence...),
-		super.Evidence{Source: "Cargo.lock", Confidence: "high", Kind: "lockfile"})
+	resources := []superec.Resource{repository}
+	manifestEvidence := []superec.Evidence{{Source: "Cargo.toml", Confidence: "high", Kind: "source-manifest"}}
+	lockEvidence := append(append([]superec.Evidence(nil), manifestEvidence...),
+		superec.Evidence{Source: "Cargo.lock", Confidence: "high", Kind: "lockfile"})
 
-	relationships := []super.Relationship{}
+	relationships := []superec.Relationship{}
 	if rustVersion != "" {
-		toolchainID := super.StableID("toolchain", "cargo", "rust", rustVersion)
-		resources = append(resources, super.Resource{
+		toolchainID := superec.StableID("toolchain", "cargo", "rust", rustVersion)
+		resources = append(resources, superec.Resource{
 			ID: toolchainID, Kind: "toolchain", Name: "rust", Version: rustVersion,
-			Ecosystem: "cargo", Identifiers: []super.Identifier{}, Attributes: map[string]string{},
+			Ecosystem: "cargo", Identifiers: []superec.Identifier{}, Attributes: map[string]string{},
 		})
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: repositoryID, To: toolchainID, Type: "depends-on", State: "declared",
 			Scope:      "language",
 			Attributes: map[string]string{"constraint": rustVersion},
@@ -228,7 +228,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 				unlocked = appendBounded(unlocked, spec.crate, maxListed)
 			}
 			packageID := addPackage(&resources, seenPackages, spec.crate, version, checksum)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: state,
 				Scope: scope, Attributes: attributes, Evidence: evidence,
 			})
@@ -245,7 +245,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 	for _, name := range transitive {
 		for _, entry := range locked[name] {
 			packageID := addPackage(&resources, seenPackages, entry.name, entry.version, entry.checksum)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: "inherited",
 				Scope: "runtime",
 				Attributes: map[string]string{
@@ -258,7 +258,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		}
 	}
 
-	findings := []super.Finding{}
+	findings := []superec.Finding{}
 	if len(unlocked) > 0 || len(ambiguous) > 0 {
 		attributes := map[string]string{}
 		if len(unlocked) > 0 {
@@ -267,7 +267,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		if len(ambiguous) > 0 {
 			attributes["ambiguous-lock-matches"] = strings.Join(ambiguous, ",")
 		}
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:cargo:missing-lock-coverage", Category: "missing-lock-coverage",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "Declared dependencies are not uniquely pinned by Cargo.lock",
@@ -294,7 +294,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		features = append(features, fmt.Sprintf("unparsed-dependency-specs:%d", complexSpecs))
 	}
 	if len(features) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:cargo:unrepresented-features", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "Cargo.toml features are not represented in this export",
@@ -316,11 +316,11 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if suggested == "" {
 		suggested = crateName
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: suggested,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources: resources, Relationships: relationships, Findings: findings,
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -497,8 +497,8 @@ func unquote(value string) string {
 	return value
 }
 
-func addPackage(resources *[]super.Resource, seen map[string]bool, name, version, checksum string) string {
-	packageID := super.StableID("package", "cargo", name, version)
+func addPackage(resources *[]superec.Resource, seen map[string]bool, name, version, checksum string) string {
+	packageID := superec.StableID("package", "cargo", name, version)
 	key := name + "@" + version
 	if !seen[key] {
 		seen[key] = true
@@ -510,9 +510,9 @@ func addPackage(resources *[]super.Resource, seen map[string]bool, name, version
 		if version != "" {
 			purl += "@" + version
 		}
-		resource := super.Resource{
+		resource := superec.Resource{
 			ID: packageID, Kind: "package", Name: name, Ecosystem: "cargo",
-			Identifiers: []super.Identifier{{Type: "purl", Value: purl}},
+			Identifiers: []superec.Identifier{{Type: "purl", Value: purl}},
 			Attributes:  attributes,
 		}
 		if version != "" {

@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -88,11 +88,11 @@ func TestMigrationRegistryRejectsInvalidAmbiguousMissingAndUnsafePaths(t *testin
 	if err != nil {
 		t.Fatal(err)
 	}
-	old := []byte(`{"format":"SUPER","specVersion":"0.0.1"}`)
+	old := []byte(`{"format":"SUPEREC","specVersion":"0.0.1"}`)
 	if _, _, err := failing.Migrate(old, SpecVersion); err == nil || !strings.Contains(err.Error(), "failed") {
 		t.Fatalf("apply error = %v", err)
 	}
-	for _, data := range [][]byte{nil, []byte(`{"format":"OTHER","specVersion":"0.1.0"}`), []byte(`{"format":"SUPER","specVersion":"bad"}`)} {
+	for _, data := range [][]byte{nil, []byte(`{"format":"OTHER","specVersion":"0.1.0"}`), []byte(`{"format":"SUPEREC","specVersion":"bad"}`)} {
 		if _, err := ReadSpecVersion(data); err == nil {
 			t.Fatalf("invalid envelope accepted: %s", data)
 		}

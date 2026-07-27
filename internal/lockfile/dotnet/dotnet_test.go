@@ -8,13 +8,13 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 func testOptions() Options {
 	return Options{
 		CreatedAt: time.Date(2026, 7, 27, 16, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "dotnet tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "dotnet tests", Version: "0.1.0"},
 	}
 }
 
@@ -113,7 +113,7 @@ func fixtureWorkspace(t *testing.T) string {
 	return root
 }
 
-func exportFixture(t *testing.T) *super.Document {
+func exportFixture(t *testing.T) *superec.Document {
 	t.Helper()
 	document, err := Export(fixtureWorkspace(t), testOptions())
 	if err != nil {
@@ -122,7 +122,7 @@ func exportFixture(t *testing.T) *super.Document {
 	return document
 }
 
-func resourceNamed(t *testing.T, document *super.Document, kind, name string) super.Resource {
+func resourceNamed(t *testing.T, document *superec.Document, kind, name string) superec.Resource {
 	t.Helper()
 	for _, resource := range document.Resources {
 		if resource.Kind == kind && resource.Name == name {
@@ -130,10 +130,10 @@ func resourceNamed(t *testing.T, document *super.Document, kind, name string) su
 		}
 	}
 	t.Fatalf("no %s resource named %q", kind, name)
-	return super.Resource{}
+	return superec.Resource{}
 }
 
-func edgeBetween(t *testing.T, document *super.Document, from, to string) super.Relationship {
+func edgeBetween(t *testing.T, document *superec.Document, from, to string) superec.Relationship {
 	t.Helper()
 	for _, relationship := range document.Relationships {
 		if relationship.From == from && relationship.To == to {
@@ -141,10 +141,10 @@ func edgeBetween(t *testing.T, document *super.Document, from, to string) super.
 		}
 	}
 	t.Fatalf("no relationship %s -> %s", from, to)
-	return super.Relationship{}
+	return superec.Relationship{}
 }
 
-func findingByID(t *testing.T, document *super.Document, id string) super.Finding {
+func findingByID(t *testing.T, document *superec.Document, id string) superec.Finding {
 	t.Helper()
 	for _, finding := range document.Findings {
 		if finding.ID == id {
@@ -152,7 +152,7 @@ func findingByID(t *testing.T, document *super.Document, id string) super.Findin
 		}
 	}
 	t.Fatalf("no finding %q", id)
-	return super.Finding{}
+	return superec.Finding{}
 }
 
 func TestExportCentralVersionGovernance(t *testing.T) {
@@ -347,7 +347,7 @@ func TestExportIsDeterministic(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	firstData, err := super.Marshal(first)
+	firstData, err := superec.Marshal(first)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -355,7 +355,7 @@ func TestExportIsDeterministic(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	secondData, err := super.Marshal(second)
+	secondData, err := superec.Marshal(second)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -382,7 +382,7 @@ func TestExportFailsClosed(t *testing.T) {
 		t.Fatal("zero creation time accepted")
 	}
 	anonymous := testOptions()
-	anonymous.Generator = super.Generator{}
+	anonymous.Generator = superec.Generator{}
 	if _, err := Export(root, anonymous); err == nil {
 		t.Fatal("anonymous generator accepted")
 	}

@@ -20,7 +20,7 @@ go vet ./...
 rm -rf -- "$coverage_directory"
 mkdir -p -- "$coverage_directory"
 go test -count=1 -covermode=atomic -coverprofile="$profile" .
-go test -count=1 ./cmd/super ./conformance
+go test -count=1 ./cmd/superec ./conformance
 
 coverage=$(go tool cover -func="$profile" | awk '/^total:/ {gsub(/%/, "", $3); print $3}')
 awk -v actual="$coverage" -v minimum="$minimum_coverage" \
@@ -28,5 +28,5 @@ awk -v actual="$coverage" -v minimum="$minimum_coverage" \
   echo "SDK coverage $coverage% is below required $minimum_coverage%." >&2
   exit 1
 }
-echo "SUPER verification passed. SDK coverage: $coverage%"
+echo "SUPEREC verification passed. SDK coverage: $coverage%"
 

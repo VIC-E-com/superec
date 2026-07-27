@@ -1,5 +1,5 @@
 // Package npm exports an npm workspace's package.json (and package-lock.json
-// when present) into a SUPER system-map document. It is deliberately minimal
+// when present) into a SUPEREC system-map document. It is deliberately minimal
 // and static: the exporter reads the two files (never executing npm), keeps
 // declared ranges and lock-resolved versions as separate claims, and records
 // coverage findings for lock drift and for manifest features it does not
@@ -16,14 +16,14 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxManifestBytes bounds a package.json input; real files are kilobytes.
 const maxManifestBytes = 1 << 20
 
 // maxLockBytes bounds a package-lock.json input like documents are bounded.
-const maxLockBytes = super.MaxDocumentBytes
+const maxLockBytes = superec.MaxDocumentBytes
 
 // maxListedPackages bounds package lists inside coverage findings.
 const maxListedPackages = 32
@@ -37,7 +37,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // manifest is the tolerated subset of package.json the exporter represents.
@@ -79,9 +79,9 @@ var dependencyScopes = []struct {
 }
 
 // Export reads dir/package.json (and dir/package-lock.json when present as
-// lock evidence) and builds a validated SUPER document. It never executes
+// lock evidence) and builds a validated SUPEREC document. It never executes
 // npm and never follows package content beyond the two files.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("npm export: creation time is required")
 	}
@@ -108,28 +108,28 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if packageName == "" {
 		packageName = "npm-workspace"
 	}
-	repositoryID := super.StableID("repository", "", packageName, "")
-	repository := super.Resource{
+	repositoryID := superec.StableID("repository", "", packageName, "")
+	repository := superec.Resource{
 		ID: repositoryID, Kind: "repository", Name: packageName,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"ecosystem": "npm"},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"ecosystem": "npm"},
 	}
 	if version := strings.TrimSpace(parsed.Version); version != "" {
 		repository.Version = version
 	}
-	resources := []super.Resource{repository}
+	resources := []superec.Resource{repository}
 
-	manifestEvidence := []super.Evidence{{Source: "package.json", Confidence: "high", Kind: "source-manifest"}}
-	lockEvidence := append(append([]super.Evidence(nil), manifestEvidence...),
-		super.Evidence{Source: "package-lock.json", Confidence: "high", Kind: "lockfile"})
+	manifestEvidence := []superec.Evidence{{Source: "package.json", Confidence: "high", Kind: "source-manifest"}}
+	lockEvidence := append(append([]superec.Evidence(nil), manifestEvidence...),
+		superec.Evidence{Source: "package-lock.json", Confidence: "high", Kind: "lockfile"})
 
-	relationships := []super.Relationship{}
+	relationships := []superec.Relationship{}
 	if node := strings.TrimSpace(parsed.Engines["node"]); node != "" {
-		toolchainID := super.StableID("toolchain", "npm", "node", node)
-		resources = append(resources, super.Resource{
+		toolchainID := superec.StableID("toolchain", "npm", "node", node)
+		resources = append(resources, superec.Resource{
 			ID: toolchainID, Kind: "toolchain", Name: "node", Version: node,
-			Ecosystem: "npm", Identifiers: []super.Identifier{}, Attributes: map[string]string{},
+			Ecosystem: "npm", Identifiers: []superec.Identifier{}, Attributes: map[string]string{},
 		})
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: repositoryID, To: toolchainID, Type: "depends-on", State: "declared",
 			Scope:      "language",
 			Attributes: map[string]string{"constraint": node},
@@ -199,7 +199,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 				unlocked = append(unlocked, name)
 			}
 			packageID := addPackage(&resources, seenPackages, name, version, entry.integrity)
-			relationships = append(relationships, super.Relationship{
+			relationships = append(relationships, superec.Relationship{
 				From: repositoryID, To: packageID, Type: "depends-on", State: state,
 				Scope:      group.scope,
 				Attributes: attributes,
@@ -224,7 +224,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 			scope = "optional"
 		}
 		packageID := addPackage(&resources, seenPackages, name, entry.version, entry.integrity)
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: repositoryID, To: packageID, Type: "depends-on", State: "inherited",
 			Scope: scope,
 			Attributes: map[string]string{
@@ -236,13 +236,13 @@ func Export(dir string, options Options) (*super.Document, error) {
 		})
 	}
 
-	findings := []super.Finding{}
+	findings := []superec.Finding{}
 	if len(unlocked) > 0 {
 		listed := unlocked
 		if len(listed) > maxListedPackages {
 			listed = listed[:maxListedPackages]
 		}
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:npm:declared-but-unlocked", Category: "missing-lock-coverage",
 			Severity: "medium", Status: "open", Confidence: "high",
 			Title: "Declared dependencies are missing from package-lock.json",
@@ -263,7 +263,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		findings = append(findings, *coverage)
 	}
 	if invalidNames > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:npm:invalid-package-names", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title:       "Dependency entries with invalid package names were not represented",
@@ -283,11 +283,11 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if rootName == "" {
 		rootName = packageName[strings.LastIndex(packageName, "/")+1:]
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: rootName,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources: resources, Relationships: relationships, Findings: findings,
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -340,8 +340,8 @@ func boundedRead(path string, limit int, label string) ([]byte, error) {
 
 // addPackage appends a package resource once per name@version and returns
 // its stable ID. Integrity strings from the lock ride as attributes.
-func addPackage(resources *[]super.Resource, seen map[string]bool, name, version, integrity string) string {
-	packageID := super.StableID("package", "npm", name, version)
+func addPackage(resources *[]superec.Resource, seen map[string]bool, name, version, integrity string) string {
+	packageID := superec.StableID("package", "npm", name, version)
 	key := name + "@" + version
 	if !seen[key] {
 		seen[key] = true
@@ -349,8 +349,8 @@ func addPackage(resources *[]super.Resource, seen map[string]bool, name, version
 		if integrity != "" {
 			attributes["integrity"] = integrity
 		}
-		identifiers := []super.Identifier{{Type: "purl", Value: packagePURL(name, version)}}
-		resource := super.Resource{
+		identifiers := []superec.Identifier{{Type: "purl", Value: packagePURL(name, version)}}
+		resource := superec.Resource{
 			ID: packageID, Kind: "package", Name: name, Ecosystem: "npm",
 			Identifiers: identifiers, Attributes: attributes,
 		}
@@ -418,7 +418,7 @@ func isNameSegment(segment string) bool {
 
 // unrepresentedFeatures reports manifest and lock features the static
 // exporter does not evaluate, so their absence from the graph is explicit.
-func unrepresentedFeatures(parsed *manifest, hasLock bool, lock *lockfile) *super.Finding {
+func unrepresentedFeatures(parsed *manifest, hasLock bool, lock *lockfile) *superec.Finding {
 	features := []string{}
 	if len(parsed.Workspaces) > 0 {
 		features = append(features, "workspaces")
@@ -438,7 +438,7 @@ func unrepresentedFeatures(parsed *manifest, hasLock bool, lock *lockfile) *supe
 	if len(features) == 0 {
 		return nil
 	}
-	return &super.Finding{
+	return &superec.Finding{
 		ID: "finding:npm:unrepresented-features", Category: "unsupported-format",
 		Severity: "info", Status: "open", Confidence: "high",
 		Title: "package.json features are not represented in this export",

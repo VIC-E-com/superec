@@ -10,37 +10,37 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 func mcpFixture(t *testing.T) string {
 	t.Helper()
-	document, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	document, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: "MCP fixture", SuggestedRootName: "mcp",
-	}, super.Graph{
-		Resources: []super.Resource{
-			{ID: "super:service:a", Kind: "service", Name: "Service A"},
-			{ID: "super:service:b", Kind: "service", Name: "Service B"},
+	}, superec.Graph{
+		Resources: []superec.Resource{
+			{ID: "superec:service:a", Kind: "service", Name: "Service A"},
+			{ID: "superec:service:b", Kind: "service", Name: "Service B"},
 		},
-		Relationships: []super.Relationship{
-			{From: "super:service:a", To: "super:service:b", Type: "depends-on", State: "resolved"},
+		Relationships: []superec.Relationship{
+			{From: "superec:service:a", To: "superec:service:b", Type: "depends-on", State: "resolved"},
 		},
-		Findings: []super.Finding{
+		Findings: []superec.Finding{
 			{ID: "finding:f1", Category: "missing-lock-coverage", Severity: "medium", Status: "open",
-				Confidence: "high", Title: "Unlocked", Subjects: []string{"super:service:a"}},
+				Confidence: "high", Title: "Unlocked", Subjects: []string{"superec:service:a"}},
 		},
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 26, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "MCP tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "MCP tests", Version: "0.1.0"},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := super.Marshal(document)
+	data, err := superec.Marshal(document)
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join(t.TempDir(), "fixture.super")
+	path := filepath.Join(t.TempDir(), "fixture.superec")
 	if err := os.WriteFile(path, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -96,7 +96,7 @@ func toolEnvelope(t *testing.T, response map[string]any) map[string]any {
 	if err := json.Unmarshal([]byte(text), &envelope); err != nil {
 		t.Fatalf("envelope is not JSON: %q", text)
 	}
-	if envelope["contentTrust"] != super.ContentTrustRule {
+	if envelope["contentTrust"] != superec.ContentTrustRule {
 		t.Fatalf("contentTrust missing: %#v", envelope)
 	}
 	return envelope
@@ -121,18 +121,18 @@ func TestNew(t *testing.T) {
 	if _, err := New([]string{""}, "test"); err == nil {
 		t.Fatal("empty file accepted")
 	}
-	server := newTestServer(t, "b.super", "a.super", "b.super")
-	if len(server.Allowlist()) != 2 || server.Allowlist()[0] != "a.super" {
+	server := newTestServer(t, "b.superec", "a.superec", "b.superec")
+	if len(server.Allowlist()) != 2 || server.Allowlist()[0] != "a.superec" {
 		t.Fatalf("allowlist = %#v", server.Allowlist())
 	}
 	server.Allowlist()[0] = "mutated"
-	if server.Allowlist()[0] != "a.super" {
+	if server.Allowlist()[0] != "a.superec" {
 		t.Fatal("allowlist is not copy-protected")
 	}
 	if server.version != "test" {
 		t.Fatalf("version = %q", server.version)
 	}
-	dev, err := New([]string{"a.super"}, "")
+	dev, err := New([]string{"a.superec"}, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -186,7 +186,7 @@ func TestProtocolSession(t *testing.T) {
 }
 
 func TestProtocolFramingErrors(t *testing.T) {
-	server := newTestServer(t, "a.super")
+	server := newTestServer(t, "a.superec")
 	oversized := `{"jsonrpc":"2.0","id":1,"method":"ping","padding":"` + strings.Repeat("x", maxMessageBytes) + `"}`
 	responses := runSession(t, server, []string{
 		`{invalid json`,
@@ -218,9 +218,9 @@ func TestToolCalls(t *testing.T) {
 	responses := runSession(t, server, []string{
 		callRequest(1, "super_inspect", map[string]any{"file": path}),
 		callRequest(2, "super_validate", map[string]any{"file": path}),
-		callRequest(3, "super_query", map[string]any{"file": path, "kind": "node", "id": "super:service:a"}),
+		callRequest(3, "super_query", map[string]any{"file": path, "kind": "node", "id": "superec:service:a"}),
 		callRequest(4, "super_query", map[string]any{
-			"file": path, "kind": "blast-radius", "from": "super:service:b",
+			"file": path, "kind": "blast-radius", "from": "superec:service:b",
 			"states": []string{"resolved"}, "maxDepth": 2,
 		}),
 		callRequest(5, "super_context", map[string]any{"file": path}),
@@ -239,31 +239,31 @@ func TestToolCalls(t *testing.T) {
 		t.Fatalf("validate = %#v", validate)
 	}
 	node := toolEnvelope(t, responses[2])["result"].(map[string]any)
-	if node["reportFormat"] != "super-query-report/0" || node["node"].(map[string]any)["untrustedName"] != "Service A" {
+	if node["reportFormat"] != "superec-query-report/0" || node["node"].(map[string]any)["untrustedName"] != "Service A" {
 		t.Fatalf("query node = %#v", node)
 	}
 	blast := toolEnvelope(t, responses[3])["result"].(map[string]any)
-	if blast["reportFormat"] != "super-query-report/0" || len(blast["results"].([]any)) != 1 {
+	if blast["reportFormat"] != "superec-query-report/0" || len(blast["results"].([]any)) != 1 {
 		t.Fatalf("blast radius = %#v", blast)
 	}
 	markdown := toolEnvelope(t, responses[4])["result"].(map[string]any)
-	if !strings.Contains(markdown["pack"].(string), "<!-- super-context-pack/0") {
+	if !strings.Contains(markdown["pack"].(string), "<!-- superec-context-pack/0") {
 		t.Fatalf("markdown pack = %#v", markdown)
 	}
 	jsonPack := toolEnvelope(t, responses[5])["result"].(map[string]any)
 	pack := jsonPack["pack"].(map[string]any)
-	if pack["packFormat"] != "super-context-pack/0" || pack["workspace"] != nil {
+	if pack["packFormat"] != "superec-context-pack/0" || pack["workspace"] != nil {
 		t.Fatalf("json pack = %#v", pack)
 	}
 	diagram := toolEnvelope(t, responses[6])["result"].(map[string]any)
-	if diagram["reportFormat"] != "super-diagram-report/0" || diagram["producedDetail"] != "overview" {
+	if diagram["reportFormat"] != "superec-diagram-report/0" || diagram["producedDetail"] != "overview" {
 		t.Fatalf("diagram report = %#v", diagram)
 	}
 }
 
 func TestToolCallErrors(t *testing.T) {
 	path := mcpFixture(t)
-	other := filepath.Join(t.TempDir(), "other.super")
+	other := filepath.Join(t.TempDir(), "other.superec")
 	if err := os.WriteFile(other, []byte(`{}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -311,7 +311,7 @@ func TestToolCallErrors(t *testing.T) {
 		t.Fatalf("unknown tool error = %#v", responses[8])
 	}
 	// Invalid document read inside the allowlist path list is an isError too.
-	bad := filepath.Join(t.TempDir(), "bad.super")
+	bad := filepath.Join(t.TempDir(), "bad.superec")
 	if err := os.WriteFile(bad, []byte(`{}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -325,7 +325,7 @@ func TestToolCallErrors(t *testing.T) {
 }
 
 func TestServeTransportErrors(t *testing.T) {
-	server := newTestServer(t, "a.super")
+	server := newTestServer(t, "a.superec")
 	if err := server.Serve(strings.NewReader(""), &bytes.Buffer{}); err != nil {
 		t.Fatalf("clean EOF: %v", err)
 	}

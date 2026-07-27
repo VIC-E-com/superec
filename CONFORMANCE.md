@@ -1,6 +1,6 @@
-# SUPER conformance and certification policy
+# SUPEREC conformance and certification policy
 
-Status: Effective for evidence-backed claims against SUPER 0.x drafts
+Status: Effective for evidence-backed claims against SUPEREC 0.x drafts
 
 ## 1. Purpose
 
@@ -10,7 +10,7 @@ buying a service, joining an organization, or receiving discretionary approval.
 
 This policy defines:
 
-- what a SUPER conformance claim means;
+- what a SUPEREC conformance claim means;
 - the evidence required to make one;
 - implementation roles and claim scope;
 - the distinction between self-tested conformance and certification;
@@ -18,7 +18,7 @@ This policy defines:
 
 ## 2. Normative authority
 
-For a named SUPER version, normative requirements are defined by the versioned
+For a named SUPEREC version, normative requirements are defined by the versioned
 specification, immutable schema, registered profiles and capabilities, and
 valid/invalid conformance fixtures released for that version.
 
@@ -32,7 +32,7 @@ reference implementation defect.
 
 ## 3. Conformance is versioned and scoped
 
-There is no unqualified claim of “SUPER compliant.” Every claim must state:
+There is no unqualified claim of “SUPEREC compliant.” Every claim must state:
 
 - specification version;
 - implementation version and immutable build identifier;
@@ -45,11 +45,11 @@ There is no unqualified claim of “SUPER compliant.” Every claim must state:
 
 Example:
 
-> Atlas 2.4 is self-tested as a SUPER 0.1.0 draft Reader and Validator for the
-> workspace profile and `super.core/0`, `super.workspace/0`, and
-> `super.graph/0` capabilities. Tests used conformance revision
+> Atlas 2.4 is self-tested as a SUPEREC 0.1.0 draft Reader and Validator for the
+> workspace profile and `superec.core/0`, `superec.workspace/0`, and
+> `superec.graph/0` capabilities. Tests used conformance revision
 > `0123456789abcdef0123456789abcdef01234567` on Linux amd64 and Windows amd64.
-> This is an independent implementation and is not SUPER Certified.
+> This is an independent implementation and is not SUPEREC Certified.
 
 ## 4. Implementation roles
 
@@ -136,7 +136,7 @@ A public conformance claim must link to a durable result containing at least:
 
 ```json
 {
-  "resultFormat": "super-conformance-result/0",
+  "resultFormat": "superec-conformance-result/0",
   "specificationVersion": "0.1.0",
   "implementation": {
     "name": "Atlas",
@@ -146,7 +146,7 @@ A public conformance claim must link to a durable result containing at least:
   },
   "roles": ["reader", "validator"],
   "profile": "workspace",
-  "capabilities": ["super.core/0", "super.workspace/0"],
+  "capabilities": ["superec.core/0", "superec.workspace/0"],
   "suiteRevision": "fedcba9876543210fedcba9876543210fedcba98",
   "platforms": ["linux/amd64", "windows/amd64"],
   "executedAt": "2026-07-26T00:00:00Z",
@@ -155,7 +155,7 @@ A public conformance claim must link to a durable result containing at least:
 }
 ```
 
-This example defines the minimum reporting shape, not a registered SUPER
+This example defines the minimum reporting shape, not a registered SUPEREC
 document profile. The versioned result schema is published at
 [schemas/0.1.0/conformance-result.schema.json](schemas/0.1.0/conformance-result.schema.json),
 and the suite's fixture vectors are listed by
@@ -219,15 +219,15 @@ During the draft phase, anyone may publish an evidence-backed self-tested claim
 that follows this policy. The claim must use wording such as:
 
 ```text
-Conformance-tested against the SUPER 0.1.0 draft
+Conformance-tested against the SUPEREC 0.1.0 draft
 ```
 
 It must not use:
 
 ```text
-SUPER Certified
-Official SUPER implementation
-Approved by SUPER
+SUPEREC Certified
+Official SUPEREC implementation
+Approved by SUPEREC
 ```
 
 The project may list reproducible third-party results in an informational
@@ -236,7 +236,7 @@ endorsement.
 
 ## 9. Future certification program
 
-No SUPER certification program or certification mark is currently active. If
+No SUPEREC certification program or certification mark is currently active. If
 one is launched, it must satisfy all of these requirements:
 
 - criteria and test suites are public and versioned;
@@ -266,7 +266,7 @@ separately enough to provide meaningful interoperability evidence. Reusing the
 official schema and conformance fixtures does not defeat independence. Wrapping
 the reference SDK without independently exercising semantics generally does.
 
-SUPER 1.0 requires the independent readers and writers specified in
+SUPEREC 1.0 requires the independent readers and writers specified in
 [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 11. Deviations and partial implementations
@@ -281,7 +281,7 @@ conformance. A partial claim must list:
 - security requirements not implemented;
 - planned or permanent restrictions.
 
-The phrase “SUPER-compatible” without this scope is discouraged because it is
+The phrase “SUPEREC-compatible” without this scope is discouraged because it is
 not independently testable.
 
 ## 12. Errata and conformance-suite defects

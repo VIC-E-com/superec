@@ -12,7 +12,7 @@ grep -Eq "SpecVersion[[:space:]]*=[[:space:]]*\"$version\"" "$repository_root/ve
   echo "version.go does not declare SpecVersion $version." >&2
   exit 1
 }
-[ -f "$repository_root/schemas/$version/super.schema.json" ] || {
+[ -f "$repository_root/schemas/$version/superec.schema.json" ] || {
   echo "Versioned schema is missing for $version." >&2
   exit 1
 }
@@ -21,8 +21,8 @@ specification="$repository_root/docs/specification/$version.md"
   echo "Versioned specification is missing: $specification" >&2
   exit 1
 }
-head -n 1 "$specification" | grep -Fx "# SUPER Specification $version" >/dev/null || {
-  echo "Specification title does not declare SUPER Specification $version." >&2
+head -n 1 "$specification" | grep -Fx "# SUPEREC Specification $version" >/dev/null || {
+  echo "Specification title does not declare SUPEREC Specification $version." >&2
   exit 1
 }
 grep -qF "$version" "$repository_root/CHANGELOG.md" || {

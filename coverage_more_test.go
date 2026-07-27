@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -105,7 +105,7 @@ func TestMigrationLongPathPlanAndSourceErrors(t *testing.T) {
 	if _, _, err := DefaultMigrationRegistry().Migrate(old, SpecVersion); err == nil {
 		t.Fatal("migration plan error hidden")
 	}
-	for _, malformed := range []string{`[`, `{"format":"SUPER","specVersion":"0.1.0"} {}`} {
+	for _, malformed := range []string{`[`, `{"format":"SUPEREC","specVersion":"0.1.0"} {}`} {
 		if _, err := ReadSpecVersion([]byte(malformed)); err == nil {
 			t.Fatalf("malformed envelope accepted: %s", malformed)
 		}

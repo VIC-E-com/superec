@@ -37,21 +37,21 @@ for target in windows-amd64 windows-arm64 linux-amd64 linux-arm64 darwin-amd64 d
   target_arch=${target#*-}
   suffix=
   if [ "$target_os" = windows ]; then suffix=.exe; fi
-  filename="super-$build_version-$target_os-$target_arch$suffix"
+  filename="superec-$build_version-$target_os-$target_arch$suffix"
   echo "Building $filename"
   CGO_ENABLED=0 GOOS=$target_os GOARCH=$target_arch \
     go build -trimpath -buildvcs=false \
       -ldflags "-s -w -X main.version=$build_version" \
-      -o "$output_directory/$filename" ./cmd/super
+      -o "$output_directory/$filename" ./cmd/superec
 done
 
 (
   cd "$output_directory"
   if command -v sha256sum >/dev/null 2>&1; then
-    sha256sum super-* > SHA256SUMS
+    sha256sum superec-* > SHA256SUMS
   else
-    shasum -a 256 super-* > SHA256SUMS
+    shasum -a 256 superec-* > SHA256SUMS
   fi
 )
-echo "SUPER $build_version artifacts: $output_directory"
+echo "SUPEREC $build_version artifacts: $output_directory"
 

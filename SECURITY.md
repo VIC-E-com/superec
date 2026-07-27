@@ -2,9 +2,9 @@
 
 ## Reporting
 
-Email `contact@vic-e.com` with subject `SUPER security report` and request a
+Email `contact@vic-e.com` with subject `SUPEREC security report` and request a
 secure follow-up channel. Do not include exploit details, real credentials,
-proprietary SUPER documents, or customer repository data in the initial email.
+proprietary SUPEREC documents, or customer repository data in the initial email.
 Do not open a public issue.
 
 GitHub Private Vulnerability Reporting is not currently enabled for this
@@ -13,7 +13,7 @@ direct reporting URL before presenting it as an active channel.
 
 ## Threat model
 
-SUPER documents are untrusted input. Readers must defend against:
+SUPEREC documents are untrusted input. Readers must defend against:
 
 - oversized documents and allocation exhaustion;
 - invalid UTF-8, duplicate or ambiguous JSON, and deep extension nesting;

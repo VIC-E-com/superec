@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -69,7 +69,7 @@ type contextElidedJSON struct {
 	Findings         int            `json:"findings,omitempty"`
 }
 
-// renderJSONContext renders the structured super-context-pack/0 object under
+// renderJSONContext renders the structured superec-context-pack/0 object under
 // the same explicit, counted budget rules as the Markdown pack.
 func renderJSONContext(plan *contextPlan, budget int) ([]byte, *contextElisions, error) {
 	pack := contextPackJSON{

@@ -1,4 +1,4 @@
-module github.com/VIC-E-com/super
+module github.com/VIC-E-com/superec
 
 go 1.25
 

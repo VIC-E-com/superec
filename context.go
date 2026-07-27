@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -14,7 +14,7 @@ type ContextFormat string
 const (
 	// ContextFormatMarkdown emits a quoted, bannered Markdown pack.
 	ContextFormatMarkdown ContextFormat = "markdown"
-	// ContextFormatJSON emits a structured super-context-pack/0 object.
+	// ContextFormatJSON emits a structured superec-context-pack/0 object.
 	ContextFormatJSON ContextFormat = "json"
 )
 
@@ -30,9 +30,9 @@ const (
 
 const (
 	// ContextPackFormat is the stable format token embedded in every pack.
-	ContextPackFormat = "super-context-pack/0"
+	ContextPackFormat = "superec-context-pack/0"
 	// ContextReportFormat is the stable machine-report token.
-	ContextReportFormat = "super-context-report/0"
+	ContextReportFormat = "superec-context-report/0"
 
 	// DefaultContextBudgetBytes bounds a pack when no budget is requested.
 	DefaultContextBudgetBytes = 64 << 10

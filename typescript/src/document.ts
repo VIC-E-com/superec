@@ -1,4 +1,4 @@
-/** SUPER 0.1.0 document model. Field names match the JSON schema exactly. */
+/** SUPEREC 0.1.0 document model. Field names match the JSON schema exactly. */
 
 export type Extensions = Record<string, unknown>;
 

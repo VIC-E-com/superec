@@ -1,19 +1,19 @@
-# IANA media type registration: application/vnd.super+json
+# IANA media type registration: application/vnd.superec+json
 
-This is the completed RFC 6838 §5.6 vendor-tree application for the SUPER
+This is the completed RFC 6838 §5.6 vendor-tree application for the SUPEREC
 media type, ready to submit at <https://www.iana.org/form/media-types> the
 day the repository is public. Vendor-tree registration requires no standards
-body; the "vendor" is the SUPER project itself, following the precedent of
+body; the "vendor" is the SUPEREC project itself, following the precedent of
 `application/vnd.cyclonedx+json` (OWASP CycloneDX, later ECMA-424, media type
-unchanged). When SUPER reaches a recognized standards venue, a standards-tree
-successor (`application/super+json`) should be registered and this type kept
+unchanged). When SUPEREC reaches a recognized standards venue, a standards-tree
+successor (`application/superec+json`) should be registered and this type kept
 as an accepted alias through a pre-1.0 transition window.
 
 ## Registration template
 
 **Type name:** application
 
-**Subtype name:** vnd.super
+**Subtype name:** vnd.superec
 
 **Required parameters:** N/A
 
@@ -25,7 +25,7 @@ considerations as `application/json` (RFC 8259). Conforming documents are
 bounded (8 MiB reference limit) and readers must reject invalid UTF-8.
 
 **Security considerations:**
-SUPER documents are declarative descriptions of software systems (resources,
+SUPEREC documents are declarative descriptions of software systems (resources,
 relationships, evidence, findings). The format defines explicit,
 machine-readable trust semantics that conforming readers must honor:
 
@@ -57,13 +57,13 @@ immutable per released version. Unknown optional capabilities and namespaced
 extensions are preserved losslessly by conforming readers and writers.
 
 **Published specification:**
-<https://github.com/VIC-E-com/super/blob/v0.1.0/docs/specification/0.1.0.md>
+<https://github.com/VIC-E-com/superec/blob/v0.1.0/docs/specification/0.1.0.md>
 (JSON Schema:
-<https://raw.githubusercontent.com/VIC-E-com/super/v0.1.0/schemas/0.1.0/super.schema.json>)
+<https://raw.githubusercontent.com/VIC-E-com/superec/v0.1.0/schemas/0.1.0/superec.schema.json>)
 
-**Applications that use this media type:** The SUPER reference SDK and CLI
-(Go), the SUPER TypeScript SDK, DepVerify, and tools that exchange or consume
-SUPER workspace documents over HTTP or produce derived projections (Mermaid
+**Applications that use this media type:** The SUPEREC reference SDK and CLI
+(Go), the SUPEREC TypeScript SDK, DepVerify, and tools that exchange or consume
+SUPEREC workspace documents over HTTP or produce derived projections (Mermaid
 diagrams, LLM context packs, Open Knowledge Format bundles).
 
 **Fragment identifier considerations:** none. The generic considerations for
@@ -74,22 +74,22 @@ is defined.
 
 - Deprecated alias names for this type: none registered.
 - Magic number(s): none. Documents are recognized by the required top-level
-  members `"format": "SUPER"` and `"specVersion"`.
-- File extension(s): `.super`
+  members `"format": "SUPEREC"` and `"specVersion"`.
+- File extension(s): `.superec`
 - Macintosh file type code(s): none
 
-**Person & email address to contact for further information:** SUPER
+**Person & email address to contact for further information:** SUPEREC
 maintainers, `contact@vic-e.com`
 
 **Intended usage:** COMMON
 
 **Restrictions on usage:** none
 
-**Author:** SUPER project maintainers
-(<https://github.com/VIC-E-com/super>)
+**Author:** SUPEREC project maintainers
+(<https://github.com/VIC-E-com/superec>)
 
-**Change controller:** The SUPER project,
-<https://github.com/VIC-E-com/super>. Intended to transfer, together with
+**Change controller:** The SUPEREC project,
+<https://github.com/VIC-E-com/superec>. Intended to transfer, together with
 the specification and marks, to the format's eventual neutral standards
 venue; per project governance, any steward transition must preserve all
 published grants and contracts.

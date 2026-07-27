@@ -67,7 +67,7 @@ jobs:
           else
             # shellcheck disable=SC2086
             gh release create "$tag" dist/"$version"/* \
-              --title "SUPER $version" \
-              --notes "SUPER $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Binaries carry SHA256SUMS for verification." \
+              --title "SUPEREC $version" \
+              --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Binaries carry SHA256SUMS for verification." \
               $flags
           fi

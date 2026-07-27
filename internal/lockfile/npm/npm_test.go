@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 const manifestFixture = `{
@@ -41,7 +41,7 @@ const lockFixture = `{
 func testOptions() Options {
 	return Options{
 		CreatedAt: time.Date(2026, 7, 27, 15, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "npm tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "npm tests", Version: "0.1.0"},
 	}
 }
 
@@ -59,7 +59,7 @@ func writeWorkspace(t *testing.T, manifestData, lockData string) string {
 	return dir
 }
 
-func resourceByName(t *testing.T, document *super.Document, kind, name string) super.Resource {
+func resourceByName(t *testing.T, document *superec.Document, kind, name string) superec.Resource {
 	t.Helper()
 	for _, resource := range document.Resources {
 		if resource.Kind == kind && resource.Name == name {
@@ -67,10 +67,10 @@ func resourceByName(t *testing.T, document *super.Document, kind, name string) s
 		}
 	}
 	t.Fatalf("no %s resource named %q", kind, name)
-	return super.Resource{}
+	return superec.Resource{}
 }
 
-func edgeTo(t *testing.T, document *super.Document, target string) super.Relationship {
+func edgeTo(t *testing.T, document *superec.Document, target string) superec.Relationship {
 	t.Helper()
 	for _, relationship := range document.Relationships {
 		if relationship.To == target {
@@ -78,7 +78,7 @@ func edgeTo(t *testing.T, document *super.Document, target string) super.Relatio
 		}
 	}
 	t.Fatalf("no relationship to %q", target)
-	return super.Relationship{}
+	return superec.Relationship{}
 }
 
 func TestExportWithLockResolvesStatesScopesAndPURLs(t *testing.T) {
@@ -150,7 +150,7 @@ func TestExportWithLockResolvesStatesScopesAndPURLs(t *testing.T) {
 		t.Fatalf("unexpected findings: %#v", document.Findings)
 	}
 
-	first, err := super.Marshal(document)
+	first, err := superec.Marshal(document)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -158,7 +158,7 @@ func TestExportWithLockResolvesStatesScopesAndPURLs(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := super.Marshal(again)
+	second, err := superec.Marshal(again)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -198,7 +198,7 @@ func TestExportReportsLockDriftInvalidNamesAndFeatures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	byID := map[string]super.Finding{}
+	byID := map[string]superec.Finding{}
 	for _, finding := range document.Findings {
 		byID[finding.ID] = finding
 	}
@@ -246,7 +246,7 @@ func TestExportFailsClosed(t *testing.T) {
 		t.Fatal("zero creation time accepted")
 	}
 	anonymous := testOptions()
-	anonymous.Generator = super.Generator{}
+	anonymous.Generator = superec.Generator{}
 	if _, err := Export(valid, anonymous); err == nil {
 		t.Fatal("anonymous generator accepted")
 	}

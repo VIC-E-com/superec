@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // manifestEntry describes one conformance fixture and its expected outcome.
@@ -38,7 +38,7 @@ func main() {
 	must(err)
 
 	// Existing published fixtures stay byte-identical.
-	graph, err := super.NewDependencyGraph("gateway", []super.Dependency{{
+	graph, err := superec.NewDependencyGraph("gateway", []superec.Dependency{{
 		Ecosystem: "nuget", Name: "Serilog", Version: "4.2.0",
 		Constraint: "4.2.0", PURL: "pkg:nuget/Serilog@4.2.0",
 		Scope: "runtime", State: "declared", Resolution: "high",
@@ -46,181 +46,181 @@ func main() {
 		Confidence: "high", Direct: true,
 	}})
 	must(err)
-	document, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	document, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: "Payments architecture", SuggestedRootName: "payments",
-		Configuration: super.Configuration{
-			CIConnections: []super.CIConnection{{
+		Configuration: superec.Configuration{
+			CIConnections: []superec.CIConnection{{
 				Provider: "teamcity", Endpoint: "https://teamcity.example.test",
-				Mappings: []super.CIMapping{{Repository: "gateway", Target: "Payments_Gateway"}},
+				Mappings: []superec.CIMapping{{Repository: "gateway", Target: "Payments_Gateway"}},
 			}},
 		},
-	}, graph, super.BuildOptions{
+	}, graph, superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 25, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "SUPER fixture generator", Version: super.SpecVersion},
+		Generator: superec.Generator{Name: "SUPEREC fixture generator", Version: superec.SpecVersion},
 	})
 	must(err)
-	valid, err := super.Marshal(document)
+	valid, err := superec.Marshal(document)
 	must(err)
-	write(filepath.Join(root, "examples", "payments.workspace.super"), valid)
-	write(filepath.Join(root, "conformance", "valid", "minimal-workspace.super"), valid)
+	write(filepath.Join(root, "examples", "payments.workspace.superec"), valid)
+	write(filepath.Join(root, "conformance", "valid", "minimal-workspace.superec"), valid)
 	tampered := bytes.Replace(valid, []byte(`"Payments architecture"`), []byte(`"Tampered architecture"`), 1)
-	write(filepath.Join(root, "conformance", "invalid", "tampered-integrity.super"), tampered)
+	write(filepath.Join(root, "conformance", "invalid", "tampered-integrity.superec"), tampered)
 
 	entries := []manifestEntry{
-		{File: "valid/minimal-workspace.super", Expect: "valid"},
-		{File: "invalid/tampered-integrity.super", Expect: "invalid", Code: "invalid-integrity", PathContains: "integrity.digest"},
+		{File: "valid/minimal-workspace.superec", Expect: "valid"},
+		{File: "invalid/tampered-integrity.superec", Expect: "invalid", Code: "invalid-integrity", PathContains: "integrity.digest"},
 	}
 
 	// Rich base document for the normative-rule suite: workspace
 	// configuration, identifiers, evidence, and a finding.
-	base, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	base, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		SourceID: "source-fixture", Name: "Fixture base", SuggestedRootName: "fixture-base",
-		Configuration: super.Configuration{
+		Configuration: superec.Configuration{
 			ExcludedRepositories: []string{"archive"},
-			Aliases:              []super.Alias{{From: "old-gateway", To: "gateway"}},
-			NestedCheckouts:      []super.NestedCheckout{{Repository: "gateway", Paths: []string{"shared/contracts"}}},
-			OwnershipOverrides:   []super.OwnershipOverride{{Package: "company.contracts", Repository: "contracts"}},
-			CIConnections: []super.CIConnection{{
+			Aliases:              []superec.Alias{{From: "old-gateway", To: "gateway"}},
+			NestedCheckouts:      []superec.NestedCheckout{{Repository: "gateway", Paths: []string{"shared/contracts"}}},
+			OwnershipOverrides:   []superec.OwnershipOverride{{Package: "company.contracts", Repository: "contracts"}},
+			CIConnections: []superec.CIConnection{{
 				Provider: "teamcity", Endpoint: "https://teamcity.example.test",
-				Mappings: []super.CIMapping{{Repository: "gateway", Target: "Payments_Gateway"}},
+				Mappings: []superec.CIMapping{{Repository: "gateway", Target: "Payments_Gateway"}},
 			}},
 		},
 		CreatedAt: "2026-07-20T10:00:00Z", UpdatedAt: "2026-07-25T14:00:00Z",
-	}, fixtureGraph(tampered), super.BuildOptions{
+	}, fixtureGraph(tampered), superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 25, 15, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "SUPER fixture generator", Version: super.SpecVersion},
+		Generator: superec.Generator{Name: "SUPEREC fixture generator", Version: superec.SpecVersion},
 	})
 	must(err)
-	baseData, err := super.Marshal(base)
+	baseData, err := superec.Marshal(base)
 	must(err)
-	write(filepath.Join(root, "conformance", "valid", "full-workspace.super"), baseData)
-	entries = append(entries, manifestEntry{File: "valid/full-workspace.super", Expect: "valid"})
+	write(filepath.Join(root, "conformance", "valid", "full-workspace.superec"), baseData)
+	entries = append(entries, manifestEntry{File: "valid/full-workspace.superec", Expect: "valid"})
 
 	// Edge-identity fixture: a finding citing an edge in the 0.1.0 interim
 	// form (endpoints in subjects, edge ID in attributes).
-	edgeGraph := super.Graph{
-		Resources: []super.Resource{
-			{ID: "super:repository:fixture", Kind: "repository", Name: "fixture-repo"},
-			{ID: "super:package:fixture", Kind: "package", Name: "Serilog", Version: "4.2.0", Ecosystem: "nuget",
-				Identifiers: []super.Identifier{{Type: "purl", Value: "pkg:nuget/Serilog@4.2.0"}}},
+	edgeGraph := superec.Graph{
+		Resources: []superec.Resource{
+			{ID: "superec:repository:fixture", Kind: "repository", Name: "fixture-repo"},
+			{ID: "superec:package:fixture", Kind: "package", Name: "Serilog", Version: "4.2.0", Ecosystem: "nuget",
+				Identifiers: []superec.Identifier{{Type: "purl", Value: "pkg:nuget/Serilog@4.2.0"}}},
 		},
-		Relationships: []super.Relationship{{
-			From: "super:repository:fixture", To: "super:package:fixture", Type: "depends-on",
+		Relationships: []superec.Relationship{{
+			From: "superec:repository:fixture", To: "superec:package:fixture", Type: "depends-on",
 			State: "resolved", Scope: "runtime",
 			Attributes: map[string]string{"constraint": "4.2.0", "resolution": "central", "pinned-version": "4.2.0"},
-			Evidence:   []super.Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}},
+			Evidence:   []superec.Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}},
 		}},
 	}
 	citedEdge := edgeGraph.Relationships[0]
-	edgeGraph.Findings = []super.Finding{{
+	edgeGraph.Findings = []superec.Finding{{
 		ID: "finding:edge:unlocked-fixture", Category: "missing-lock-coverage",
 		Severity: "medium", Status: "open", Confidence: "high",
 		Title:       "Dependency edge resolves without committed lock evidence",
 		Description: "The depends-on edge from fixture-repo to Serilog 4.2.0 is established by central version evidence only.",
 		Subjects:    []string{citedEdge.From, citedEdge.To},
-		Attributes:  map[string]string{"edge": super.EdgeID(citedEdge)},
-		Evidence:    []super.Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}},
+		Attributes:  map[string]string{"edge": superec.EdgeID(citedEdge)},
+		Evidence:    []superec.Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}},
 		Remediation: "Generate and commit packages.lock.json.",
 	}}
-	edgeDocument, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	edgeDocument, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: "Edge identity fixture", SuggestedRootName: "edge-identity",
-	}, edgeGraph, super.BuildOptions{
+	}, edgeGraph, superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 26, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "SUPER fixture generator", Version: super.SpecVersion},
+		Generator: superec.Generator{Name: "SUPEREC fixture generator", Version: superec.SpecVersion},
 	})
 	must(err)
-	edgeData, err := super.Marshal(edgeDocument)
+	edgeData, err := superec.Marshal(edgeDocument)
 	must(err)
-	write(filepath.Join(root, "conformance", "valid", "edge-identity.super"), edgeData)
-	entries = append(entries, manifestEntry{File: "valid/edge-identity.super", Expect: "valid"})
+	write(filepath.Join(root, "conformance", "valid", "edge-identity.superec"), edgeData)
+	entries = append(entries, manifestEntry{File: "valid/edge-identity.superec", Expect: "valid"})
 
-	// AI extensions fixture: super.ai/provenance at document level,
-	// super.ai/claim and super.ai/stewardship on resources, proving
+	// AI extensions fixture: superec.ai/provenance at document level,
+	// superec.ai/claim and superec.ai/stewardship on resources, proving
 	// registered payloads validate.
-	aiDocument, err := super.NewWorkspaceDocument(super.WorkspaceInput{
+	aiDocument, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: "AI extensions fixture", SuggestedRootName: "ai-extensions",
-	}, fixtureGraph(nil), super.BuildOptions{
+	}, fixtureGraph(nil), superec.BuildOptions{
 		CreatedAt: time.Date(2026, 7, 26, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "SUPER fixture generator", Version: super.SpecVersion},
+		Generator: superec.Generator{Name: "SUPEREC fixture generator", Version: superec.SpecVersion},
 	})
 	must(err)
-	aiDocument.Extensions = super.Extensions{
-		"super.ai/provenance": json.RawMessage(`{
-  "schema": "super.ai/provenance/0",
-  "agent": {"name": "super-ai-writer", "version": "1.4.0"},
+	aiDocument.Extensions = superec.Extensions{
+		"superec.ai/provenance": json.RawMessage(`{
+  "schema": "superec.ai/provenance/0",
+  "agent": {"name": "superec-ai-writer", "version": "1.4.0"},
   "autonomy": "assisted",
   "inputs": ["go.mod", "go.sum"],
   "review": {"state": "approved", "by": "platform-review@example.com", "at": "2026-07-26T14:00:00Z"},
   "containment": "no network access; repository read-only"
 }`),
 	}
-	packageID := super.StableID("package", "nuget", "Serilog", "4.2.0")
+	packageID := superec.StableID("package", "nuget", "Serilog", "4.2.0")
 	for index := range aiDocument.Resources {
 		switch aiDocument.Resources[index].ID {
 		case packageID:
-			aiDocument.Resources[index].Extensions = super.Extensions{
-				"super.ai/claim": json.RawMessage(`{
-  "schema": "super.ai/claim/0",
+			aiDocument.Resources[index].Extensions = superec.Extensions{
+				"superec.ai/claim": json.RawMessage(`{
+  "schema": "superec.ai/claim/0",
   "claims": [{
     "predicate": "extends",
     "statement": "Serilog 4.2.0 is the only logging dependency in this repository.",
     "evidence": ["Versions.props"],
-    "reportedBy": "super-ai-review 1.2.0"
+    "reportedBy": "superec-ai-review 1.2.0"
   }]
 }`),
 			}
-		case super.StableID("repository", "", "gateway", ""):
-			aiDocument.Resources[index].Extensions = super.Extensions{
-				"super.ai/stewardship": json.RawMessage(`{
-  "schema": "super.ai/stewardship/0",
+		case superec.StableID("repository", "", "gateway", ""):
+			aiDocument.Resources[index].Extensions = superec.Extensions{
+				"superec.ai/stewardship": json.RawMessage(`{
+  "schema": "superec.ai/stewardship/0",
   "sensitivity": "high",
   "cautions": ["dependency-changes-require-review", "release-pipeline-root"]
 }`),
 			}
 		}
 	}
-	aiDigest, err := super.Digest(aiDocument)
+	aiDigest, err := superec.Digest(aiDocument)
 	must(err)
 	aiDocument.Integrity.Digest = aiDigest
-	must(super.Validate(aiDocument))
-	aiData, err := super.Marshal(aiDocument)
+	must(superec.Validate(aiDocument))
+	aiData, err := superec.Marshal(aiDocument)
 	must(err)
-	write(filepath.Join(root, "conformance", "valid", "ai-extensions.super"), aiData)
-	entries = append(entries, manifestEntry{File: "valid/ai-extensions.super", Expect: "valid"})
+	write(filepath.Join(root, "conformance", "valid", "ai-extensions.superec"), aiData)
+	entries = append(entries, manifestEntry{File: "valid/ai-extensions.superec", Expect: "valid"})
 
 	for _, variant := range invalidVariants() {
 		mutated := mutateJSON(baseData, variant.mutate)
-		write(filepath.Join(root, "conformance", "invalid", variant.name+".super"), mutated)
+		write(filepath.Join(root, "conformance", "invalid", variant.name+".superec"), mutated)
 		entries = append(entries, manifestEntry{
-			File: "invalid/" + variant.name + ".super", Expect: "invalid",
+			File: "invalid/" + variant.name + ".superec", Expect: "invalid",
 			Code: variant.code, PathContains: variant.pathContains,
 		})
 	}
 
 	// Byte-level fixtures that cannot be produced by mutation.
-	write(filepath.Join(root, "conformance", "invalid", "duplicate-json-member.super"),
-		bytes.Replace(baseData, []byte(`"format": "SUPER",`), []byte(`"format": "SUPER", "format": "SUPER",`), 1))
-	entries = append(entries, manifestEntry{File: "invalid/duplicate-json-member.super", Expect: "invalid", Code: "invalid-json", PathContains: "format"})
-	write(filepath.Join(root, "conformance", "invalid", "trailing-json-data.super"), append(append([]byte(nil), baseData...), []byte(" {}")...))
-	entries = append(entries, manifestEntry{File: "invalid/trailing-json-data.super", Expect: "invalid", Code: "invalid-json"})
-	write(filepath.Join(root, "conformance", "invalid", "invalid-utf8.super"), []byte{0xff, 0xfe, 0x00})
-	entries = append(entries, manifestEntry{File: "invalid/invalid-utf8.super", Expect: "invalid", Code: "invalid-utf8"})
-	write(filepath.Join(root, "conformance", "invalid", "empty-document.super"), []byte{})
-	entries = append(entries, manifestEntry{File: "invalid/empty-document.super", Expect: "invalid", Code: "invalid-json"})
+	write(filepath.Join(root, "conformance", "invalid", "duplicate-json-member.superec"),
+		bytes.Replace(baseData, []byte(`"format": "SUPEREC",`), []byte(`"format": "SUPEREC", "format": "SUPEREC",`), 1))
+	entries = append(entries, manifestEntry{File: "invalid/duplicate-json-member.superec", Expect: "invalid", Code: "invalid-json", PathContains: "format"})
+	write(filepath.Join(root, "conformance", "invalid", "trailing-json-data.superec"), append(append([]byte(nil), baseData...), []byte(" {}")...))
+	entries = append(entries, manifestEntry{File: "invalid/trailing-json-data.superec", Expect: "invalid", Code: "invalid-json"})
+	write(filepath.Join(root, "conformance", "invalid", "invalid-utf8.superec"), []byte{0xff, 0xfe, 0x00})
+	entries = append(entries, manifestEntry{File: "invalid/invalid-utf8.superec", Expect: "invalid", Code: "invalid-utf8"})
+	write(filepath.Join(root, "conformance", "invalid", "empty-document.superec"), []byte{})
+	entries = append(entries, manifestEntry{File: "invalid/empty-document.superec", Expect: "invalid", Code: "invalid-json"})
 
 	manifestData, err := json.MarshalIndent(manifest{
-		ManifestFormat: "super-conformance-manifest/0",
-		SpecVersion:    super.SpecVersion,
+		ManifestFormat: "superec-conformance-manifest/0",
+		SpecVersion:    superec.SpecVersion,
 		Fixtures:       entries,
 	}, "", "  ")
 	must(err)
 	write(filepath.Join(root, "conformance", "manifest.json"), append(manifestData, '\n'))
-	fmt.Printf("SUPER conformance fixtures generated: %d entries\n", len(entries))
+	fmt.Printf("SUPEREC conformance fixtures generated: %d entries\n", len(entries))
 }
 
 // fixtureGraph returns the rich graph shared by the normative-rule suite.
-func fixtureGraph(_ []byte) super.Graph {
-	graph, err := super.NewDependencyGraph("gateway", []super.Dependency{{
+func fixtureGraph(_ []byte) superec.Graph {
+	graph, err := superec.NewDependencyGraph("gateway", []superec.Dependency{{
 		Ecosystem: "nuget", Name: "Serilog", Version: "4.2.0",
 		Constraint: "4.2.0", PURL: "pkg:nuget/Serilog@4.2.0",
 		Scope: "runtime", State: "declared", Resolution: "high",
@@ -228,13 +228,13 @@ func fixtureGraph(_ []byte) super.Graph {
 		Confidence: "high", Direct: true,
 	}})
 	must(err)
-	packageID := super.StableID("package", "nuget", "Serilog", "4.2.0")
-	graph.Findings = append(graph.Findings, super.Finding{
+	packageID := superec.StableID("package", "nuget", "Serilog", "4.2.0")
+	graph.Findings = append(graph.Findings, superec.Finding{
 		ID: "finding:unlocked-serilog", Category: "missing-lock-coverage",
 		Severity: "medium", Status: "open", Confidence: "high",
 		Title:       "Serilog is declared but not lockfile-resolved",
 		Subjects:    []string{packageID},
-		Evidence:    []super.Evidence{{Source: "Versions.props", Confidence: "high", Kind: "central-version"}},
+		Evidence:    []superec.Evidence{{Source: "Versions.props", Confidence: "high", Kind: "central-version"}},
 		Attributes:  map[string]string{"declared-version": "4.2.0"},
 		Remediation: "Generate and commit packages.lock.json.",
 	})
@@ -296,10 +296,10 @@ func invalidVariants() []invalidVariant {
 			capabilities(d)["required"] = append(capabilities(d)["required"].([]any), "vendor.unknown/9")
 		}},
 		{"missing-required-capability", "unsupported-capability", "capabilities.required", func(d map[string]any) {
-			capabilities(d)["required"] = []any{"super.core/0"}
+			capabilities(d)["required"] = []any{"superec.core/0"}
 		}},
 		{"duplicated-capability", "unsupported-capability", "capabilities.optional", func(d map[string]any) {
-			capabilities(d)["optional"] = []any{"super.core/0"}
+			capabilities(d)["optional"] = []any{"superec.core/0"}
 		}},
 		{"malformed-optional-capability", "unsupported-capability", "capabilities.optional", func(d map[string]any) {
 			capabilities(d)["optional"] = []any{"BAD"}

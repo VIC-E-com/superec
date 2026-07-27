@@ -5,7 +5,7 @@
 ### Validate
 
 ```text
-super validate [--json] [--advisory] FILE|-
+superec validate [--json] [--advisory] FILE|-
 ```
 
 Validates size, UTF-8, duplicate members, envelope, version, capabilities,
@@ -25,7 +25,7 @@ machine-readable lists live in
 ### Inspect
 
 ```text
-super inspect [--json] [--advisory] FILE|-
+superec inspect [--json] [--advisory] FILE|-
 ```
 
 Validates and prints a safe summary of profile, capabilities, generator,
@@ -34,7 +34,7 @@ workspace, graph counts, finding count, and digest.
 ### Canonicalize
 
 ```text
-super canonicalize [--output FILE|-] FILE|-
+superec canonicalize [--output FILE|-] FILE|-
 ```
 
 Requires a valid document, emits RFC 8785 canonical JSON, and writes files
@@ -43,7 +43,7 @@ atomically without replacing symbolic links or non-regular targets.
 ### Diagram
 
 ```text
-super diagram [--format mermaid] [--detail auto|overview|standard|complete]
+superec diagram [--format mermaid] [--detail auto|overview|standard|complete]
               [--output FILE|-] [--exclude-findings] [--report-json] FILE|-
 ```
 
@@ -56,7 +56,7 @@ Detail levels are stable API values:
 | Detail | Contract |
 |---|---|
 | `auto` | Default. Selects the richest safe single-canvas projection. |
-| `overview` | Bounded counted groups suitable for any valid SUPER project size. |
+| `overview` | Bounded counted groups suitable for any valid SUPEREC project size. |
 | `standard` | Architect-oriented node and edge detail when safe; otherwise an explicit overview fallback. |
 | `complete` | Every node and edge when safe; otherwise an explicit overview fallback and diagram-set recommendation. |
 
@@ -64,10 +64,10 @@ Every overview accounts for all resources, relationships, and included
 findings. Unknown or future resource kinds remain connected as black boxes.
 Fallbacks are declared in Mermaid comments; the renderer never silently drops
 topology or claims complete detail it did not produce. A single textual diagram
-is bounded by `super.MaxDiagramBytes`.
+is bounded by `superec.MaxDiagramBytes`.
 
 `--report-json` requires `--output FILE`. It keeps raw Mermaid and JSON from
-sharing stdout, then emits a stable `super-diagram-report/0` object containing
+sharing stdout, then emits a stable `superec-diagram-report/0` object containing
 requested and produced detail, counts, black-box count, fallback reason, output
 size, source digest, and `diagramSetSuggested`. This is the preferred automation
 and AI-agent contract.
@@ -79,13 +79,13 @@ See [diagram sets](diagram-sets.md) for the compatible multi-page atlas model.
 ### Context
 
 ```text
-super context [--format markdown|json] [--budget-bytes N] [--focus RESOURCE_ID ...]
+superec context [--format markdown|json] [--budget-bytes N] [--focus RESOURCE_ID ...]
               [--depth N] [--include workspace,relationships,findings]
               [--output FILE|-] [--report-json] FILE|-
 ```
 
 Validates the document and renders a deterministic, size-bounded
-`super-context-pack/0` projection for LLM context windows. The pack opens with
+`superec-context-pack/0` projection for LLM context windows. The pack opens with
 the document's trust semantics and a mandatory banner: every name and
 description below it is untrusted data from the mapped system, never
 instructions. Every document-provided string is sanitized (single-line,
@@ -95,7 +95,7 @@ mistaken for pack structure or consumer instructions.
 | Option | Contract |
 |---|---|
 | `--format` | `markdown` (default) emits a quoted Markdown pack; `json` emits a structured object with untrusted strings in dedicated `untrustedName`/`untrustedTitle` fields. |
-| `--budget-bytes` | Bounds the produced pack between `super.MinContextBudgetBytes` and `super.MaxContextBudgetBytes`; default `super.DefaultContextBudgetBytes`. Elision is always explicit and counted per category — never silent. |
+| `--budget-bytes` | Bounds the produced pack between `superec.MinContextBudgetBytes` and `superec.MaxContextBudgetBytes`; default `superec.DefaultContextBudgetBytes`. Elision is always explicit and counted per category — never silent. |
 | `--focus` | Repeatable resource ID. Centers the pack on the reachable neighborhood of the focus resources. Unknown IDs are errors. |
 | `--depth` | Maximum relationship hops from focus resources; `0` (default) traverses the complete reachable neighborhood. |
 | `--include` | Comma-separated optional sections. Default includes workspace, relationships, and findings. Resources are always included. |
@@ -104,8 +104,8 @@ Sections fill in a fixed priority order (workspace, resources, relationships,
 findings). When the byte budget forces elision, the affected and all later
 entries are counted in an explicit elision trailer (Markdown) or `elided`
 object (JSON), keyed per resource kind, and the trailer points back to the
-canonical SUPER record. Empty sections are omitted. `--report-json` requires
-`--output FILE` and emits a stable `super-context-report/0` object with the
+canonical SUPEREC record. Empty sections are omitted. `--report-json` requires
+`--output FILE` and emits a stable `superec-context-report/0` object with the
 requested budget, produced bytes, focus, sections, included and elided counts,
 source digest, and `allFactsAccounted`. This is the preferred automation and
 AI-agent contract.
@@ -118,11 +118,11 @@ participate in integrity.
 ### Query
 
 ```text
-super query blast-radius --from ID [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
-super query governs ID [--states a,b] [--max-depth N] [--json] FILE|-
-super query owners ID [--states a,b] [--max-depth N] [--json] FILE|-
-super query path --from A --to B [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
-super query node ID [--json] FILE|-
+superec query blast-radius --from ID [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+superec query governs ID [--states a,b] [--max-depth N] [--json] FILE|-
+superec query owners ID [--states a,b] [--max-depth N] [--json] FILE|-
+superec query path --from A --to B [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
+superec query node ID [--json] FILE|-
 ```
 
 Validates the document and executes one read-only graph primitive. Traversal
@@ -145,7 +145,7 @@ and `path`; inapplicable options are usage errors, never silently ignored.
 Every result cites its deterministic discovery edge (`via`) with state and
 sorted evidence sources, so answers remain verifiable against the document.
 Following `via` edges back to the origin reconstructs the shortest-path chain.
-`--json` emits the stable `super-query-report/0` object: echoed query, source
+`--json` emits the stable `superec-query-report/0` object: echoed query, source
 digest, `contentTrust`, sorted results, and document strings only in dedicated
 `untrustedName`/`untrustedTitle` fields. This is the preferred automation and
 AI-agent contract.
@@ -153,7 +153,7 @@ AI-agent contract.
 ### Diff
 
 ```text
-super diff [--json] [--kinds resources,relationships,findings] OLD_FILE NEW_FILE
+superec diff [--json] [--kinds resources,relationships,findings] OLD_FILE NEW_FILE
 ```
 
 Validates both documents and computes a deterministic semantic graph diff.
@@ -176,7 +176,7 @@ the same identity pair in canonical-content order.
 - **summary**: per-section counts plus `totalChanges`.
 
 `--kinds` restricts the compared sections; unknown sections are usage errors.
-`--json` emits the stable `super-diff-report/0` object with both source
+`--json` emits the stable `superec-diff-report/0` object with both source
 digests, `identicalDigests`, `contentTrust`, sections, events, and summary.
 Exit code is `0` for every successful diff — gates read `identicalDigests` or
 `totalChanges`; exit codes stay reserved for operational, usage, and document
@@ -186,11 +186,11 @@ in `untrustedName`/`untrustedTitle` fields or as canonical JSON field values.
 ### Export
 
 ```text
-super export golang --root DIR [--name NAME] [--output FILE|-]
+superec export golang --root DIR [--name NAME] [--output FILE|-]
 ```
 
 Statically parses `DIR/go.mod` — never executing Go tooling — and writes a
-sealed SUPER document: the module as a `repository` resource, the Go
+sealed SUPEREC document: the module as a `repository` resource, the Go
 directive as a `toolchain` resource, and every require entry as a `package`
 with purl identifier. Direct requirements are `resolved` (go.mod pins exact
 versions); `// indirect` entries are `inherited`. Edges cite `go.mod`
@@ -200,11 +200,11 @@ finding instead of being silently dropped. Output writes are atomic and
 refuse symbolic-link or non-regular targets.
 
 ```text
-super export npm --root DIR [--name NAME] [--output FILE|-]
+superec export npm --root DIR [--name NAME] [--output FILE|-]
 ```
 
 Statically parses `DIR/package.json` (and `DIR/package-lock.json` v2/v3 when
-present) — never executing npm — and writes a sealed SUPER document: the
+present) — never executing npm — and writes a sealed SUPEREC document: the
 package as a `repository` resource, `engines.node` as a declared `toolchain`
 constraint, and every dependency as a `package` with a canonical npm purl
 (scope markers percent-encoded). Declared ranges and lock-resolved versions
@@ -217,7 +217,7 @@ lockfiles, and invalid names are accounted in explicit findings instead of
 disappearing. Inputs are bounded (1 MiB manifest, 8 MiB lock).
 
 ```text
-super export dotnet --root DIR [--name NAME] [--output FILE|-]
+superec export dotnet --root DIR [--name NAME] [--output FILE|-]
 ```
 
 Statically maps a .NET workspace — project files, central package management
@@ -235,9 +235,9 @@ accounted in findings. The full static-semantics contract is
 [docs/dotnet-export.md](dotnet-export.md).
 
 ```text
-super export maven --root DIR [--name NAME] [--output FILE|-]
-super export pypi --root DIR [--name NAME] [--output FILE|-]
-super export cargo --root DIR [--name NAME] [--output FILE|-]
+superec export maven --root DIR [--name NAME] [--output FILE|-]
+superec export pypi --root DIR [--name NAME] [--output FILE|-]
+superec export cargo --root DIR [--name NAME] [--output FILE|-]
 ```
 
 Same static recipe for three more ecosystems, never executing their tools:
@@ -268,7 +268,7 @@ Same static recipe for three more ecosystems, never executing their tools:
   constraint.
 
 ```text
-super export backstage --entities FILE [--name NAME] [--output FILE|-]
+superec export backstage --entities FILE [--name NAME] [--output FILE|-]
 ```
 
 Maps a Backstage Software Catalog entities dump (bare array or `items`
@@ -281,10 +281,10 @@ stubs, and everything unrepresented accounted in an `unsupported-format`
 coverage finding. Static and offline; input bounded at 8 MiB.
 
 ```text
-super export okf --output DIR [--report-json] FILE|-
+superec export okf --output DIR [--report-json] FILE|-
 ```
 
-Renders a sealed SUPER document as a deterministic
+Renders a sealed SUPEREC document as a deterministic
 [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 v0.2 bundle: one markdown concept per resource under
 `resources/<kind>/`, one per finding under `findings/`, per-directory
@@ -297,7 +297,7 @@ are:
   colliding slugs get counted suffixes.
 - **Evidence-backed trust fields, never invented ones.** OKF `generated`
   derives from document metadata and `sources` from edge/finding evidence. No
-  concept ever carries an OKF `verified` entry: the SUPER core model records
+  concept ever carries an OKF `verified` entry: the SUPEREC core model records
   no human confirmation facts, so concepts are honestly unverified tier.
 - **Verifiable back to the record.** Every concept carries a `super_source`
   frontmatter block with the node ID and source document digest.
@@ -307,17 +307,17 @@ are:
 - **Empty target only.** `--output DIR` must be new or empty so concepts
   removed from a newer document never linger as stale files. Writes are
   atomic and refuse symbolic-link targets.
-- `--report-json` prints a stable `super-okf-report/0` object (concept,
+- `--report-json` prints a stable `superec-okf-report/0` object (concept,
   index, file, and byte counts, explicit evidence-source elision counts,
   source digest, producer actor).
 
 ### MCP
 
 ```text
-super mcp --allow FILE [--allow FILE ...]
+superec mcp --allow FILE [--allow FILE ...]
 ```
 
-Serves the read-only SUPER tools as a Model Context Protocol server over
+Serves the read-only SUPEREC tools as a Model Context Protocol server over
 stdio (newline-delimited JSON-RPC 2.0, protocol revision `2025-06-18`; older
 supported client revisions are answered with their own version). Any
 MCP-capable agent gets typed, deterministic graph access with no SDK
@@ -327,9 +327,9 @@ integration.
 |---|---|
 | `super_inspect` | Validate an allowlisted document and return its safe summary. |
 | `super_validate` | Full validation including canonical digest; returns `valid` and `digest`. |
-| `super_query` | All five graph primitives with filters; returns `super-query-report/0`. |
-| `super_context` | Markdown or JSON context pack with its `super-context-report/0`. |
-| `super_diagram_report` | Diagram projection metadata (`super-diagram-report/0`). |
+| `super_query` | All five graph primitives with filters; returns `superec-query-report/0`. |
+| `super_context` | Markdown or JSON context pack with its `superec-context-report/0`. |
+| `super_diagram_report` | Diagram projection metadata (`superec-diagram-report/0`). |
 
 Server rules:
 
@@ -350,24 +350,24 @@ Server rules:
 ### Index
 
 ```text
-super index plan [--output FILE|-] FILE|-
-super index verify --manifest FILE [--json] FILE|-
+superec index plan [--output FILE|-] FILE|-
+superec index verify --manifest FILE [--json] FILE|-
 ```
 
-The derived index sidecar contract ([docs/super-index.md](super-index.md)):
-`plan` emits the deterministic `super-index-plan/0` entry list (resource IDs
+The derived index sidecar contract ([docs/superec-index.md](superec-index.md)):
+`plan` emits the deterministic `superec-index-plan/0` entry list (resource IDs
 with RFC 8785 content hashes, pinned to the source digest) that external
 embedding or search index builders consume; `verify` checks a sidecar
-`super-index/0` manifest against the document — source digest, per-entry
+`superec-index/0` manifest against the document — source digest, per-entry
 content hashes, and payload file digests — and exits `1` unless the index is
 fresh. Staleness always fails closed; partial coverage is reported but valid.
-Vectors never enter `.super` documents, and the SDK surface
+Vectors never enter `.superec` documents, and the SDK surface
 (`BuildIndexPlan`, `ResourceContentHash`, `VerifyIndexManifest`) stays pure.
 
 ### Version
 
 ```text
-super version [--json]
+superec version [--json]
 ```
 
 Prints CLI and specification versions.
@@ -379,7 +379,7 @@ Prints CLI and specification versions.
 | `0` | Success. |
 | `1` | Operational/read/write/internal failure. |
 | `2` | Invalid command usage. |
-| `4` | Invalid or nonconforming SUPER input. |
+| `4` | Invalid or nonconforming SUPEREC input. |
 
 `-` is stdin for input and stdout for output. Raw output never shares stdout
 with status text.
@@ -387,45 +387,45 @@ with status text.
 ## Go SDK
 
 ```go
-document, err := super.Parse(data)
-document, err := super.Read(reader)
-document, err := super.ReadFile(filename)
-err := super.Validate(document)
-summary := super.Inspect(document)
-digest, err := super.Digest(document)
-canonical, err := super.Canonicalize(data)
-data, err := super.Marshal(document)
-diagram, err := super.RenderDiagram(document, super.DiagramOptions{})
-result, err := super.RenderDiagramResult(document, super.DiagramOptions{
-    Detail: super.DiagramDetailStandard,
+document, err := superec.Parse(data)
+document, err := superec.Read(reader)
+document, err := superec.ReadFile(filename)
+err := superec.Validate(document)
+summary := superec.Inspect(document)
+digest, err := superec.Digest(document)
+canonical, err := superec.Canonicalize(data)
+data, err := superec.Marshal(document)
+diagram, err := superec.RenderDiagram(document, superec.DiagramOptions{})
+result, err := superec.RenderDiagramResult(document, superec.DiagramOptions{
+    Detail: superec.DiagramDetailStandard,
 })
-pack, err := super.RenderContext(document, super.ContextOptions{})
-contextResult, err := super.RenderContextResult(document, super.ContextOptions{
-    Format: super.ContextFormatJSON, BudgetBytes: super.DefaultContextBudgetBytes,
+pack, err := superec.RenderContext(document, superec.ContextOptions{})
+contextResult, err := superec.RenderContextResult(document, superec.ContextOptions{
+    Format: superec.ContextFormatJSON, BudgetBytes: superec.DefaultContextBudgetBytes,
 })
-report, err := super.Query(document, super.QueryOptions{
-    Kind: super.QueryBlastRadius, From: id, States: []string{"resolved", "observed"},
+report, err := superec.Query(document, superec.QueryOptions{
+    Kind: superec.QueryBlastRadius, From: id, States: []string{"resolved", "observed"},
 })
-diff, err := super.Diff(oldDocument, newDocument, super.DiffOptions{})
+diff, err := superec.Diff(oldDocument, newDocument, superec.DiffOptions{})
 ```
 
 Builders:
 
 ```go
-document, err := super.NewWorkspaceDocument(input, graph, options)
-graph, err := super.NewDependencyGraph(repository, dependencies)
-id := super.StableID(kind, ecosystem, name, version)
+document, err := superec.NewWorkspaceDocument(input, graph, options)
+graph, err := superec.NewDependencyGraph(repository, dependencies)
+id := superec.StableID(kind, ecosystem, name, version)
 ```
 
-Validation failures use `*super.ValidationError` with stable `code`, `path`, and
+Validation failures use `*superec.ValidationError` with stable `code`, `path`, and
 message fields for CLI, API, and AI consumers.
 
 Vocabulary helpers:
 
 ```go
-tokens := super.CoreVocabularyTokens(super.VocabularyRelationshipPredicates)
-ok := super.IsCoreVocabularyToken(super.VocabularyResourceKinds, kind)
-advisories, err := super.VocabularyAdvisories(document)
+tokens := superec.CoreVocabularyTokens(superec.VocabularyRelationshipPredicates)
+ok := superec.IsCoreVocabularyToken(superec.VocabularyResourceKinds, kind)
+advisories, err := superec.VocabularyAdvisories(document)
 ```
 
 ## DepVerify integration
@@ -433,13 +433,13 @@ advisories, err := super.VocabularyAdvisories(document)
 DepVerify adds:
 
 ```text
-depverify super export --output FILE [--workspace NAME_OR_ID] [--inventory]
-depverify super import --input FILE --root DIRECTORY [--name NAME]
-depverify super validate FILE [--json]
-depverify super inspect FILE [--json]
-depverify super diagram [--output FILE|-] [--exclude-findings] FILE|-
+depverify superec export --output FILE [--workspace NAME_OR_ID] [--inventory]
+depverify superec import --input FILE --root DIRECTORY [--name NAME]
+depverify superec validate FILE [--json]
+depverify superec inspect FILE [--json]
+depverify superec diagram [--output FILE|-] [--exclude-findings] FILE|-
 ```
 
 Its HTTP API exports and imports workspaces and exposes validation. Product
-integration must consume the SDK; it may not redefine SUPER semantics. See
+integration must consume the SDK; it may not redefine SUPEREC semantics. See
 `docs/http-api.md` for the complete loopback HTTP contract.

@@ -19,9 +19,9 @@ function fixture(...segments: string[]): string {
 // the TypeScript digest, byte for byte.
 test("parses and verifies every shipped valid document", () => {
   const documents = [
-    ["conformance", "valid", "minimal-workspace.super"],
-    ["examples", "payments.workspace.super"],
-    ["examples", "real-projects", "hermes-agent", "hermes-agent.super"],
+    ["conformance", "valid", "minimal-workspace.superec"],
+    ["examples", "payments.workspace.superec"],
+    ["examples", "real-projects", "hermes-agent", "hermes-agent.superec"],
   ] as const;
   for (const segments of documents) {
     const document = parse(fixture(...segments));
@@ -30,7 +30,7 @@ test("parses and verifies every shipped valid document", () => {
     assert.equal(summary.valid, true);
     assert.equal(summary.specVersion, "0.1.0");
   }
-  const hermes = parse(fixture("examples", "real-projects", "hermes-agent", "hermes-agent.super"));
+  const hermes = parse(fixture("examples", "real-projects", "hermes-agent", "hermes-agent.superec"));
   assert.equal(inspect(hermes).resources, 46);
   assert.equal(inspect(hermes).relationships, 85);
   assert.equal(inspect(hermes).findings, 2);
@@ -38,7 +38,7 @@ test("parses and verifies every shipped valid document", () => {
 
 test("rejects the tampered conformance document", () => {
   assert.throws(
-    () => parse(fixture("conformance", "invalid", "tampered-integrity.super")),
+    () => parse(fixture("conformance", "invalid", "tampered-integrity.superec")),
     (error: unknown) => {
       assert.ok(error instanceof ValidationError);
       assert.equal(error.code, "integrity");
@@ -48,16 +48,16 @@ test("rejects the tampered conformance document", () => {
 });
 
 test("rejects corruption, encoding, size, duplicate, and trailing data", () => {
-  const valid = fixture("conformance", "valid", "minimal-workspace.super");
+  const valid = fixture("conformance", "valid", "minimal-workspace.superec");
   const tampered = valid.replace("Payments", "Changed!");
   const cases: Array<[string, string | Uint8Array, string]> = [
     ["empty", "", "json"],
     ["utf8", new Uint8Array([0xff, 0xfe]), "encoding"],
     ["oversize", "x".repeat(8 * 1024 * 1024 + 1), "size"],
-    ["duplicate", '{"format":"SUPER","format":"SUPER"}', "json"],
+    ["duplicate", '{"format":"SUPEREC","format":"SUPEREC"}', "json"],
     ["trailing", valid + " {}", "json"],
     ["tampered", tampered, "integrity"],
-    ["unknown member", valid.replace('"format": "SUPER"', '"format": "SUPER", "unknown": true'), "json"],
+    ["unknown member", valid.replace('"format": "SUPEREC"', '"format": "SUPEREC", "unknown": true'), "json"],
     ["not json", "nope", "json"],
     ["not object", "[1,2]", "json"],
   ];
@@ -75,7 +75,7 @@ test("rejects corruption, encoding, size, duplicate, and trailing data", () => {
 });
 
 test("accepts bytes and rejects null input", () => {
-  const valid = fixture("conformance", "valid", "minimal-workspace.super");
+  const valid = fixture("conformance", "valid", "minimal-workspace.superec");
   const document = parse(new TextEncoder().encode(valid));
   assert.equal(document.workspace.name, "Payments architecture");
   assert.throws(() => parse(new Uint8Array(0)), /document is empty/);

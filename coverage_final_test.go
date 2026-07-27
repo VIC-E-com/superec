@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -72,7 +72,7 @@ func TestReadFileOpenFailureAfterSuccessfulInspection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := t.TempDir() + string(os.PathSeparator) + "valid.super"
+	path := t.TempDir() + string(os.PathSeparator) + "valid.superec"
 	if err := os.WriteFile(path, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -82,7 +82,7 @@ func TestReadFileOpenFailureAfterSuccessfulInspection(t *testing.T) {
 	}
 	openError := errors.New("open failed")
 	_, err = readFileWith(
-		"ignored.super",
+		"ignored.superec",
 		func(string) (os.FileInfo, error) { return info, nil },
 		func(string) (io.ReadCloser, error) { return nil, openError },
 	)

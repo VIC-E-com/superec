@@ -9,7 +9,7 @@ for fake_os in Linux Darwin MINGW64_NT-10.0-20348 MSYS_NT-10.0-19045 CYGWIN_NT-1
     mingw*|msys*|cygwin*) os=windows ;;
     *) echo "FAIL unsupported OS: $os"; exit 1 ;;
   esac
-  asset="super-0.1.0-${os}-amd64"
+  asset="superec-0.1.0-${os}-amd64"
   if [ "$os" = windows ]; then
     asset="$asset.exe"
   fi

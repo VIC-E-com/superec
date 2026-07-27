@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 func TestParseGoModFullSyntax(t *testing.T) {
@@ -86,7 +86,7 @@ func TestParseGoModErrors(t *testing.T) {
 func exportOptions() Options {
 	return Options{
 		CreatedAt: time.Date(2026, 7, 26, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "export tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "export tests", Version: "0.1.0"},
 	}
 }
 
@@ -118,33 +118,33 @@ require (
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := super.Validate(document); err != nil {
+	if err := superec.Validate(document); err != nil {
 		t.Fatal(err)
 	}
-	summary := super.Inspect(document)
+	summary := superec.Inspect(document)
 	if summary.Resources != 4 || summary.Relationships != 3 || summary.Findings != 0 {
 		t.Fatalf("summary = %#v", summary)
 	}
-	byID := map[string]super.Resource{}
+	byID := map[string]superec.Resource{}
 	for _, resource := range document.Resources {
 		byID[resource.ID] = resource
 	}
-	toolchain := byID[super.StableID("toolchain", "golang", "go", "1.25")]
+	toolchain := byID[superec.StableID("toolchain", "golang", "go", "1.25")]
 	if toolchain.Kind != "toolchain" || toolchain.Version != "1.25" || toolchain.Ecosystem != "golang" {
 		t.Fatalf("toolchain = %#v", toolchain)
 	}
-	indirect := byID[super.StableID("package", "golang", "golang.org/x/text", "v0.31.0")]
+	indirect := byID[superec.StableID("package", "golang", "golang.org/x/text", "v0.31.0")]
 	if indirect.Ecosystem != "golang" || indirect.Identifiers[0].Value != "pkg:golang/golang.org/x/text@v0.31.0" {
 		t.Fatalf("indirect package = %#v", indirect)
 	}
-	edges := map[string]super.Relationship{}
+	edges := map[string]superec.Relationship{}
 	for _, relationship := range document.Relationships {
 		edges[relationship.To] = relationship
 	}
-	if edges[super.StableID("package", "golang", "golang.org/x/text", "v0.31.0")].State != "inherited" {
+	if edges[superec.StableID("package", "golang", "golang.org/x/text", "v0.31.0")].State != "inherited" {
 		t.Fatalf("indirect edge = %#v", edges)
 	}
-	direct := edges[super.StableID("package", "golang", "github.com/fsnotify/fsnotify", "v1.9.0")]
+	direct := edges[superec.StableID("package", "golang", "github.com/fsnotify/fsnotify", "v1.9.0")]
 	if direct.State != "resolved" || direct.Attributes["indirect"] != "false" ||
 		direct.Attributes["pinned-version"] != "v1.9.0" || len(direct.Evidence) != 2 ||
 		direct.Evidence[1].Kind != "lockfile" {
@@ -169,7 +169,7 @@ func TestExportWithoutGoSumAndWithReplace(t *testing.T) {
 	document, err := Export(dir, Options{
 		Name:      "Custom",
 		CreatedAt: time.Date(2026, 7, 26, 12, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "export tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "export tests", Version: "0.1.0"},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -186,7 +186,7 @@ func TestExportWithoutGoSumAndWithReplace(t *testing.T) {
 			t.Fatalf("evidence without go.sum = %#v", relationship.Evidence)
 		}
 	}
-	advisories, err := super.VocabularyAdvisories(document)
+	advisories, err := superec.VocabularyAdvisories(document)
 	if err != nil {
 		t.Fatal(err)
 	}

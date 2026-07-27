@@ -1,4 +1,4 @@
-# Hermes Agent SUPER example
+# Hermes Agent SUPEREC example
 
 Source: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)  
 Pinned commit:
@@ -6,7 +6,7 @@ Pinned commit:
 Captured: 2026-07-25  
 Upstream license: MIT
 
-This checked-in `.super` file demonstrates a serious multi-ecosystem project:
+This checked-in `.superec` file demonstrates a serious multi-ecosystem project:
 
 - Python `pyproject.toml` with `uv.lock`;
 - npm workspaces with `package-lock.json`;

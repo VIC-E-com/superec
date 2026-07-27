@@ -1,5 +1,5 @@
 // Package backstage exports a Backstage Software Catalog entities dump into a
-// SUPER system-map document. It is deliberately static and offline: the
+// SUPEREC system-map document. It is deliberately static and offline: the
 // exporter reads one JSON file (the response of the catalog's entities API or
 // a hand-assembled array), never contacts a Backstage instance, maps catalog
 // claims onto declared-state graph edges, and records a coverage finding for
@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxEntitiesBytes bounds the entities input like documents are bounded.
-const maxEntitiesBytes = super.MaxDocumentBytes
+const maxEntitiesBytes = superec.MaxDocumentBytes
 
 // maxListedRefs bounds ref lists inside the coverage finding.
 const maxListedRefs = 32
@@ -34,7 +34,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // entity is the tolerated subset of a Backstage entity. Spec stays untyped
@@ -56,7 +56,7 @@ type entity struct {
 	} `json:"relations"`
 }
 
-// forwardRelations maps Backstage relation types to SUPER predicates.
+// forwardRelations maps Backstage relation types to SUPEREC predicates.
 // reversed edges run target→entity (the owner owns, the parent contains).
 // Inverse relation types are dropped silently-but-deliberately: their forward
 // counterparts produce the same edge, so counting them would double-report.
@@ -98,7 +98,7 @@ var specRelationSources = []struct {
 }
 
 // ExportFile reads an entities JSON file and builds a validated document.
-func ExportFile(path string, options Options) (*super.Document, error) {
+func ExportFile(path string, options Options) (*superec.Document, error) {
 	info, err := os.Stat(path)
 	if err != nil {
 		return nil, fmt.Errorf("backstage export: %w", err)
@@ -113,10 +113,10 @@ func ExportFile(path string, options Options) (*super.Document, error) {
 	return Export(data, options)
 }
 
-// Export builds a validated SUPER document from entities JSON: either a bare
+// Export builds a validated SUPEREC document from entities JSON: either a bare
 // array of entities or an object with an "items" array (the shape returned by
 // the catalog's by-query endpoint).
-func Export(data []byte, options Options) (*super.Document, error) {
+func Export(data []byte, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("backstage export: creation time is required")
 	}
@@ -146,9 +146,9 @@ func Export(data []byte, options Options) (*super.Document, error) {
 	if rootName == "" {
 		rootName = "backstage-catalog"
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: rootName,
-	}, graph, super.BuildOptions{
+	}, graph, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -178,16 +178,16 @@ func parseEntities(data []byte) ([]entity, error) {
 	if err := json.Unmarshal(raw, &entities); err != nil {
 		return nil, fmt.Errorf("backstage export: entities input is invalid JSON: %w", err)
 	}
-	if len(entities) > super.MaxResources {
-		return nil, fmt.Errorf("backstage export: entity count exceeds %d", super.MaxResources)
+	if len(entities) > superec.MaxResources {
+		return nil, fmt.Errorf("backstage export: entity count exceeds %d", superec.MaxResources)
 	}
 	return entities, nil
 }
 
 // importer accumulates mapped resources, edges, and coverage accounting.
 type importer struct {
-	resources map[string]super.Resource // canonical ref -> resource
-	edges     map[string]super.Relationship
+	resources map[string]superec.Resource // canonical ref -> resource
+	edges     map[string]superec.Relationship
 	entityRef map[string]bool // refs that came from real entities, not stubs
 	skipped   map[string]int  // backstage kind -> count
 	unknown   map[string]int  // relation type -> count
@@ -198,8 +198,8 @@ type importer struct {
 
 func newImporter() *importer {
 	return &importer{
-		resources: map[string]super.Resource{},
-		edges:     map[string]super.Relationship{},
+		resources: map[string]superec.Resource{},
+		edges:     map[string]superec.Relationship{},
 		entityRef: map[string]bool{},
 		skipped:   map[string]int{},
 		unknown:   map[string]int{},
@@ -244,9 +244,9 @@ func (state *importer) addEntity(item entity) {
 		attributes["description"] = description
 	}
 	state.entityRef[ref] = true
-	state.resources[ref] = super.Resource{
-		ID: super.StableID(mapped, "backstage", ref, ""), Kind: mapped, Name: displayName,
-		Identifiers: []super.Identifier{{Type: "backstage", Value: ref}},
+	state.resources[ref] = superec.Resource{
+		ID: superec.StableID(mapped, "backstage", ref, ""), Kind: mapped, Name: displayName,
+		Identifiers: []superec.Identifier{{Type: "backstage", Value: ref}},
 		Attributes:  attributes,
 	}
 }
@@ -303,11 +303,11 @@ func (state *importer) addEdge(ref, relationType, target string) {
 	if _, exists := state.edges[key]; exists {
 		return
 	}
-	state.edges[key] = super.Relationship{
+	state.edges[key] = superec.Relationship{
 		From: state.resources[from].ID, To: state.resources[to].ID,
 		Type: mapping.predicate, State: "declared",
 		Attributes: map[string]string{"backstage.io:relation": relationType},
-		Evidence:   []super.Evidence{},
+		Evidence:   []superec.Evidence{},
 	}
 }
 
@@ -325,9 +325,9 @@ func (state *importer) ensureStub(ref string) {
 	}
 	name := ref[strings.LastIndex(ref, "/")+1:]
 	state.stubs++
-	state.resources[ref] = super.Resource{
-		ID: super.StableID(mapped, "backstage", ref, ""), Kind: mapped, Name: name,
-		Identifiers: []super.Identifier{{Type: "backstage", Value: ref}},
+	state.resources[ref] = superec.Resource{
+		ID: superec.StableID(mapped, "backstage", ref, ""), Kind: mapped, Name: name,
+		Identifiers: []superec.Identifier{{Type: "backstage", Value: ref}},
 		Attributes: map[string]string{
 			"backstage.io:kind":       kind,
 			"backstage.io:unresolved": "true",
@@ -335,13 +335,13 @@ func (state *importer) ensureStub(ref string) {
 	}
 }
 
-func (state *importer) graph() super.Graph {
+func (state *importer) graph() superec.Graph {
 	refs := make([]string, 0, len(state.resources))
 	for ref := range state.resources {
 		refs = append(refs, ref)
 	}
 	sort.Strings(refs)
-	resources := make([]super.Resource, 0, len(refs))
+	resources := make([]superec.Resource, 0, len(refs))
 	for _, ref := range refs {
 		resources = append(resources, state.resources[ref])
 	}
@@ -350,16 +350,16 @@ func (state *importer) graph() super.Graph {
 		keys = append(keys, key)
 	}
 	sort.Strings(keys)
-	relationships := make([]super.Relationship, 0, len(keys))
+	relationships := make([]superec.Relationship, 0, len(keys))
 	for _, key := range keys {
 		relationships = append(relationships, state.edges[key])
 	}
-	return super.Graph{Resources: resources, Relationships: relationships, Findings: state.coverageFindings()}
+	return superec.Graph{Resources: resources, Relationships: relationships, Findings: state.coverageFindings()}
 }
 
 // coverageFindings reports everything the import did not represent, so
 // nothing about the catalog disappears silently.
-func (state *importer) coverageFindings() []super.Finding {
+func (state *importer) coverageFindings() []superec.Finding {
 	attributes := map[string]string{}
 	if len(state.skipped) > 0 {
 		attributes["skipped-kinds"] = countList(state.skipped)
@@ -382,9 +382,9 @@ func (state *importer) coverageFindings() []super.Finding {
 		attributes["invalid-ref-samples"] = strings.Join(listed, ",")
 	}
 	if len(attributes) == 0 {
-		return []super.Finding{}
+		return []superec.Finding{}
 	}
-	return []super.Finding{{
+	return []superec.Finding{{
 		ID: "finding:backstage:import-coverage", Category: "unsupported-format",
 		Severity: "info", Status: "open", Confidence: "high",
 		Title: "Backstage catalog content not fully represented in this export",
@@ -392,7 +392,7 @@ func (state *importer) coverageFindings() []super.Finding {
 			"skipped kinds, unknown relation types, unresolved references, duplicates, " +
 			"and malformed references are counted here instead of disappearing.",
 		Subjects:    []string{},
-		Evidence:    []super.Evidence{},
+		Evidence:    []superec.Evidence{},
 		Attributes:  attributes,
 		Remediation: "Review the counted omissions; extend the mapping profile or repair catalog data as needed.",
 	}}
@@ -411,7 +411,7 @@ func countList(counts map[string]int) string {
 	return strings.Join(parts, ",")
 }
 
-// mapKind maps a Backstage kind (and optional spec.type) onto a SUPER
+// mapKind maps a Backstage kind (and optional spec.type) onto a SUPEREC
 // resource kind token. Empty means the kind is not represented.
 func mapKind(kind, specType string) string {
 	switch kind {

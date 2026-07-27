@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 func testOptions() Options {
 	return Options{
 		CreatedAt: time.Date(2026, 7, 27, 14, 0, 0, 0, time.UTC),
-		Generator: super.Generator{Name: "backstage tests", Version: "0.1.0"},
+		Generator: superec.Generator{Name: "backstage tests", Version: "0.1.0"},
 	}
 }
 
@@ -65,7 +65,7 @@ const catalogFixture = `[
   }
 ]`
 
-func exportFixture(t *testing.T) *super.Document {
+func exportFixture(t *testing.T) *superec.Document {
 	t.Helper()
 	document, err := Export([]byte(catalogFixture), testOptions())
 	if err != nil {
@@ -74,7 +74,7 @@ func exportFixture(t *testing.T) *super.Document {
 	return document
 }
 
-func resourceByRef(t *testing.T, document *super.Document, ref string) super.Resource {
+func resourceByRef(t *testing.T, document *superec.Document, ref string) superec.Resource {
 	t.Helper()
 	for _, resource := range document.Resources {
 		for _, identifier := range resource.Identifiers {
@@ -84,10 +84,10 @@ func resourceByRef(t *testing.T, document *super.Document, ref string) super.Res
 		}
 	}
 	t.Fatalf("no resource with backstage ref %q", ref)
-	return super.Resource{}
+	return superec.Resource{}
 }
 
-func hasEdge(document *super.Document, from, to, predicate string) bool {
+func hasEdge(document *superec.Document, from, to, predicate string) bool {
 	for _, relationship := range document.Relationships {
 		if relationship.From == from && relationship.To == to && relationship.Type == predicate {
 			return true
@@ -190,11 +190,11 @@ func TestExportMapsKindsRelationsAndCoverage(t *testing.T) {
 }
 
 func TestExportIsDeterministicAndAcceptsItemsWrapper(t *testing.T) {
-	first, err := super.Marshal(exportFixture(t))
+	first, err := superec.Marshal(exportFixture(t))
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := super.Marshal(exportFixture(t))
+	second, err := superec.Marshal(exportFixture(t))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -218,7 +218,7 @@ func TestExportFailsClosed(t *testing.T) {
 		t.Fatal("zero creation time accepted")
 	}
 	anonymous := testOptions()
-	anonymous.Generator = super.Generator{}
+	anonymous.Generator = superec.Generator{}
 	if _, err := Export(valid, anonymous); err == nil {
 		t.Fatal("anonymous generator accepted")
 	}
@@ -235,7 +235,7 @@ func TestExportFailsClosed(t *testing.T) {
 	}
 	var flood strings.Builder
 	flood.WriteByte('[')
-	for index := 0; index <= super.MaxResources; index++ {
+	for index := 0; index <= superec.MaxResources; index++ {
 		if index > 0 {
 			flood.WriteByte(',')
 		}

@@ -26,7 +26,7 @@ try {
     $profile = Join-Path $coverageDirectory 'sdk.coverprofile'
     go test -count=1 -covermode=atomic "-coverprofile=$profile" .
     if ($LASTEXITCODE -ne 0) { throw 'SDK tests failed.' }
-    go test -count=1 ./cmd/super ./conformance
+    go test -count=1 ./cmd/superec ./conformance
     if ($LASTEXITCODE -ne 0) { throw 'CLI or conformance tests failed.' }
 
     $coverageLine = go tool cover "-func=$profile" | Select-Object -Last 1
@@ -37,7 +37,7 @@ try {
     if ($coverage -lt $MinimumCoverage) {
         throw "SDK coverage $coverage% is below required $MinimumCoverage%."
     }
-    Write-Host "SUPER verification passed. SDK coverage: $coverage%"
+    Write-Host "SUPEREC verification passed. SDK coverage: $coverage%"
 }
 finally {
     Pop-Location

@@ -1,4 +1,4 @@
-# Submitting SUPER issues
+# Submitting SUPEREC issues
 
 Issues are public project records. A clear issue helps contributors reproduce a
 problem, compare alternatives, and make a fair decision without exposing private
@@ -7,12 +7,12 @@ information.
 ## Before submitting
 
 1. Search open and closed issues for the same behavior or proposal.
-2. Confirm the request concerns SUPER rather than a private product integration.
+2. Confirm the request concerns SUPEREC rather than a private product integration.
 3. Reduce examples to the smallest synthetic input that demonstrates the need.
 4. Remove credentials, customer data, private repository content, personal
    paths, internal hostnames, and access tokens.
 5. Choose the correct form at
-   [New issue](https://github.com/VIC-E-com/super/issues/new/choose).
+   [New issue](https://github.com/VIC-E-com/superec/issues/new/choose).
 
 Do not open a public issue for a suspected vulnerability. Use the private email
 channel documented in [SECURITY.md](SECURITY.md).
@@ -26,7 +26,7 @@ different across supported platforms.
 
 Include:
 
-- SUPER SDK, CLI, and specification version or commit;
+- SUPEREC SDK, CLI, and specification version or commit;
 - operating system, architecture, Go version, and invocation method;
 - exact reproduction steps;
 - minimal synthetic input;

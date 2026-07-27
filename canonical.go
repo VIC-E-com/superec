@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -188,7 +188,7 @@ func marshalWith(document *Document, encode func(Document) ([]byte, error)) ([]b
 	}
 	output, err := encode(copyDocument)
 	if err != nil {
-		return nil, validationError(CodeJSON, "", "serialize SUPER document", err)
+		return nil, validationError(CodeJSON, "", "serialize SUPEREC document", err)
 	}
 	return output, nil
 }

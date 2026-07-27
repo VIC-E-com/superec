@@ -1,4 +1,4 @@
-// Package golang exports a Go module's go.mod into a SUPER system-map
+// Package golang exports a Go module's go.mod into a SUPEREC system-map
 // document. It is deliberately minimal and static: the exporter reads
 // go.mod (never executes Go tooling), treats every requirement version as
 // MVS-resolved, cites go.mod/go.sum as evidence, and records a coverage
@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxGoModBytes bounds a go.mod input; real files are kilobytes.
@@ -47,7 +47,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // ParseGoMod parses go.mod content with line-accurate errors. Unknown
@@ -200,9 +200,9 @@ func isModuleVersion(version string) bool {
 }
 
 // Export reads dir/go.mod (and dir/go.sum when present as lock evidence) and
-// builds a validated SUPER document. It never executes Go tooling and never
+// builds a validated SUPEREC document. It never executes Go tooling and never
 // follows module content beyond the two files.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("golang export: creation time is required")
 	}
@@ -226,38 +226,38 @@ func Export(dir string, options Options) (*super.Document, error) {
 		return nil, err
 	}
 
-	repositoryID := super.StableID("repository", "", module.Path, "")
-	resources := []super.Resource{{
+	repositoryID := superec.StableID("repository", "", module.Path, "")
+	resources := []superec.Resource{{
 		ID: repositoryID, Kind: "repository", Name: module.Path,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"module": module.Path},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"module": module.Path},
 	}}
 	toolchainVersion := module.GoVersion
 	if module.Toolchain != "" {
 		toolchainVersion = module.Toolchain
 	}
-	toolchainID := super.StableID("toolchain", "golang", "go", toolchainVersion)
-	resources = append(resources, super.Resource{
+	toolchainID := superec.StableID("toolchain", "golang", "go", toolchainVersion)
+	resources = append(resources, superec.Resource{
 		ID: toolchainID, Kind: "toolchain", Name: "go", Version: toolchainVersion,
-		Ecosystem: "golang", Identifiers: []super.Identifier{}, Attributes: map[string]string{},
+		Ecosystem: "golang", Identifiers: []superec.Identifier{}, Attributes: map[string]string{},
 	})
-	evidence := []super.Evidence{{Source: "go.mod", Confidence: "high", Kind: "source-manifest"}}
+	evidence := []superec.Evidence{{Source: "go.mod", Confidence: "high", Kind: "source-manifest"}}
 	if _, err := os.Stat(filepath.Join(dir, "go.sum")); err == nil {
-		evidence = append(evidence, super.Evidence{Source: "go.sum", Confidence: "high", Kind: "lockfile"})
+		evidence = append(evidence, superec.Evidence{Source: "go.sum", Confidence: "high", Kind: "lockfile"})
 	} else if !errors.Is(err, os.ErrNotExist) {
 		return nil, fmt.Errorf("golang export: inspect go.sum: %w", err)
 	}
-	relationships := []super.Relationship{{
+	relationships := []superec.Relationship{{
 		From: repositoryID, To: toolchainID, Type: "depends-on", State: "declared",
 		Scope:      "language",
 		Attributes: map[string]string{"constraint": module.GoVersion},
 		Evidence:   evidence,
 	}}
 	for _, requirement := range module.Requires {
-		packageID := super.StableID("package", "golang", requirement.Path, requirement.Version)
-		resources = append(resources, super.Resource{
+		packageID := superec.StableID("package", "golang", requirement.Path, requirement.Version)
+		resources = append(resources, superec.Resource{
 			ID: packageID, Kind: "package", Name: requirement.Path, Version: requirement.Version,
 			Ecosystem: "golang",
-			Identifiers: []super.Identifier{{
+			Identifiers: []superec.Identifier{{
 				Type: "purl", Value: "pkg:golang/" + requirement.Path + "@" + requirement.Version,
 			}},
 			Attributes: map[string]string{},
@@ -266,7 +266,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		if requirement.Indirect {
 			state = "inherited"
 		}
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: repositoryID, To: packageID, Type: "depends-on", State: state,
 			Scope: "module",
 			Attributes: map[string]string{
@@ -279,7 +279,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		})
 	}
 
-	findings := []super.Finding{}
+	findings := []superec.Finding{}
 	if module.HasReplace || module.HasExclude || module.HasRetract {
 		directives := []string{}
 		if module.HasReplace {
@@ -291,7 +291,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 		if module.HasRetract {
 			directives = append(directives, "retract")
 		}
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:golang:unrepresented-directives", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "go.mod directives are not represented in this export",
@@ -312,11 +312,11 @@ func Export(dir string, options Options) (*super.Document, error) {
 	if rootName == "" {
 		rootName = module.Path[strings.LastIndex(module.Path, "/")+1:]
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: rootName,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources: resources, Relationships: relationships, Findings: findings,
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})

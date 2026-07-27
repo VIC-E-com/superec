@@ -1,7 +1,7 @@
-# Contributing to SUPER
+# Contributing to SUPEREC
 
 Thank you for helping make software architecture and dependency information
-more portable. SUPER welcomes contributions from individuals and organizations,
+more portable. SUPEREC welcomes contributions from individuals and organizations,
 including implementers of competing products. Review is based on published
 technical and community criteria, not employer, geography, project membership,
 commercial relationship, or use of VIC-E software.
@@ -20,21 +20,21 @@ registration form. To register your contribution identity and participate:
 3. Comment on an existing issue or open the appropriate issue form when the
    change affects behavior, compatibility, or project direction. Follow
    [ISSUES.md](ISSUES.md) for evidence and privacy requirements.
-4. Fork `VIC-E-com/super`, create a focused branch, and make the change.
+4. Fork `VIC-E-com/superec`, create a focused branch, and make the change.
 5. Certify every commit with `git commit --signoff` using your real contribution
    identity.
 6. Open a pull request and complete its checklist.
 
 Opening an issue or pull request records your GitHub participation. Once a pull
-request is accepted, you are a SUPER contributor and will appear in Git history.
+request is accepted, you are a SUPEREC contributor and will appear in Git history.
 No maintainer can privately grant or deny “contributor” status outside this
 published process.
 
 Start here:
 
 ```text
-https://github.com/VIC-E-com/super/issues/new/choose
-https://github.com/VIC-E-com/super/fork
+https://github.com/VIC-E-com/superec/issues/new/choose
+https://github.com/VIC-E-com/superec/fork
 ```
 
 ## Choose the right path
@@ -57,9 +57,9 @@ not a promise to merge; it prevents avoidable surprise.
 ### 1. Fork and branch
 
 ```sh
-git clone https://github.com/YOUR-ACCOUNT/super.git
-cd super
-git remote add upstream https://github.com/VIC-E-com/super.git
+git clone https://github.com/YOUR-ACCOUNT/superec.git
+cd superec
+git remote add upstream https://github.com/VIC-E-com/superec.git
 git switch -c feat/clear-purpose
 ```
 
@@ -133,7 +133,7 @@ git commit --signoff
 ```
 
 The sign-off certifies the [Developer Certificate of Origin](DCO). It is not a
-copyright assignment. SUPER uses the DCO instead of a contributor license
+copyright assignment. SUPEREC uses the DCO instead of a contributor license
 agreement.
 
 Cryptographic commit signing with `-S` is encouraged but is not required for an

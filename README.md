@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/assets/super-icon.svg" alt="SUPER — three connected software record layers forming an abstract letter S" width="96" />
+  <img src="docs/assets/superec-icon.svg" alt="SUPEREC — three connected software record layers forming an abstract letter S" width="96" />
 </p>
 
-# SUPER
+# SUPEREC
 
-SUPER (Software Unified Portable Ecosystem Record) is an open, graph-native
+SUPEREC (Software Unified Portable Ecosystem Record) is an open, graph-native
 system map for software architects, build platforms, security tools, and AI
 agents.
 
-It complements SPDX, CycloneDX, purl, SLSA, in-toto, SARIF, and OCI. SUPER does
+It complements SPDX, CycloneDX, purl, SLSA, in-toto, SARIF, and OCI. SUPEREC does
 not invent another package identity system. It connects architecture intent,
 dependency evidence, ownership, build units, artifacts, environments, findings,
 and decisions into one portable map.
@@ -16,20 +16,20 @@ and decisions into one portable map.
 > Project status: `0.1.0` draft. The compatibility contract is intentionally
 > pre-1.0 while conformance fixtures and real-world integrations mature.
 
-## Why SUPER
+## Why SUPEREC
 
 ```text
 source + manifests + central versions + lockfiles + policies
                               │
                               ▼
-                       system.super
+                       system.superec
                               │
           ┌───────────────────┼───────────────────┐
           ▼                   ▼                   ▼
        diagrams          issue analysis       build plan
 ```
 
-A conforming `.super` file is:
+A conforming `.superec` file is:
 
 - UTF-8 JSON with a published JSON Schema;
 - portable across operating systems and runtimes;
@@ -43,11 +43,11 @@ A conforming `.super` file is:
 
 ```text
 .
-├── cmd/super/             Reference CLI (11 commands)
+├── cmd/superec/             Reference CLI (11 commands)
 ├── conformance/           Manifest-driven valid and invalid fixtures
 ├── docs/                  Specification, drafts, and architecture guidance
-│   └── assets/            SUPER icon and documentation media
-├── examples/              Human-readable SUPER documents
+│   └── assets/            SUPEREC icon and documentation media
+├── examples/              Human-readable SUPEREC documents
 ├── actions/               Composite agent-manifest GitHub Action
 ├── internal/              MCP server, go.mod exporter, fixture generators
 ├── schemas/               Immutable versioned schemas and core vocabularies
@@ -62,44 +62,44 @@ A conforming `.super` file is:
 ## Go SDK
 
 ```go
-import "github.com/VIC-E-com/super"
+import "github.com/VIC-E-com/superec"
 
-document, err := super.Parse(data)
+document, err := superec.Parse(data)
 if err != nil {
     // Invalid JSON, unsupported capabilities, unsafe paths, or bad integrity.
 }
 
-summary := super.Inspect(document)
+summary := superec.Inspect(document)
 ```
 
 ## CLI
 
 ```text
-super validate system.super
-super inspect --json system.super
-super diagram --detail auto --output architecture.mmd system.super
-super diagram --detail overview --output architecture.mmd --report-json system.super
-super context --budget-bytes 65536 system.super
-super context --format json --focus super:service:payments --output pack.json --report-json system.super
-super query blast-radius --from super:package:openssl --states resolved,observed system.super
-super query node super:service:payments --json system.super
-super diff --json old.super new.super
-super export golang --root . --output system.super
-super export npm --root . --output system.super
-super export dotnet --root . --output system.super
-super export maven --root . --output system.super
-super export pypi --root . --output system.super
-super export cargo --root . --output system.super
-super export backstage --entities entities.json --output catalog.super
-super export okf --output bundle/ --report-json system.super
-super mcp --allow system.super
-super canonicalize --output canonical.json system.super
+superec validate system.superec
+superec inspect --json system.superec
+superec diagram --detail auto --output architecture.mmd system.superec
+superec diagram --detail overview --output architecture.mmd --report-json system.superec
+superec context --budget-bytes 65536 system.superec
+superec context --format json --focus superec:service:payments --output pack.json --report-json system.superec
+superec query blast-radius --from superec:package:openssl --states resolved,observed system.superec
+superec query node superec:service:payments --json system.superec
+superec diff --json old.superec new.superec
+superec export golang --root . --output system.superec
+superec export npm --root . --output system.superec
+superec export dotnet --root . --output system.superec
+superec export maven --root . --output system.superec
+superec export pypi --root . --output system.superec
+superec export cargo --root . --output system.superec
+superec export backstage --entities entities.json --output catalog.superec
+superec export okf --output bundle/ --report-json system.superec
+superec mcp --allow system.superec
+superec canonicalize --output canonical.json system.superec
 ```
 
 The DepVerify integration additionally provides workspace `export` and `import`
 commands. See [docs/cli-api.md](docs/cli-api.md).
 
-Diagram rendering is size-safe: every valid SUPER project can produce a bounded
+Diagram rendering is size-safe: every valid SUPEREC project can produce a bounded
 overview, future resource kinds remain visible as black boxes, and requested
 detail never silently degrades. Machine-readable reports tell agents and CI
 exactly what was produced. The compatible multi-page architecture-atlas model

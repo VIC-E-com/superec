@@ -62,12 +62,12 @@ try {
         foreach ($target in $targets) {
             $env:GOOS = $target.OS
             $env:GOARCH = $target.Arch
-            $filename = "super-$BuildVersion-$($target.OS)-$($target.Arch)$($target.Suffix)"
+            $filename = "superec-$BuildVersion-$($target.OS)-$($target.Arch)$($target.Suffix)"
             $destination = Join-Path $resolvedOutput $filename
             Write-Host "Building $filename"
             go build -trimpath -buildvcs=false `
                 -ldflags "-s -w -X main.version=$BuildVersion" `
-                -o $destination ./cmd/super
+                -o $destination ./cmd/superec
             if ($LASTEXITCODE -ne 0) {
                 throw "Go build failed for $($target.OS)/$($target.Arch)."
             }
@@ -87,7 +87,7 @@ try {
         }
     $checksumPath = Join-Path $resolvedOutput 'SHA256SUMS'
     [IO.File]::WriteAllLines($checksumPath, $checksums, [Text.UTF8Encoding]::new($false))
-    Write-Host "SUPER $BuildVersion artifacts: $resolvedOutput"
+    Write-Host "SUPEREC $BuildVersion artifacts: $resolvedOutput"
 }
 finally {
     Pop-Location

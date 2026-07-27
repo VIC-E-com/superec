@@ -12,7 +12,7 @@ $versionSource = Get-Content -LiteralPath (Join-Path $repositoryRoot 'version.go
 if ($versionSource -notmatch ('SpecVersion\s*=\s*"' + [Regex]::Escape($Version) + '"')) {
     throw "version.go does not declare SpecVersion $Version."
 }
-$schema = Join-Path $repositoryRoot "schemas\$Version\super.schema.json"
+$schema = Join-Path $repositoryRoot "schemas\$Version\superec.schema.json"
 if (-not (Test-Path -LiteralPath $schema -PathType Leaf)) {
     throw "Versioned schema is missing: $schema"
 }
@@ -21,8 +21,8 @@ if (-not (Test-Path -LiteralPath $specification -PathType Leaf)) {
     throw "Versioned specification is missing: $specification"
 }
 $specificationHead = Get-Content -LiteralPath $specification -TotalCount 1
-if ($specificationHead -cne "# SUPER Specification $Version") {
-    throw "Specification title '$specificationHead' does not declare SUPER Specification $Version."
+if ($specificationHead -cne "# SUPEREC Specification $Version") {
+    throw "Specification title '$specificationHead' does not declare SUPEREC Specification $Version."
 }
 $changelog = Get-Content -LiteralPath (Join-Path $repositoryRoot 'CHANGELOG.md') -Raw
 if ($changelog -notmatch [Regex]::Escape($Version)) {

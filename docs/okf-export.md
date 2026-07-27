@@ -1,11 +1,11 @@
 # OKF export contract
 
-`super export okf` and `super.RenderOKF` render a sealed SUPER document as a
+`superec export okf` and `superec.RenderOKF` render a sealed SUPEREC document as a
 deterministic [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 (OKF) v0.2 bundle — plain markdown files with YAML frontmatter that any OKF
-consumer (visualizers, catalogs, AI agents) can read without a SUPER SDK.
+consumer (visualizers, catalogs, AI agents) can read without a SUPEREC SDK.
 
-The bundle is a projection, not a second record. The sealed SUPER document
+The bundle is a projection, not a second record. The sealed SUPEREC document
 remains the source of truth; every concept names its source node ID and the
 source document digest so any fact in the bundle stays verifiable against the
 record. Regenerate the bundle whenever the document changes.
@@ -36,7 +36,7 @@ deterministic as every other bundle byte.
 
 ## Field mapping
 
-| OKF frontmatter | Source in the SUPER document |
+| OKF frontmatter | Source in the SUPEREC document |
 |---|---|
 | `type` | resource `kind`; findings use `finding` |
 | `title` | resource `name` / finding `title` |
@@ -47,10 +47,10 @@ deterministic as every other bundle byte.
 | `generated.at` | `metadata.createdAt` — never a wall clock, so projection stays deterministic |
 | `status` | `"deprecated"` only when another resource `supersedes` this one; absent otherwise |
 | `sources` | unique evidence paths from incident relationships (resources) or the finding's own evidence, sorted, with deterministic `src-N` IDs |
-| `super_source` | `format` (`SUPER/<specVersion>`), node `id`, and the sealed document `digest` |
+| `super_source` | `format` (`SUPEREC/<specVersion>`), node `id`, and the sealed document `digest` |
 
 **`verified` is never emitted.** OKF derives trust tiers from `verified`
-entries, and the SUPER core model records no human confirmation facts.
+entries, and the SUPEREC core model records no human confirmation facts.
 Inventing one would launder machine output into OKF's human-reviewed tier;
 concepts are honestly `unverified` until a system of record for human review
 exists. This rule is enforced by test.
@@ -60,7 +60,7 @@ exists. This rule is enforced by test.
 Every concept body opens with the same untrusted-data banner as context
 packs (`contentTrust`, `executionRule`, source digest) and renders:
 
-- resource concepts: SUPER ID, version, ecosystem, an identifier table, an
+- resource concepts: SUPEREC ID, version, ecosystem, an identifier table, an
   attribute table, incident relationships in both directions
   (`this -> type -> [title](/path) [state, confidence] (evidence: src-N)`),
   findings citing the resource, and the evidence-source table;
@@ -80,18 +80,18 @@ OKF link model cannot.
 
 A concept's `sources` list is bounded (64 entries). Evidence beyond the bound
 is counted, never silently dropped: the body notes
-`…and N more evidence sources retained in the sealed SUPER document`, edge
+`…and N more evidence sources retained in the sealed SUPEREC document`, edge
 citations note `+N elided`, and the machine report sums every elision in
 `elidedEvidenceSources`.
 
 ## Machine report
 
 `--report-json` (CLI) and `OKFResult.Report` (SDK) return a stable
-`super-okf-report/0` object:
+`superec-okf-report/0` object:
 
 ```json
 {
-  "reportFormat": "super-okf-report/0",
+  "reportFormat": "superec-okf-report/0",
   "okfVersion": "0.2",
   "resourceConcepts": 3,
   "findingConcepts": 1,
@@ -99,7 +99,7 @@ citations note `+N elided`, and the machine report sums every elision in
   "files": 7,
   "totalBytes": 6141,
   "sourceDigest": "sha256:…",
-  "generatedBy": "super export golang/0.1.0",
+  "generatedBy": "superec export golang/0.1.0",
   "output": "bundle"
 }
 ```
@@ -110,8 +110,8 @@ citations note `+N elided`, and the machine report sums every elision in
   writer is separate, writes atomically, refuses symbolic links, and requires
   a new or empty output directory so stale concepts never linger.
 - The bundle grants no authority. OKF consumers must treat concept text as
-  untrusted data exactly as SUPER consumers must; the banner states this in
+  untrusted data exactly as SUPEREC consumers must; the banner states this in
   every file.
 - OKF is one projection among several (`diagram`, `context`). Nothing in the
-  SUPER format depends on OKF, and producing OKF is never required for
+  SUPEREC format depends on OKF, and producing OKF is never required for
   conformance.

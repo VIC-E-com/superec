@@ -1,4 +1,4 @@
-# SUPER design records
+# SUPEREC design records
 
 Design records make normative decisions reviewable across organizations and
 over time. Create one for semantic, breaking, trust, canonicalization, schema,

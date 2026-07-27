@@ -1,6 +1,6 @@
 # API design principles
 
-The SUPER API is optimized for predictable use in enterprise automation,
+The SUPEREC API is optimized for predictable use in enterprise automation,
 interactive debugging, and generated code.
 
 ## One vocabulary
@@ -23,14 +23,14 @@ the domain name (`ID`, `CI`, `JSON`, `SDK`, `URL`).
 ## Small orthogonal operations
 
 ```go
-document, err := super.Parse(data)
-document, err := super.Read(reader)
-document, err := super.ReadFile(filename)
-err := super.Validate(document)
-summary := super.Inspect(document)
-data, err := super.Marshal(document)
-digest, err := super.Digest(document)
-diagram, err := super.RenderDiagram(document, options)
+document, err := superec.Parse(data)
+document, err := superec.Read(reader)
+document, err := superec.ReadFile(filename)
+err := superec.Validate(document)
+summary := superec.Inspect(document)
+data, err := superec.Marshal(document)
+digest, err := superec.Digest(document)
+diagram, err := superec.RenderDiagram(document, options)
 ```
 
 Parsing validates integrity and never performs I/O beyond the supplied bytes.

@@ -1,6 +1,6 @@
-# SUPER TypeScript SDK (scaffold)
+# SUPEREC TypeScript SDK (scaffold)
 
-TypeScript SDK for the SUPER system-map format. This is the battle-plan
+TypeScript SDK for the SUPEREC system-map format. This is the battle-plan
 scaffold: strict defensive parsing, full 0.1.0 validation, RFC 8785
 canonicalization, and integrity digest — proven byte-identical to the Go
 reference SDK by re-verifying every shipped document's digest. Projection
@@ -17,7 +17,7 @@ npm test        # builds with tsc, then runs the node:test suite
 ## Usage
 
 ```ts
-import { parse, validate, digest, inspect, canonicalize, ValidationError } from "super-sdk-typescript";
+import { parse, validate, digest, inspect, canonicalize, ValidationError } from "superec-sdk-typescript";
 
 const document = parse(bytesOrText);   // strict: size, UTF-8, duplicates, validation, digest
 const summary = inspect(document);

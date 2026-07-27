@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -9,18 +9,18 @@ import (
 	"sort"
 )
 
-// Derived index sidecar contract: embedding or search indexes over a SUPER
+// Derived index sidecar contract: embedding or search indexes over a SUPEREC
 // document live outside the document (model-dependent vectors would poison
-// canonicalization stability), pinned to it by digests. SUPER defines only
+// canonicalization stability), pinned to it by digests. SUPEREC defines only
 // the plan, manifest shape, and hashing; embedding models are out of scope.
 const (
 	// IndexManifestFormat is the stable manifest token external index
 	// builders declare in a sidecar manifest.json.
-	IndexManifestFormat = "super-index/0"
+	IndexManifestFormat = "superec-index/0"
 	// IndexPlanFormat is the stable machine token for a rendered plan.
-	IndexPlanFormat = "super-index-plan/0"
+	IndexPlanFormat = "superec-index-plan/0"
 	// IndexVerifyReportFormat is the stable machine token for verification.
-	IndexVerifyReportFormat = "super-index-verify-report/0"
+	IndexVerifyReportFormat = "superec-index-verify-report/0"
 
 	// MaxIndexManifestBytes bounds a sidecar manifest like documents are
 	// bounded, so verification never allocates from unbounded input.

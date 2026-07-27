@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"encoding/json"
@@ -9,34 +9,34 @@ import (
 func diffBaseGraph() Graph {
 	return Graph{
 		Resources: []Resource{
-			{ID: "super:service:a", Kind: "service", Name: "Service A", Version: "1.0.0", Ecosystem: "test",
+			{ID: "superec:service:a", Kind: "service", Name: "Service A", Version: "1.0.0", Ecosystem: "test",
 				Identifiers: []Identifier{{Type: "purl", Value: "pkg:test/a@1.0.0"}},
 				Attributes:  map[string]string{"team": "payments"},
 				Extensions:  Extensions{"com.example.meta/owner": json.RawMessage(`{"team":"payments"}`)}},
-			{ID: "super:service:b", Kind: "service", Name: "Service B"},
-			{ID: "super:service:c", Kind: "service", Name: "Service C"},
-			{ID: "super:database:db", Kind: "database", Name: "DB"},
+			{ID: "superec:service:b", Kind: "service", Name: "Service B"},
+			{ID: "superec:service:c", Kind: "service", Name: "Service C"},
+			{ID: "superec:database:db", Kind: "database", Name: "DB"},
 		},
 		Relationships: []Relationship{
-			{From: "super:service:a", To: "super:service:b", Type: "depends-on", State: "declared", Scope: "runtime",
+			{From: "superec:service:a", To: "superec:service:b", Type: "depends-on", State: "declared", Scope: "runtime",
 				Attributes: map[string]string{"constraint": "1.x"},
 				Evidence:   []Evidence{{Source: "go.mod", Confidence: "high", Kind: "source-manifest"}}},
-			{From: "super:service:b", To: "super:database:db", Type: "reads", State: "observed"},
-			{From: "super:service:c", To: "super:service:a", Type: "calls"},
-			{From: "super:service:a", To: "super:database:db", Type: "writes", State: "declared"},
-			{From: "super:service:a", To: "super:database:db", Type: "writes", State: "declared",
+			{From: "superec:service:b", To: "superec:database:db", Type: "reads", State: "observed"},
+			{From: "superec:service:c", To: "superec:service:a", Type: "calls"},
+			{From: "superec:service:a", To: "superec:database:db", Type: "writes", State: "declared"},
+			{From: "superec:service:a", To: "superec:database:db", Type: "writes", State: "declared",
 				Evidence: []Evidence{{Source: "b.log", Confidence: "low", Kind: "build-log"}}},
-			{From: "super:service:a", To: "super:database:db", Type: "deploys", State: "observed",
+			{From: "superec:service:a", To: "superec:database:db", Type: "deploys", State: "observed",
 				Attributes: map[string]string{"slot": "blue"}},
 		},
 		Findings: []Finding{
 			{ID: "finding:f1", Category: "missing-lock-coverage", Severity: "medium", Status: "open",
-				Confidence: "high", Title: "Unlocked", Subjects: []string{"super:service:a"},
+				Confidence: "high", Title: "Unlocked", Subjects: []string{"superec:service:a"},
 				Evidence:   []Evidence{{Source: "go.mod", Confidence: "high", Kind: "source-manifest"}},
 				Attributes: map[string]string{"note": "old"}, Remediation: "Lock it.",
 				Description: "desc", Extensions: Extensions{"com.example.meta/triage": json.RawMessage(`{"rank":1}`)}},
 			{ID: "finding:f2", Category: "reproducibility", Severity: "low", Status: "open",
-				Confidence: "low", Title: "Unpinned", Subjects: []string{"super:database:db"}},
+				Confidence: "low", Title: "Unpinned", Subjects: []string{"superec:database:db"}},
 		},
 	}
 }
@@ -53,7 +53,7 @@ func diffChangedGraph() Graph {
 	graph.Resources[0].Extensions = Extensions{"com.example.meta/owner": json.RawMessage(`{"team":"platform"}`)}
 	// Resource removed: svc-c. Resource added: svc-d.
 	graph.Resources = append(graph.Resources[:2], graph.Resources[3:]...)
-	graph.Resources = append(graph.Resources, Resource{ID: "super:service:d", Kind: "service", Name: "Service D"})
+	graph.Resources = append(graph.Resources, Resource{ID: "superec:service:d", Kind: "service", Name: "Service D"})
 	// Relationship changes: attributes on a->b; state-only move on b->db;
 	// state+body move on a->db writes (stays add+remove); duplicate trimmed;
 	// calls edge removed with its subject; new edge added.
@@ -62,10 +62,10 @@ func diffChangedGraph() Graph {
 	graph.Relationships = []Relationship{
 		graph.Relationships[0],
 		graph.Relationships[1],
-		{From: "super:service:a", To: "super:database:db", Type: "writes", State: "observed",
+		{From: "superec:service:a", To: "superec:database:db", Type: "writes", State: "observed",
 			Attributes: map[string]string{"note": "body-changed"}},
-		{From: "super:service:d", To: "super:service:a", Type: "calls", State: "desired"},
-		{From: "super:service:a", To: "super:database:db", Type: "deploys", State: "observed",
+		{From: "superec:service:d", To: "superec:service:a", Type: "calls", State: "desired"},
+		{From: "superec:service:a", To: "superec:database:db", Type: "deploys", State: "observed",
 			Attributes: map[string]string{"slot": "green"}},
 	}
 	// Finding changes: every comparable field on f1; f2 removed; f3 added.
@@ -75,14 +75,14 @@ func diffChangedGraph() Graph {
 	graph.Findings[0].Confidence = "medium"
 	graph.Findings[0].Title = "Locked now"
 	graph.Findings[0].Description = "desc2"
-	graph.Findings[0].Subjects = []string{"super:service:a", "super:database:db"}
+	graph.Findings[0].Subjects = []string{"superec:service:a", "superec:database:db"}
 	graph.Findings[0].Evidence = []Evidence{}
 	graph.Findings[0].Attributes = map[string]string{"note": "new"}
 	graph.Findings[0].Remediation = "Done."
 	graph.Findings[0].Extensions = Extensions{"com.example.meta/triage": json.RawMessage(`{"rank":2}`)}
 	graph.Findings = append(graph.Findings[:1], Finding{
 		ID: "finding:f3", Category: "graph-cycle", Severity: "info", Status: "open",
-		Confidence: "low", Title: "Cycle", Subjects: []string{"super:service:a"},
+		Confidence: "low", Title: "Cycle", Subjects: []string{"superec:service:a"},
 	})
 	return graph
 }
@@ -101,18 +101,18 @@ func TestDiffCoversEverySection(t *testing.T) {
 	}
 
 	// Resources: svc-d added; svc-c removed; svc-a changed on every field.
-	if len(report.Resources.Added) != 1 || report.Resources.Added[0].ID != "super:service:d" ||
+	if len(report.Resources.Added) != 1 || report.Resources.Added[0].ID != "superec:service:d" ||
 		report.Resources.Added[0].Kind != "service" || report.Resources.Added[0].UntrustedName != "Service D" {
 		t.Fatalf("added = %#v", report.Resources.Added)
 	}
-	if len(report.Resources.Removed) != 1 || report.Resources.Removed[0].ID != "super:service:c" {
+	if len(report.Resources.Removed) != 1 || report.Resources.Removed[0].ID != "superec:service:c" {
 		t.Fatalf("removed = %#v", report.Resources.Removed)
 	}
 	if len(report.Resources.Changed) != 1 {
 		t.Fatalf("changed = %#v", report.Resources.Changed)
 	}
 	change := report.Resources.Changed[0]
-	if change.ID != "super:service:a" || change.Kind != "build-unit" || change.UntrustedName != "Service A2" {
+	if change.ID != "superec:service:a" || change.Kind != "build-unit" || change.UntrustedName != "Service A2" {
 		t.Fatalf("change = %#v", change)
 	}
 	wantFields := []string{"kind", "name", "version", "ecosystem", "identifiers", "attributes", "extensions"}
@@ -139,7 +139,7 @@ func TestDiffCoversEverySection(t *testing.T) {
 		t.Fatalf("transitions = %#v", report.Relationships.StateTransitions)
 	}
 	transition := report.Relationships.StateTransitions[0]
-	if transition.From != "super:service:b" || transition.To != "super:database:db" ||
+	if transition.From != "superec:service:b" || transition.To != "superec:database:db" ||
 		transition.Type != "reads" || transition.OldState != "observed" || transition.NewState != "resolved" {
 		t.Fatalf("transition = %#v", transition)
 	}
@@ -279,18 +279,18 @@ func TestDiffErrors(t *testing.T) {
 
 func TestDiffDuplicateEdgePairing(t *testing.T) {
 	oldGraph := Graph{
-		Resources: []Resource{{ID: "super:service:a", Kind: "service", Name: "A"}, {ID: "super:service:b", Kind: "service", Name: "B"}},
+		Resources: []Resource{{ID: "superec:service:a", Kind: "service", Name: "A"}, {ID: "superec:service:b", Kind: "service", Name: "B"}},
 		Relationships: []Relationship{
-			{From: "super:service:a", To: "super:service:b", Type: "reads",
+			{From: "superec:service:a", To: "superec:service:b", Type: "reads",
 				Evidence: []Evidence{{Source: "a.log", Confidence: "high", Kind: "build-log"}}},
-			{From: "super:service:a", To: "super:service:b", Type: "reads",
+			{From: "superec:service:a", To: "superec:service:b", Type: "reads",
 				Evidence: []Evidence{{Source: "b.log", Confidence: "high", Kind: "build-log"}}},
 		},
 	}
 	newGraph := Graph{
 		Resources: oldGraph.Resources,
 		Relationships: []Relationship{
-			{From: "super:service:a", To: "super:service:b", Type: "reads",
+			{From: "superec:service:a", To: "superec:service:b", Type: "reads",
 				Evidence: []Evidence{{Source: "a.log", Confidence: "high", Kind: "build-log"}}},
 		},
 	}
@@ -306,41 +306,41 @@ func TestDiffDuplicateEdgePairing(t *testing.T) {
 
 func TestDiffStateTransitionSortAndMismatch(t *testing.T) {
 	resources := []Resource{
-		{ID: "super:service:a", Kind: "service", Name: "A"},
-		{ID: "super:service:b", Kind: "service", Name: "B"},
-		{ID: "super:service:c", Kind: "service", Name: "C"},
+		{ID: "superec:service:a", Kind: "service", Name: "A"},
+		{ID: "superec:service:b", Kind: "service", Name: "B"},
+		{ID: "superec:service:c", Kind: "service", Name: "C"},
 	}
 	oldGraph := Graph{Resources: resources, Relationships: []Relationship{
-		{From: "super:service:b", To: "super:service:c", Type: "reads", State: "declared"},
-		{From: "super:service:a", To: "super:service:c", Type: "reads", State: "declared"},
-		{From: "super:service:a", To: "super:service:b", Type: "reads", State: "declared"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "declared"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "desired", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "desired", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "observed", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "writes", State: "declared", Attributes: map[string]string{"x": "1"}},
-		{From: "super:service:b", To: "super:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "1"}},
-		{From: "super:service:a", To: "super:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "1"}},
-		{From: "super:service:a", To: "super:service:b", Type: "zips", State: "up", Attributes: map[string]string{"k": "1"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "up", Attributes: map[string]string{"k": "1"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "down", Attributes: map[string]string{"k": "1"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "even", Scope: "s", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:b", To: "superec:service:c", Type: "reads", State: "declared"},
+		{From: "superec:service:a", To: "superec:service:c", Type: "reads", State: "declared"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "reads", State: "declared"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "declared"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "desired", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "desired", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "observed", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "writes", State: "declared", Attributes: map[string]string{"x": "1"}},
+		{From: "superec:service:b", To: "superec:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:a", To: "superec:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "zips", State: "up", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "up", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "down", Attributes: map[string]string{"k": "1"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "even", Scope: "s", Attributes: map[string]string{"k": "1"}},
 	}}
 	newGraph := Graph{Resources: resources, Relationships: []Relationship{
-		{From: "super:service:b", To: "super:service:c", Type: "reads", State: "resolved"},
-		{From: "super:service:a", To: "super:service:c", Type: "reads", State: "resolved"},
-		{From: "super:service:a", To: "super:service:b", Type: "reads", State: "resolved"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "resolved"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "inferred", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "resolved", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "calls", State: "superseded", Scope: "runtime"},
-		{From: "super:service:a", To: "super:service:b", Type: "writes", State: "resolved", Attributes: map[string]string{"x": "2"}},
-		{From: "super:service:b", To: "super:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "2"}},
-		{From: "super:service:a", To: "super:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "2"}},
-		{From: "super:service:a", To: "super:service:b", Type: "zips", State: "up", Attributes: map[string]string{"k": "2"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "up", Attributes: map[string]string{"k": "2"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "down", Attributes: map[string]string{"k": "2"}},
-		{From: "super:service:a", To: "super:service:b", Type: "yanks", State: "even", Scope: "s", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:b", To: "superec:service:c", Type: "reads", State: "resolved"},
+		{From: "superec:service:a", To: "superec:service:c", Type: "reads", State: "resolved"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "reads", State: "resolved"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "resolved"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "inferred", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "resolved", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "calls", State: "superseded", Scope: "runtime"},
+		{From: "superec:service:a", To: "superec:service:b", Type: "writes", State: "resolved", Attributes: map[string]string{"x": "2"}},
+		{From: "superec:service:b", To: "superec:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:a", To: "superec:service:c", Type: "pings", State: "up", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "zips", State: "up", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "up", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "down", Attributes: map[string]string{"k": "2"}},
+		{From: "superec:service:a", To: "superec:service:b", Type: "yanks", State: "even", Scope: "s", Attributes: map[string]string{"k": "2"}},
 	}}
 	report, err := Diff(contextTestDocument(t, oldGraph), contextTestDocument(t, newGraph), DiffOptions{})
 	if err != nil {

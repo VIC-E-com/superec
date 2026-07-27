@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -113,7 +113,7 @@ func TestRenderDiagramSelfHealsOversizedGraphsToSummary(t *testing.T) {
 	}
 	for _, diagram := range [][]byte{first, second} {
 		output := string(diagram)
-		if !strings.Contains(output, "SUPER projection: overview") || !strings.Contains(output, fmt.Sprintf("%d resources", len(document.Resources))) {
+		if !strings.Contains(output, "SUPEREC projection: overview") || !strings.Contains(output, fmt.Sprintf("%d resources", len(document.Resources))) {
 			t.Fatalf("oversized graph did not self-heal to bounded summary:\n%s", output)
 		}
 		if len(diagram) > MaxDiagramBytes {
@@ -128,7 +128,7 @@ func TestRenderDiagramDetailValidationAndExplicitOverview(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(string(diagram), "SUPER projection: overview") {
+	if !strings.Contains(string(diagram), "SUPEREC projection: overview") {
 		t.Fatalf("explicit overview detail ignored:\n%s", diagram)
 	}
 	if _, err := RenderDiagram(document, DiagramOptions{Detail: "future-detail"}); err == nil {
@@ -148,7 +148,7 @@ func TestRenderDiagramBudgetAndOverviewFallbackBranches(t *testing.T) {
 		t.Fatal(err)
 	}
 	output := string(forced)
-	for _, expected := range []string{"SUPER projection: overview", "single-canvas output budget exceeded", "future / unsupported kinds", "other · 1 findings"} {
+	for _, expected := range []string{"SUPEREC projection: overview", "single-canvas output budget exceeded", "future / unsupported kinds", "other · 1 findings"} {
 		if !strings.Contains(output, expected) {
 			t.Fatalf("forced fallback missing %q:\n%s", expected, output)
 		}
@@ -227,7 +227,7 @@ func TestRenderDiagramResultReportsAgentSafeProjectionFacts(t *testing.T) {
 		t.Fatal(err)
 	}
 	report := result.Report
-	if len(result.Data) == 0 || report.ReportFormat != "super-diagram-report/0" || report.ProducedDetail != DiagramDetailOverview {
+	if len(result.Data) == 0 || report.ReportFormat != "superec-diagram-report/0" || report.ProducedDetail != DiagramDetailOverview {
 		t.Fatalf("unexpected diagram result: %+v", report)
 	}
 	if report.Resources != len(document.Resources) || report.Relationships != len(document.Relationships) || report.BlackBoxResources != 1 {

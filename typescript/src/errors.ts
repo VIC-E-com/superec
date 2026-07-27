@@ -21,7 +21,7 @@ export class ValidationError extends Error {
   readonly path: string;
 
   constructor(code: ErrorCode, path: string, message: string, options?: { cause?: unknown }) {
-    super(`super: ${code} violation at ${path || "$"}: ${message}`, options);
+    super(`superec: ${code} violation at ${path || "$"}: ${message}`, options);
     this.name = "ValidationError";
     this.code = code;
     this.path = path;

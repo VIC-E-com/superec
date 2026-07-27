@@ -1,4 +1,4 @@
-// Package maven exports a Maven project's pom.xml into a SUPER system-map
+// Package maven exports a Maven project's pom.xml into a SUPEREC system-map
 // document. It is deliberately static: the exporter reads one pom.xml (never
 // executing Maven), treats dependencyManagement as the central version
 // policy, resolves ${property} indirection through the pom's own properties
@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	super "github.com/VIC-E-com/super"
+	superec "github.com/VIC-E-com/superec"
 )
 
 // maxPomBytes bounds a pom.xml input; real files are kilobytes.
@@ -35,7 +35,7 @@ type Options struct {
 	// CreatedAt is the document creation time; required for determinism.
 	CreatedAt time.Time
 	// Generator identifies the exporter in document metadata.
-	Generator super.Generator
+	Generator superec.Generator
 }
 
 // pomXML is the tolerated subset of a pom.xml. encoding/xml performs no DTD
@@ -80,10 +80,10 @@ func (dependency pomDependency) key() string {
 	return strings.ToLower(strings.TrimSpace(dependency.GroupID) + ":" + strings.TrimSpace(dependency.ArtifactID))
 }
 
-// Export reads dir/pom.xml and builds a validated SUPER document. It never
+// Export reads dir/pom.xml and builds a validated SUPEREC document. It never
 // executes Maven and never follows parent or module references to other
 // files.
-func Export(dir string, options Options) (*super.Document, error) {
+func Export(dir string, options Options) (*superec.Document, error) {
 	if options.CreatedAt.IsZero() {
 		return nil, errors.New("maven export: creation time is required")
 	}
@@ -116,7 +116,7 @@ func Export(dir string, options Options) (*super.Document, error) {
 	return buildDocument(&pom, options)
 }
 
-func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
+func buildDocument(pom *pomXML, options Options) (*superec.Document, error) {
 	groupID := coalesce(pom.GroupID, pom.Parent.GroupID)
 	version := coalesce(pom.Version, pom.Parent.Version)
 	artifactID := strings.TrimSpace(pom.ArtifactID)
@@ -135,18 +135,18 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 	}
 
 	coordinates := groupID + ":" + artifactID
-	repositoryID := super.StableID("repository", "", coordinates, "")
-	repository := super.Resource{
+	repositoryID := superec.StableID("repository", "", coordinates, "")
+	repository := superec.Resource{
 		ID: repositoryID, Kind: "repository", Name: coordinates,
-		Identifiers: []super.Identifier{}, Attributes: map[string]string{"ecosystem": "maven"},
+		Identifiers: []superec.Identifier{}, Attributes: map[string]string{"ecosystem": "maven"},
 	}
 	if version != "" {
 		repository.Version = version
 	}
-	resources := []super.Resource{repository}
-	evidence := []super.Evidence{{Source: "pom.xml", Confidence: "high", Kind: "source-manifest"}}
-	centralEvidence := append(append([]super.Evidence(nil), evidence...),
-		super.Evidence{Source: "pom.xml", Confidence: "high", Kind: "central-version"})
+	resources := []superec.Resource{repository}
+	evidence := []superec.Evidence{{Source: "pom.xml", Confidence: "high", Kind: "source-manifest"}}
+	centralEvidence := append(append([]superec.Evidence(nil), evidence...),
+		superec.Evidence{Source: "pom.xml", Confidence: "high", Kind: "central-version"})
 
 	management := map[string]pomDependency{}
 	bomImports := 0
@@ -158,7 +158,7 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 		management[entry.key()] = entry
 	}
 
-	relationships := []super.Relationship{}
+	relationships := []superec.Relationship{}
 	seenPackages := map[string]bool{}
 	invalid := 0
 	exclusions := 0
@@ -209,12 +209,12 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 			pinned = constraint
 		}
 		packageID := addPackage(&resources, seenPackages, dependencyGroup, dependencyArtifact, pinned)
-		edgeEvidence := make([]super.Evidence, 0, len(dependencyEvidence))
+		edgeEvidence := make([]superec.Evidence, 0, len(dependencyEvidence))
 		for _, entry := range dependencyEvidence {
 			entry.Confidence = confidence
 			edgeEvidence = append(edgeEvidence, entry)
 		}
-		relationships = append(relationships, super.Relationship{
+		relationships = append(relationships, superec.Relationship{
 			From: repositoryID, To: packageID, Type: "depends-on", State: "declared",
 			Scope:      scope,
 			Attributes: attributes,
@@ -222,9 +222,9 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 		})
 	}
 
-	findings := []super.Finding{}
+	findings := []superec.Finding{}
 	if len(unresolved) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:maven:unresolved-versions", Category: "unresolved-version",
 			Severity: "medium", Status: "open", Confidence: "high",
 			Title: "Dependency versions could not be resolved statically",
@@ -260,7 +260,7 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 		features = append(features, fmt.Sprintf("invalid-coordinates:%d", invalid))
 	}
 	if len(features) > 0 {
-		findings = append(findings, super.Finding{
+		findings = append(findings, superec.Finding{
 			ID: "finding:maven:unrepresented-features", Category: "unsupported-format",
 			Severity: "info", Status: "open", Confidence: "high",
 			Title: "pom.xml features are not represented in this export",
@@ -282,11 +282,11 @@ func buildDocument(pom *pomXML, options Options) (*super.Document, error) {
 	if rootName == "" {
 		rootName = artifactID
 	}
-	return super.NewWorkspaceDocument(super.WorkspaceInput{
+	return superec.NewWorkspaceDocument(superec.WorkspaceInput{
 		Name: name, SuggestedRootName: rootName,
-	}, super.Graph{
+	}, superec.Graph{
 		Resources: resources, Relationships: relationships, Findings: findings,
-	}, super.BuildOptions{
+	}, superec.BuildOptions{
 		CreatedAt: options.CreatedAt,
 		Generator: options.Generator,
 	})
@@ -314,9 +314,9 @@ func resolveExpression(expression string, properties map[string]string) (constra
 	return expression, "low", false
 }
 
-func addPackage(resources *[]super.Resource, seen map[string]bool, groupID, artifactID, version string) string {
+func addPackage(resources *[]superec.Resource, seen map[string]bool, groupID, artifactID, version string) string {
 	name := groupID + ":" + artifactID
-	packageID := super.StableID("package", "maven", strings.ToLower(name), version)
+	packageID := superec.StableID("package", "maven", strings.ToLower(name), version)
 	key := strings.ToLower(name) + "@" + version
 	if !seen[key] {
 		seen[key] = true
@@ -324,9 +324,9 @@ func addPackage(resources *[]super.Resource, seen map[string]bool, groupID, arti
 		if version != "" {
 			purl += "@" + version
 		}
-		resource := super.Resource{
+		resource := superec.Resource{
 			ID: packageID, Kind: "package", Name: name, Ecosystem: "maven",
-			Identifiers: []super.Identifier{{Type: "purl", Value: purl}},
+			Identifiers: []superec.Identifier{{Type: "purl", Value: purl}},
 			Attributes:  map[string]string{},
 		}
 		if version != "" {

@@ -1,14 +1,14 @@
 # Example: Agent Manifest in a consumer repository.
 #
-# Two jobs, matching the SUPER adoption playbook:
+# Two jobs, matching the SUPEREC adoption playbook:
 # - "manifest" runs on every push and publishes the sealed per-commit map as
 #   an artifact (advisory, never blocks).
-# - "refresh" runs nightly and commits manifest.super back to the repo so PR
+# - "refresh" runs nightly and commits manifest.superec back to the repo so PR
 #   diffs have a base. PRs can then gate on the graph diff by setting
 #   fail-on-diff: "true".
 #
-# Pinning: super-version + super-sha256 pin the CLI exactly. When omitted,
-# super-sha256 falls back to the release's own SHA256SUMS manifest.
+# Pinning: superec-version + superec-sha256 pin the CLI exactly. When omitted,
+# superec-sha256 falls back to the release's own SHA256SUMS manifest.
 
 name: Agent manifest
 
@@ -29,19 +29,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Agent manifest
         id: manifest
-        uses: VIC-E-com/super/actions/agent-manifest@v0.1.0
+        uses: VIC-E-com/superec/actions/agent-manifest@v0.1.0
         with:
           cli-source: download
-          super-version: "0.1.0"
-          release-repository: VIC-E-com/super
-          super-sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+          superec-version: "0.1.0"
+          release-repository: VIC-E-com/superec
+          superec-sha256: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
           golang-root: .
-          base-file: manifest.super
+          base-file: manifest.superec
           fail-on-findings: "false"
           fail-on-diff: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: super-manifest-${{ github.sha }}
+          name: superec-manifest-${{ github.sha }}
           path: ${{ steps.manifest.outputs.report-file }}
 
   refresh:
@@ -53,21 +53,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Agent manifest
         id: manifest
-        uses: VIC-E-com/super/actions/agent-manifest@v0.1.0
+        uses: VIC-E-com/superec/actions/agent-manifest@v0.1.0
         with:
           cli-source: download
-          super-version: "0.1.0"
-          release-repository: VIC-E-com/super
+          superec-version: "0.1.0"
+          release-repository: VIC-E-com/superec
           golang-root: .
       - name: Commit refreshed manifest
         run: |
-          cp "${{ steps.manifest.outputs.report-file }}/system.super" manifest.super
-          if git diff --quiet manifest.super; then
+          cp "${{ steps.manifest.outputs.report-file }}/system.superec" manifest.superec
+          if git diff --quiet manifest.superec; then
             echo "manifest unchanged"
             exit 0
           fi
           git config user.name "agent-manifest-bot"
           git config user.email "agent-manifest@localhost"
-          git add manifest.super
-          git commit -m "chore: refresh SUPER agent manifest"
+          git add manifest.superec
+          git commit -m "chore: refresh SUPEREC agent manifest"
           git push

@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -129,7 +129,7 @@ func TestBuilderAndIOFailureBranches(t *testing.T) {
 		t.Fatal("oversize reader accepted")
 	}
 	dir := t.TempDir()
-	oversize := filepath.Join(dir, "oversize.super")
+	oversize := filepath.Join(dir, "oversize.superec")
 	file, err := os.Create(oversize)
 	if err != nil {
 		t.Fatal(err)

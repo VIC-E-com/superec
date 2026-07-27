@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"bytes"
@@ -40,7 +40,7 @@ func parseWithDigest(data []byte, digest func(*Document) (string, error)) (*Docu
 	decoder.DisallowUnknownFields()
 	var document Document
 	if err := decoder.Decode(&document); err != nil {
-		return nil, validationError(CodeJSON, "", "decode SUPER document", err)
+		return nil, validationError(CodeJSON, "", "decode SUPEREC document", err)
 	}
 	var extra any
 	if err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {

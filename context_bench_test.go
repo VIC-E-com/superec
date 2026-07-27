@@ -1,4 +1,4 @@
-package super
+package superec
 
 import (
 	"fmt"
@@ -8,17 +8,17 @@ import (
 
 func benchmarkContextDocument(b *testing.B, resources int) *Document {
 	b.Helper()
-	graph := Graph{Resources: []Resource{{ID: "super:repository:root", Kind: "repository", Name: "mono"}}}
+	graph := Graph{Resources: []Resource{{ID: "superec:repository:root", Kind: "repository", Name: "mono"}}}
 	for index := 0; index < resources; index++ {
-		id := fmt.Sprintf("super:package:%06d", index)
+		id := fmt.Sprintf("superec:package:%06d", index)
 		graph.Resources = append(graph.Resources, Resource{
 			ID: id, Kind: "package", Name: fmt.Sprintf("dependency-%06d", index),
 			Version: "1.0.0", Ecosystem: "nuget",
 		})
 		graph.Relationships = append(graph.Relationships,
-			Relationship{From: "super:repository:root", To: id, Type: "depends-on", State: "resolved",
+			Relationship{From: "superec:repository:root", To: id, Type: "depends-on", State: "resolved",
 				Scope: "runtime", Evidence: []Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}}},
-			Relationship{From: id, To: "super:repository:root", Type: "declared-by", State: "resolved",
+			Relationship{From: id, To: "superec:repository:root", Type: "declared-by", State: "resolved",
 				Evidence: []Evidence{{Source: "Directory.Packages.props", Confidence: "high", Kind: "central-version"}}},
 		)
 		if index%10 == 0 {
@@ -78,7 +78,7 @@ func BenchmarkRenderContextFocused(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for index := 0; index < b.N; index++ {
-		if _, err := RenderContext(document, ContextOptions{Focus: []string{"super:package:000100"}, Depth: 1}); err != nil {
+		if _, err := RenderContext(document, ContextOptions{Focus: []string{"superec:package:000100"}, Depth: 1}); err != nil {
 			b.Fatal(err)
 		}
 	}
@@ -89,7 +89,7 @@ func BenchmarkQueryBlastRadius(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for index := 0; index < b.N; index++ {
-		if _, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "super:package:001000"}); err != nil {
+		if _, err := Query(document, QueryOptions{Kind: QueryBlastRadius, From: "superec:package:001000"}); err != nil {
 			b.Fatal(err)
 		}
 	}
@@ -100,7 +100,7 @@ func BenchmarkQueryNode(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for index := 0; index < b.N; index++ {
-		if _, err := Query(document, QueryOptions{Kind: QueryNode, ID: "super:package:001000"}); err != nil {
+		if _, err := Query(document, QueryOptions{Kind: QueryNode, ID: "superec:package:001000"}); err != nil {
 			b.Fatal(err)
 		}
 	}

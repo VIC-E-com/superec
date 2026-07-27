@@ -55,11 +55,11 @@ jobs:
         uses: ./actions/agent-manifest
         with:
           cli-source: build
-          super-checkout: .
+          superec-checkout: .
           golang-root: .
       - uses: actions/upload-artifact@v4
         with:
-          name: super-agent-manifest
+          name: superec-agent-manifest
           path: ${{ steps.manifest.outputs.report-file }}
           if-no-files-found: error
 
@@ -80,7 +80,7 @@ jobs:
         run: ./scripts/build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: super-cli
+          name: superec-cli
           path: dist/
           if-no-files-found: error
 

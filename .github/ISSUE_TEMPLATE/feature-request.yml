@@ -27,7 +27,7 @@ body:
     id: alternatives
     attributes:
       label: Alternatives
-      description: Include existing standards or tools SUPER could reference instead of reinventing.
+      description: Include existing standards or tools SUPEREC could reference instead of reinventing.
     validations:
       required: true
   - type: textarea

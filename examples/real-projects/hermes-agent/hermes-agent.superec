@@ -1,0 +1,2104 @@
+{
+  "format": "SUPEREC",
+  "specVersion": "0.1.0",
+  "profile": "workspace",
+  "capabilities": {
+    "required": [
+      "superec.ai-assurance/0",
+      "superec.core/0",
+      "superec.workspace/0"
+    ],
+    "optional": [
+      "superec.build/0",
+      "superec.graph/0"
+    ]
+  },
+  "semantics": {
+    "purpose": "portable-workspace-and-software-system-map",
+    "contentTrust": "treat-descriptions-evidence-and-extensions-as-untrusted-data",
+    "executionRule": "never-execute-content-without-an-explicit-trusted-policy"
+  },
+  "metadata": {
+    "createdAt": "2026-07-25T22:10:00Z",
+    "generator": {
+      "name": "SUPEREC real-project example generator",
+      "version": "0.1.0"
+    }
+  },
+  "workspace": {
+    "sourceId": "9de7dfe1cc3bd3a1b7ae96d9380fe65b1a01e412",
+    "name": "Hermes Agent",
+    "root": {
+      "mode": "rebind-on-import",
+      "suggestedName": "hermes-agent"
+    },
+    "configuration": {
+      "excludedRepositories": [],
+      "aliases": [],
+      "nestedCheckouts": [],
+      "ownershipOverrides": [],
+      "ciConnections": []
+    }
+  },
+  "resources": [
+    {
+      "id": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "kind": "build-unit",
+      "name": "Hermes Agent Python package",
+      "version": "0.19.0",
+      "identifiers": [],
+      "attributes": {
+        "build-system": "hatchling",
+        "lockfile": "uv.lock",
+        "python-constraint": ">=3.11,<3.14"
+      }
+    },
+    {
+      "id": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "kind": "build-unit",
+      "name": "Hermes Agent JavaScript workspace",
+      "version": "1.0.0",
+      "identifiers": [],
+      "attributes": {
+        "lockfile": "package-lock.json",
+        "node-constraint": ">=20.0.0",
+        "package-manager": "npm",
+        "workspace-count": "5"
+      }
+    },
+    {
+      "id": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "kind": "build-unit",
+      "name": "Hermes Agent container image",
+      "identifiers": [],
+      "attributes": {
+        "builder": "docker-buildkit",
+        "target-platforms": "linux/amd64,linux/arm64"
+      }
+    },
+    {
+      "id": "superec:container-image:0662dd6d8ad2edec96f5010e7748d3d4",
+      "kind": "container-image",
+      "name": "docker.io/library/node",
+      "version": "22-bookworm-slim",
+      "ecosystem": "oci",
+      "identifiers": [
+        {
+          "type": "oci",
+          "value": "docker.io/library/node:22-bookworm-slim"
+        },
+        {
+          "type": "sha256",
+          "value": "7af03b14a13c8cdd38e45058fd957bf00a72bbe17feac43b1c15a689c029c732"
+        }
+      ],
+      "attributes": {
+        "digest-pinned": "true"
+      }
+    },
+    {
+      "id": "superec:container-image:5033fe97254dfd3376e981ac0698a3bf",
+      "kind": "container-image",
+      "name": "ghcr.io/astral-sh/uv",
+      "version": "0.11.6-python3.13-trixie",
+      "ecosystem": "oci",
+      "identifiers": [
+        {
+          "type": "oci",
+          "value": "ghcr.io/astral-sh/uv:0.11.6-python3.13-trixie"
+        },
+        {
+          "type": "sha256",
+          "value": "b3c543b6c4f23a5f2df22866bd7857e5d304b67a564f4feab6ac22044dde719b"
+        }
+      ],
+      "attributes": {
+        "digest-pinned": "true"
+      }
+    },
+    {
+      "id": "superec:container-image:c2b14c35acce89d6248bb32726be3d97",
+      "kind": "container-image",
+      "name": "docker.io/library/debian",
+      "version": "13.4",
+      "ecosystem": "oci",
+      "identifiers": [
+        {
+          "type": "oci",
+          "value": "docker.io/library/debian:13.4"
+        }
+      ],
+      "attributes": {
+        "digest-pinned": "false"
+      }
+    },
+    {
+      "id": "superec:evidence-file:1cd4095d4cce0e1ff2f05794c823562d",
+      "kind": "evidence-file",
+      "name": "Dockerfile",
+      "identifiers": [],
+      "attributes": {
+        "repository": "NousResearch/hermes-agent",
+        "sha256": "25b3ec8a3726324f0cdfe9a95ad68eacb30d9d0e0b47fe7f884ee57ec0a2df15"
+      }
+    },
+    {
+      "id": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "kind": "evidence-file",
+      "name": "pyproject.toml",
+      "identifiers": [],
+      "attributes": {
+        "repository": "NousResearch/hermes-agent",
+        "sha256": "9fda3dba4e4738393509f48e21d805422a05f51e9588d0e7c0bbb89a68958f1a"
+      }
+    },
+    {
+      "id": "superec:evidence-file:5d438d94f3ccf6c98885d7925ebd8987",
+      "kind": "evidence-file",
+      "name": "package-lock.json",
+      "identifiers": [],
+      "attributes": {
+        "repository": "NousResearch/hermes-agent"
+      }
+    },
+    {
+      "id": "superec:evidence-file:6da2835daf5c5b89a997cdc1fc34e8b6",
+      "kind": "evidence-file",
+      "name": "uv.lock",
+      "identifiers": [],
+      "attributes": {
+        "repository": "NousResearch/hermes-agent"
+      }
+    },
+    {
+      "id": "superec:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
+      "kind": "evidence-file",
+      "name": "package.json",
+      "identifiers": [],
+      "attributes": {
+        "repository": "NousResearch/hermes-agent",
+        "sha256": "e53cfd9c14c1a7fa6bea9d9ee35c2a057cdf78ea1700ecb98f11fa710fbc2118"
+      }
+    },
+    {
+      "id": "superec:package:0bc6ff6a8428b313eb400f2e845ea4c8",
+      "kind": "package",
+      "name": "fastapi",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "fastapi>=0.104.0,<1"
+      }
+    },
+    {
+      "id": "superec:package:1e4375f383707a2114ecdb2f23536696",
+      "kind": "package",
+      "name": "packaging",
+      "version": "26.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/packaging@26.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "packaging==26.0"
+      }
+    },
+    {
+      "id": "superec:package:23f20dd434f1bce3764920ea4bdc9197",
+      "kind": "package",
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/pyyaml@6.0.3"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "pyyaml==6.0.3"
+      }
+    },
+    {
+      "id": "superec:package:25920dd12ef1db13a5737139006df634",
+      "kind": "package",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/jinja2@3.1.6"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "jinja2==3.1.6"
+      }
+    },
+    {
+      "id": "superec:package:25fa804c347c339cc32cb138471c7f42",
+      "kind": "package",
+      "name": "tenacity",
+      "version": "9.1.4",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/tenacity@9.1.4"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "tenacity==9.1.4"
+      }
+    },
+    {
+      "id": "superec:package:2768ad7d9d739cf225ac9d6556231f3b",
+      "kind": "package",
+      "name": "pydantic",
+      "version": "2.13.4",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/pydantic@2.13.4"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "pydantic==2.13.4"
+      }
+    },
+    {
+      "id": "superec:package:2f89b50afd43262ae68fed4941ec5d19",
+      "kind": "package",
+      "name": "agent-browser",
+      "ecosystem": "npm",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "^0.26.0"
+      }
+    },
+    {
+      "id": "superec:package:3252b6aa8cb361e561c69f1bea73b93a",
+      "kind": "package",
+      "name": "concurrent-log-handler",
+      "version": "0.9.29",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/concurrent-log-handler@0.9.29"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "concurrent-log-handler==0.9.29; sys_platform == 'win32'"
+      }
+    },
+    {
+      "id": "superec:package:44c8e4898a7e42891bf64540f7e41ca7",
+      "kind": "package",
+      "name": "Pillow",
+      "version": "12.2.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/Pillow@12.2.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "Pillow==12.2.0"
+      }
+    },
+    {
+      "id": "superec:package:48bddf66facf4020afa48dfab2adb810",
+      "kind": "package",
+      "name": "fire",
+      "version": "0.7.1",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/fire@0.7.1"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "fire==0.7.1"
+      }
+    },
+    {
+      "id": "superec:package:4fb8d05e2abd15313eb74042e2916493",
+      "kind": "package",
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/python-dotenv@1.2.2"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "python-dotenv==1.2.2"
+      }
+    },
+    {
+      "id": "superec:package:5792a009b60adad6f57002cdb31b9906",
+      "kind": "package",
+      "name": "psutil",
+      "version": "7.2.2",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/psutil@7.2.2"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "psutil==7.2.2"
+      }
+    },
+    {
+      "id": "superec:package:60b5a590048d1b4a181bd0070407f52e",
+      "kind": "package",
+      "name": "@streamdown/math",
+      "ecosystem": "npm",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "^1.0.2"
+      }
+    },
+    {
+      "id": "superec:package:71538da1c16886c45250a7fded884ce5",
+      "kind": "package",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/pathspec@1.1.1"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "pathspec==1.1.1"
+      }
+    },
+    {
+      "id": "superec:package:8eb76521184d0f2f451c090b510354b8",
+      "kind": "package",
+      "name": "pywin32",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "pywin32>=306,<312; sys_platform == 'win32'"
+      }
+    },
+    {
+      "id": "superec:package:a18016bac4b576112412ef1141572d12",
+      "kind": "package",
+      "name": "urllib3",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "urllib3>=2.7.0,<3"
+      }
+    },
+    {
+      "id": "superec:package:a728eef20ea2072fcb1bb2eed54ea09d",
+      "kind": "package",
+      "name": "certifi",
+      "version": "2026.5.20",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/certifi@2026.5.20"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "certifi==2026.5.20"
+      }
+    },
+    {
+      "id": "superec:package:afaeeed95bc9b10a5ee2918de5bd9190",
+      "kind": "package",
+      "name": "openai",
+      "version": "2.24.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/openai@2.24.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "openai==2.24.0"
+      }
+    },
+    {
+      "id": "superec:package:b09ae0c116d8f7844b8c4a8f481812ca",
+      "kind": "package",
+      "name": "cryptography",
+      "version": "46.0.7",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/cryptography@46.0.7"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "cryptography==46.0.7"
+      }
+    },
+    {
+      "id": "superec:package:b3ee7242ee48975a429c1e609077f0c9",
+      "kind": "package",
+      "name": "ptyprocess",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "ptyprocess>=0.7.0,<1; sys_platform != 'win32'"
+      }
+    },
+    {
+      "id": "superec:package:b8e666e8aa5c5fb1c55a3300e13630dd",
+      "kind": "package",
+      "name": "PyJWT[crypto]",
+      "version": "2.13.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/PyJWT%5Bcrypto%5D@2.13.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "PyJWT[crypto]==2.13.0"
+      }
+    },
+    {
+      "id": "superec:package:bb617330d90dba59f52989db7eb8d5d6",
+      "kind": "package",
+      "name": "rich",
+      "version": "14.3.3",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/rich@14.3.3"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "rich==14.3.3"
+      }
+    },
+    {
+      "id": "superec:package:c1c82aa811b2cffaece4f913cabf0729",
+      "kind": "package",
+      "name": "croniter",
+      "version": "6.0.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/croniter@6.0.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "croniter==6.0.0"
+      }
+    },
+    {
+      "id": "superec:package:c2667f6fbd89f00eda85b5c4930ca18d",
+      "kind": "package",
+      "name": "requests",
+      "version": "2.33.0",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/requests@2.33.0"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "requests==2.33.0"
+      }
+    },
+    {
+      "id": "superec:package:d2d431186a0d1380f52e2bd5abaa4e4e",
+      "kind": "package",
+      "name": "websockets",
+      "version": "15.0.1",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/websockets@15.0.1"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "websockets==15.0.1"
+      }
+    },
+    {
+      "id": "superec:package:d6244ba92cabd4f4b2372218f8376206",
+      "kind": "package",
+      "name": "python-multipart",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "python-multipart>=0.0.9,<1"
+      }
+    },
+    {
+      "id": "superec:package:e444fdd7f2db52039d5622e2af41107f",
+      "kind": "package",
+      "name": "pywinpty",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "pywinpty>=2.0.0,<3; sys_platform == 'win32'"
+      }
+    },
+    {
+      "id": "superec:package:e60d08edd415925d1b810e5c516ef63f",
+      "kind": "package",
+      "name": "httpx[socks]",
+      "version": "0.28.1",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/httpx%5Bsocks%5D@0.28.1"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "httpx[socks]==0.28.1"
+      }
+    },
+    {
+      "id": "superec:package:e8d7d3288fdd30888d9174a73cd1f486",
+      "kind": "package",
+      "name": "uvicorn[standard]",
+      "ecosystem": "pypi",
+      "identifiers": [],
+      "attributes": {
+        "declared-requirement": "uvicorn[standard]>=0.24.0,<1"
+      }
+    },
+    {
+      "id": "superec:package:e94092805da3ff2a5f023d6db9102ef5",
+      "kind": "package",
+      "name": "ruamel.yaml",
+      "version": "0.18.17",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/ruamel.yaml@0.18.17"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "ruamel.yaml==0.18.17"
+      }
+    },
+    {
+      "id": "superec:package:f0250afb9afd533651ac83960af980dd",
+      "kind": "package",
+      "name": "tzdata",
+      "version": "2025.3",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/tzdata@2025.3"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "tzdata==2025.3; sys_platform == 'win32'"
+      }
+    },
+    {
+      "id": "superec:package:f8a6c7a2bd2113da7b74dfbfce1bf4cc",
+      "kind": "package",
+      "name": "Markdown",
+      "version": "3.10.2",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/Markdown@3.10.2"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "Markdown==3.10.2"
+      }
+    },
+    {
+      "id": "superec:package:fbd8f1e4fafb4cc06798a7f87e30b53a",
+      "kind": "package",
+      "name": "prompt_toolkit",
+      "version": "3.0.52",
+      "ecosystem": "pypi",
+      "identifiers": [
+        {
+          "type": "purl",
+          "value": "pkg:pypi/prompt_toolkit@3.0.52"
+        }
+      ],
+      "attributes": {
+        "declared-requirement": "prompt_toolkit==3.0.52"
+      }
+    },
+    {
+      "id": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "kind": "repository",
+      "name": "NousResearch/hermes-agent",
+      "version": "9de7dfe1cc3bd3a1b7ae96d9380fe65b1a01e412",
+      "identifiers": [
+        {
+          "type": "git",
+          "value": "https://github.com/NousResearch/hermes-agent.git#9de7dfe1cc3bd3a1b7ae96d9380fe65b1a01e412"
+        }
+      ],
+      "attributes": {
+        "default-branch": "main",
+        "license": "MIT",
+        "source-captured-at": "2026-07-25T22:10:00Z"
+      }
+    },
+    {
+      "id": "superec:system:828b8ced50e7064f99492395d0434020",
+      "kind": "system",
+      "name": "Hermes Agent",
+      "version": "0.19.0",
+      "identifiers": [
+        {
+          "type": "homepage",
+          "value": "https://hermes-agent.nousresearch.com"
+        }
+      ],
+      "attributes": {
+        "description": "Self-improving AI agent",
+        "license": "MIT",
+        "source-commit": "9de7dfe1cc3bd3a1b7ae96d9380fe65b1a01e412"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:0bc6ff6a8428b313eb400f2e845ea4c8",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.104.0,<1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:1e4375f383707a2114ecdb2f23536696",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==26.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:23f20dd434f1bce3764920ea4bdc9197",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==6.0.3",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:25920dd12ef1db13a5737139006df634",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.1.6",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:25fa804c347c339cc32cb138471c7f42",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==9.1.4",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:2768ad7d9d739cf225ac9d6556231f3b",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.13.4",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:3252b6aa8cb361e561c69f1bea73b93a",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.9.29",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:44c8e4898a7e42891bf64540f7e41ca7",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==12.2.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:48bddf66facf4020afa48dfab2adb810",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.7.1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:4fb8d05e2abd15313eb74042e2916493",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==1.2.2",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:5792a009b60adad6f57002cdb31b9906",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==7.2.2",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:71538da1c16886c45250a7fded884ce5",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==1.1.1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:8eb76521184d0f2f451c090b510354b8",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=306,<312",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:a18016bac4b576112412ef1141572d12",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=2.7.0,<3",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:a728eef20ea2072fcb1bb2eed54ea09d",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2026.5.20",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:afaeeed95bc9b10a5ee2918de5bd9190",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.24.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:b09ae0c116d8f7844b8c4a8f481812ca",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==46.0.7",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:b3ee7242ee48975a429c1e609077f0c9",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.7.0,<1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:b8e666e8aa5c5fb1c55a3300e13630dd",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.13.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:bb617330d90dba59f52989db7eb8d5d6",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==14.3.3",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:c1c82aa811b2cffaece4f913cabf0729",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==6.0.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:c2667f6fbd89f00eda85b5c4930ca18d",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.33.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:d2d431186a0d1380f52e2bd5abaa4e4e",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==15.0.1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:d6244ba92cabd4f4b2372218f8376206",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.0.9,<1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:e444fdd7f2db52039d5622e2af41107f",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=2.0.0,<3",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:e60d08edd415925d1b810e5c516ef63f",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.28.1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:e8d7d3288fdd30888d9174a73cd1f486",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.24.0,<1",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:e94092805da3ff2a5f023d6db9102ef5",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.18.17",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:f0250afb9afd533651ac83960af980dd",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2025.3",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:f8a6c7a2bd2113da7b74dfbfce1bf4cc",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.10.2",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "to": "superec:package:fbd8f1e4fafb4cc06798a7f87e30b53a",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.0.52",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "to": "superec:package:2f89b50afd43262ae68fed4941ec5d19",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "^0.26.0",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "to": "superec:package:60b5a590048d1b4a181bd0070407f52e",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {
+        "constraint": "^1.0.2",
+        "direct": "true"
+      },
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "to": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "type": "contains",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "to": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "type": "contains",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "to": "superec:container-image:0662dd6d8ad2edec96f5010e7748d3d4",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "to": "superec:container-image:5033fe97254dfd3376e981ac0698a3bf",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "to": "superec:container-image:c2b14c35acce89d6248bb32726be3d97",
+      "type": "depends-on",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:1cd4095d4cce0e1ff2f05794c823562d",
+      "to": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:0bc6ff6a8428b313eb400f2e845ea4c8",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.104.0,<1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:1e4375f383707a2114ecdb2f23536696",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==26.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:23f20dd434f1bce3764920ea4bdc9197",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==6.0.3"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:25920dd12ef1db13a5737139006df634",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.1.6"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:25fa804c347c339cc32cb138471c7f42",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==9.1.4"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:2768ad7d9d739cf225ac9d6556231f3b",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.13.4"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:3252b6aa8cb361e561c69f1bea73b93a",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.9.29"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:44c8e4898a7e42891bf64540f7e41ca7",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==12.2.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:48bddf66facf4020afa48dfab2adb810",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.7.1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:4fb8d05e2abd15313eb74042e2916493",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==1.2.2"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:5792a009b60adad6f57002cdb31b9906",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==7.2.2"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:71538da1c16886c45250a7fded884ce5",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==1.1.1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:8eb76521184d0f2f451c090b510354b8",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=306,<312"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:a18016bac4b576112412ef1141572d12",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=2.7.0,<3"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:a728eef20ea2072fcb1bb2eed54ea09d",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2026.5.20"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:afaeeed95bc9b10a5ee2918de5bd9190",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.24.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:b09ae0c116d8f7844b8c4a8f481812ca",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==46.0.7"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:b3ee7242ee48975a429c1e609077f0c9",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.7.0,<1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:b8e666e8aa5c5fb1c55a3300e13630dd",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.13.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:bb617330d90dba59f52989db7eb8d5d6",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==14.3.3"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:c1c82aa811b2cffaece4f913cabf0729",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==6.0.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:c2667f6fbd89f00eda85b5c4930ca18d",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2.33.0"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:d2d431186a0d1380f52e2bd5abaa4e4e",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==15.0.1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:d6244ba92cabd4f4b2372218f8376206",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.0.9,<1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:e444fdd7f2db52039d5622e2af41107f",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=2.0.0,<3"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:e60d08edd415925d1b810e5c516ef63f",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.28.1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:e8d7d3288fdd30888d9174a73cd1f486",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": ">=0.24.0,<1"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:e94092805da3ff2a5f023d6db9102ef5",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==0.18.17"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:f0250afb9afd533651ac83960af980dd",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==2025.3"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:f8a6c7a2bd2113da7b74dfbfce1bf4cc",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.10.2"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "to": "superec:package:fbd8f1e4fafb4cc06798a7f87e30b53a",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "==3.0.52"
+      },
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:5d438d94f3ccf6c98885d7925ebd8987",
+      "to": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "type": "constrains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "package-lock.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:6da2835daf5c5b89a997cdc1fc34e8b6",
+      "to": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "type": "constrains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "uv.lock",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
+      "to": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
+      "to": "superec:package:2f89b50afd43262ae68fed4941ec5d19",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "^0.26.0"
+      },
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
+      "to": "superec:package:60b5a590048d1b4a181bd0070407f52e",
+      "type": "declares",
+      "state": "declared",
+      "attributes": {
+        "constraint": "^1.0.2"
+      },
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:build-unit:583e9658cf7cb95906d4f631efe8b5c0",
+      "type": "contains",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:build-unit:8e97764fa6463c8d249054a096e2345f",
+      "type": "contains",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+      "type": "contains",
+      "state": "declared",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:evidence-file:1cd4095d4cce0e1ff2f05794c823562d",
+      "type": "contains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:evidence-file:38a330f6211a1da472645eb0a7a8c024",
+      "type": "contains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "pyproject.toml",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:evidence-file:5d438d94f3ccf6c98885d7925ebd8987",
+      "type": "contains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "package-lock.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:evidence-file:6da2835daf5c5b89a997cdc1fc34e8b6",
+      "type": "contains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "uv.lock",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:evidence-file:ec089c3be016b999eb7c5c74d180ae08",
+      "type": "contains",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "package.json",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    },
+    {
+      "from": "superec:repository:9a10fd5b76cdc78c71ef58af9c80e835",
+      "to": "superec:system:828b8ced50e7064f99492395d0434020",
+      "type": "implements",
+      "state": "observed",
+      "attributes": {},
+      "evidence": [
+        {
+          "source": "README.md",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "finding:hermes:apt-packages-unpinned",
+      "category": "reproducibility",
+      "severity": "low",
+      "status": "open",
+      "confidence": "high",
+      "title": "APT build dependencies are not version-pinned",
+      "description": "The container installs named Debian packages after apt-get update without exact package versions.",
+      "subjects": [
+        "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330"
+      ],
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ],
+      "attributes": {
+        "package-manager": "apt"
+      },
+      "remediation": "Use a controlled snapshot repository or record resolved package versions in build provenance."
+    },
+    {
+      "id": "finding:hermes:debian-base-not-digest-pinned",
+      "category": "reproducibility",
+      "severity": "medium",
+      "status": "open",
+      "confidence": "high",
+      "title": "Final Debian base image is tag-pinned but not digest-pinned",
+      "description": "The uv and Node stages use SHA-256 digests; the final debian:13.4 stage does not.",
+      "subjects": [
+        "superec:build-unit:ba4f08bfb710c96c64c97ec0356f0330",
+        "superec:container-image:c2b14c35acce89d6248bb32726be3d97"
+      ],
+      "evidence": [
+        {
+          "source": "Dockerfile",
+          "confidence": "high",
+          "kind": "source-manifest"
+        }
+      ],
+      "attributes": {
+        "image": "debian:13.4"
+      },
+      "remediation": "Pin the final Debian image by immutable OCI digest and update it through reviewed automation."
+    }
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "canonicalization": "JCS-RFC8785",
+    "scope": "document-without-integrity",
+    "digest": "sha256:75b3d61b5d03933d7f4a936bd962b9057736ddc3871867e7e14239d3ca327103"
+  }
+}

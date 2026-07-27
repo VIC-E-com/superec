@@ -1,18 +1,18 @@
-# SUPER patent policy
+# SUPEREC patent policy
 
 Status: Adopted
 
 Effective date: July 26, 2026
 
-Promisor: VIC-E.com, a Canadian company and steward of the SUPER project
+Promisor: VIC-E.com, a Canadian company and steward of the SUPEREC project
 
-Covered specification: SUPER 0.1.0
+Covered specification: SUPEREC 0.1.0
 
 ## 1. Purpose
 
-SUPER is intended to support independent, interoperable implementations across
+SUPEREC is intended to support independent, interoperable implementations across
 commercial and open-source ecosystems. This policy gives implementers
-predictable, royalty-free patent rights for the normative SUPER specification
+predictable, royalty-free patent rights for the normative SUPEREC specification
 while preserving a defensive response to patent aggression.
 
 This policy complements the Apache License 2.0 that governs repository code,
@@ -34,12 +34,12 @@ defined scope.
 
 ## 3. Adoption record
 
-VIC-E.com adopts this policy for the normative requirements of SUPER 0.1.0,
+VIC-E.com adopts this policy for the normative requirements of SUPEREC 0.1.0,
 including the published specification and core schema associated with that
 version.
 
 The grant applies only to claims VIC-E.com owns or controls and can license
-without payment to an unrelated third party. A later SUPER version is covered
+without payment to an unrelated third party. A later SUPEREC version is covered
 only when its release materials expressly identify this policy or a successor
 policy as applicable.
 
@@ -77,7 +77,7 @@ Necessary Claims do not include claims infringed only by:
 
 - optional implementation details not required by the Covered Specification;
 - enabling technologies or general-purpose infrastructure merely used with
-  SUPER;
+  SUPEREC;
 - combinations with hardware, software, data, or services not required by the
   Covered Specification;
 - extensions, profiles, or capabilities outside the expressly covered version;
@@ -151,7 +151,7 @@ A public disclosure should:
 - be corrected if it becomes materially inaccurate.
 
 Non-confidential disclosures may be filed in the
-[SUPER issue tracker](https://github.com/VIC-E-com/super/issues). For
+[SUPEREC issue tracker](https://github.com/VIC-E-com/superec/issues). For
 confidential coordination, email `contact@vic-e.com` and request a secure
 follow-up channel.
 
@@ -178,13 +178,13 @@ independent implementations, and no single-vendor dependency.
 
 ## 12. Third-party specifications and extensions
 
-SUPER reuses identifiers and evidence from other standards. Reference to SPDX,
+SUPEREC reuses identifiers and evidence from other standards. Reference to SPDX,
 CycloneDX, purl, SLSA, in-toto, SARIF, OCI, or another technology does not
 change that technology's license or patent terms.
 
 An extension owner is responsible for publishing its own copyright, patent,
 trademark, and conformance terms. Registration of an extension namespace does
-not represent that the SUPER project reviewed or licensed its patents.
+not represent that the SUPEREC project reviewed or licensed its patents.
 
 ## 13. No representation of non-infringement
 
@@ -201,7 +201,7 @@ Implementers remain responsible for their own legal and technical review.
 
 ## 14. Versioning and permanence
 
-This grant covers SUPER 0.1.0. Coverage of that version does not automatically
+This grant covers SUPEREC 0.1.0. Coverage of that version does not automatically
 cover a later optional extension or specification version.
 
 Once a specification version is covered, a later policy change will not
@@ -224,7 +224,7 @@ stable, reviewable project records.
 
 ## 16. Interpretation
 
-This policy states the SUPER project's patent terms; it is not a
+This policy states the SUPEREC project's patent terms; it is not a
 patent-clearance opinion for an implementation. If a provision is found
 unenforceable, the remaining provisions continue to operate to the maximum
 extent permitted by applicable law.
