@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 
-	"vic-e.com/super/internal/mcpserver"
+	"github.com/VIC-E-com/super/internal/mcpserver"
 )
 
 func runMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

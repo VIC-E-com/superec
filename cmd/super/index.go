@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func runIndex(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

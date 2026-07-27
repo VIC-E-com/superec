@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func cliContextFixture(t *testing.T) string {

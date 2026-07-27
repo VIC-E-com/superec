@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 // maxFileBytes bounds a requirements input; real files are kilobytes.

@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 // maxEntitiesBytes bounds the entities input like documents are bounded.

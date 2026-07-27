@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 // maxManifestBytes bounds a Cargo.toml input; real files are kilobytes.

@@ -11,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	super "vic-e.com/super"
-	"vic-e.com/super/internal/backstage"
-	"vic-e.com/super/internal/lockfile/cargo"
-	"vic-e.com/super/internal/lockfile/dotnet"
-	"vic-e.com/super/internal/lockfile/golang"
-	"vic-e.com/super/internal/lockfile/maven"
-	"vic-e.com/super/internal/lockfile/npm"
-	"vic-e.com/super/internal/lockfile/pypi"
+	super "github.com/VIC-E-com/super"
+	"github.com/VIC-E-com/super/internal/backstage"
+	"github.com/VIC-E-com/super/internal/lockfile/cargo"
+	"github.com/VIC-E-com/super/internal/lockfile/dotnet"
+	"github.com/VIC-E-com/super/internal/lockfile/golang"
+	"github.com/VIC-E-com/super/internal/lockfile/maven"
+	"github.com/VIC-E-com/super/internal/lockfile/npm"
+	"github.com/VIC-E-com/super/internal/lockfile/pypi"
 )
 
 // workspaceExporters are the directory-rooted ecosystem exporters. Each maps

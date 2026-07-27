@@ -11,7 +11,7 @@ import (
 	"runtime"
 	"strings"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func runDiagram(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

@@ -11,7 +11,7 @@ import (
 	"runtime/debug"
 	"strings"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 var version = "dev"

@@ -62,7 +62,7 @@ A conforming `.super` file is:
 ## Go SDK
 
 ```go
-import "vic-e.com/super"
+import "github.com/VIC-E-com/super"
 
 document, err := super.Parse(data)
 if err != nil {

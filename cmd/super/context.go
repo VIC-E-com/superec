@@ -8,7 +8,7 @@ import (
 	"io"
 	"strings"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func runContext(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

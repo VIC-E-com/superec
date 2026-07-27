@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 // manifestEntry describes one conformance fixture and its expected outcome.

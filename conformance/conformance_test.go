@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 type manifestEntry struct {

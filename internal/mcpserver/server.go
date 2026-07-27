@@ -15,7 +15,7 @@ import (
 	"io"
 	"sort"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 // ProtocolVersion is the MCP revision this server speaks. Older supported

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"io"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func runMigrate(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

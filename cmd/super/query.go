@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	super "vic-e.com/super"
+	super "github.com/VIC-E-com/super"
 )
 
 func runQuery(args []string, stdin io.Reader, stdout, stderr io.Writer) int {

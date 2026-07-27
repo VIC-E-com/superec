@@ -142,6 +142,11 @@ Versioning; specification stability is separate from SDK package stability.
 
 ### Changed
 
+- The Go module path is `github.com/VIC-E-com/super`: module resolution now
+  needs no vendor-operated vanity server, works the moment the repository is
+  public, and is protected by GitHub namespace retirement and the Go checksum
+  database. Decided before publication because a module path becomes
+  unfixable once external consumers import it.
 - Every schema `$id` now points at the tag-pinned GitHub location
   (`raw.githubusercontent.com/VIC-E-com/super/v0.1.0/…`) instead of vendor
   domains (`vic-e.com`, unowned `super.dev`), so nothing about the format
