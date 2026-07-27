@@ -16,6 +16,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -71,3 +73,76 @@ jobs:
               --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Binaries carry SHA256SUMS for verification." \
               $flags
           fi
+
+  sign-macos:
+    needs: release
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download darwin release assets and checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "v${{ needs.release.outputs.version }}" \
+            --dir signed \
+            --pattern "superec-*-darwin-*"
+          gh release download "v${{ needs.release.outputs.version }}" \
+            --dir . \
+            --pattern "SHA256SUMS" \
+            --clobber
+          echo "Downloaded darwin binaries:"
+          ls -la signed/superec-*-darwin-*
+
+      - name: Import Developer ID certificate
+        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+        env:
+          APPLE_DEVELOPER_ID_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
+          APPLE_DEVELOPER_ID_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_PASSWORD }}
+        run: |
+          echo "$APPLE_DEVELOPER_ID_P12_BASE64" | base64 --decode > certificate.p12
+          security create-keychain -p build build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p build build.keychain
+          security import certificate.p12 -k build.keychain \
+            -P "$APPLE_DEVELOPER_ID_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,com.apple: \
+            -s -k build build.keychain
+          rm -f certificate.p12
+
+      - name: Sign and notarize
+        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+        env:
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: ./scripts/sign-macos.sh "${{ needs.release.outputs.version }}" signed/
+
+      - name: Update checksums for signed binaries
+        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+        run: |
+          for binary in signed/superec-*-darwin-*; do
+            name=$(basename "$binary")
+            hash=$(shasum -a 256 "$binary" | awk '{print $1}')
+            # Replace only this binary's line in the full 6-target SHA256SUMS.
+            sed -i '' "s|^[0-9a-f]\{64\}  $name\$|$hash  $name|" SHA256SUMS
+          done
+          echo "Updated checksums:"
+          grep darwin SHA256SUMS
+
+      - name: Re-upload signed binaries and updated checksums
+        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "v${{ needs.release.outputs.version }}" \
+            signed/superec-*-darwin-* \
+            SHA256SUMS \
+            --clobber
+
+      - name: macOS signing skipped
+        if: ${{ vars.APPLE_SIGNING_ENABLED != 'true' }}
+        run: |
+          echo "::warning::macOS signing skipped: APPLE_SIGNING_ENABLED is not 'true'."
+          echo "Set the APPLE_SIGNING_ENABLED variable to 'true' and configure Apple Developer secrets. See docs/release-signing.md."

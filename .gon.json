@@ -1,0 +1,17 @@
+{
+  "source": ["./signed/superec-0.1.0-darwin-amd64", "./signed/superec-0.1.0-darwin-arm64"],
+  "bundle_id": "com.vic-e.superec.cli",
+  "sign": {
+    "application_identity": "Developer ID Application: VIC-E"
+  },
+  "zip": {
+    "output_path": "./superec-macos-signed.zip"
+  },
+  "notarize": [
+    {
+      "path": "./superec-macos-signed.zip",
+      "bundle_id": "com.vic-e.superec.cli",
+      "staple": true
+    }
+  ]
+}
