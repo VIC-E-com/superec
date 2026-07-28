@@ -1,0 +1,50 @@
+{
+  "agent": "superec",
+  "startedAt": "2026-07-27T22:07:42.3977378-04:00",
+  "endedAt": "2026-07-27T22:11:55.2178546-04:00",
+  "filesRead": [
+    {
+      "path": "experiments/github-wiki-comparison/vegeta.superec",
+      "bytes": 39879
+    },
+    {
+      "path": "experiments/github-wiki-comparison/context-pack.md",
+      "bytes": 13195
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/index.md",
+      "bytes": 1145
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/log.md",
+      "bytes": 173
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/repository/superec-repository-759c2dbe5071863cfd2795d33429b326.md",
+      "bytes": 7388
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/toolchain/superec-toolchain-d4c5886e229b42a1be1573915705a8dd.md",
+      "bytes": 1200
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/package/superec-package-18646980f31db885111531ef309e6e2f.md",
+      "bytes": 1451
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/package/index.md",
+      "bytes": 3783
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/repository/index.md",
+      "bytes": 148
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle/resources/toolchain/index.md",
+      "bytes": 118
+    }
+  ],
+  "totalFilesRead": 10,
+  "totalBytesRead": 68480,
+  "toolCalls": 20
+}

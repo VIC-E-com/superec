@@ -1,0 +1,204 @@
+{
+  "experiment": "github-wiki-comparison",
+  "date": "2026-07-27",
+  "subject": {
+    "project": "tsenart/vegeta",
+    "module": "github.com/tsenart/vegeta/v12",
+    "go": "1.22",
+    "revision": "shallow clone depth 1, 2026-07-27"
+  },
+  "model": "kimi-k3 (identical for all runs, parallel execution)",
+  "scoring": {
+    "method": "15-fact ground-truth checklist (GROUND_TRUTH.md), pattern-verified; contradictions penalized",
+    "maxScore": 15
+  },
+  "runs": {
+    "baseline": {
+      "materials": "raw repository only",
+      "score": 13,
+      "notCoveredMarkers": 1,
+      "wikiBytes": 19253,
+      "filesRead": 15,
+      "bytesRead": 108504,
+      "toolCalls": 26,
+      "elapsedSeconds": 287.5
+    },
+    "superec-r1": {
+      "materials": "exporter-only SUPEREC record + context pack + OKF bundle",
+      "score": 7,
+      "notCoveredMarkers": 7,
+      "wikiBytes": 7540,
+      "filesRead": 10,
+      "bytesRead": 68480,
+      "toolCalls": 20,
+      "elapsedSeconds": 252.8
+    },
+    "superec-r2": {
+      "materials": "enriched SUPEREC record (exporter + cited review) + context pack + OKF bundle",
+      "score": 15,
+      "notCoveredMarkers": 3,
+      "wikiBytes": 8348,
+      "filesRead": 18,
+      "bytesRead": 83277,
+      "toolCalls": 8,
+      "elapsedSeconds": 269.5
+    }
+  },
+  "record": {
+    "exporterOnly": {
+      "digest": "sha256:78d6eee50f4fec3dea0b7f5161808d08e59a9703384894651a1b8fac656347a4",
+      "resources": 38,
+      "relationships": 37,
+      "okfFiles": 43
+    },
+    "enriched": {
+      "digest": "sha256:49c50a9e6c9246c82018d9388df0115f84a7eb9bcb705bcb3b94be84273f874d",
+      "resources": 41,
+      "relationships": 41,
+      "findings": 1,
+      "okfFiles": 50
+    }
+  },
+  "deltas": {
+    "accuracyPoints": "+2 (15/15 vs 13/15)",
+    "toolCallsReduction": "69% fewer (8 vs 26, 3.25x)",
+    "bytesReadReduction": "23% fewer (83,277 vs 108,504)",
+    "timeDelta": "6% faster (269.5s vs 287.5s)"
+  },
+  "limitations": [
+    "single project",
+    "single model",
+    "single run per arm",
+    "agent self-reported access logs (recount-verified)",
+    "enrichment round authored by a reviewer with repo access"
+  ],
+  "perFact": [
+    {
+      "fact": "F1",
+      "claim": "HTTP load testing tool",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F2",
+      "claim": "module path github.com/tsenart/vegeta/v12",
+      "baseline": true,
+      "superecR1": true,
+      "superecR2": true
+    },
+    {
+      "fact": "F3",
+      "claim": "Go directive 1.22",
+      "baseline": true,
+      "superecR1": true,
+      "superecR2": true
+    },
+    {
+      "fact": "F4",
+      "claim": "16 direct dependencies",
+      "baseline": false,
+      "superecR1": true,
+      "superecR2": true
+    },
+    {
+      "fact": "F5",
+      "claim": "CLI tool AND Go library",
+      "baseline": true,
+      "superecR1": true,
+      "superecR2": true
+    },
+    {
+      "fact": "F6",
+      "claim": "constant request rate",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F7",
+      "claim": "avoids Coordinated Omission",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F8",
+      "claim": "UNIX pipe composability",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F9",
+      "claim": "library package at lib/",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F10",
+      "claim": "multiple report formats",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F11",
+      "claim": "distributed load testing",
+      "baseline": true,
+      "superecR1": true,
+      "superecR2": true
+    },
+    {
+      "fact": "F12",
+      "claim": "static binary distribution",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F13",
+      "claim": "targets from stdin",
+      "baseline": true,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F14",
+      "claim": "rate as requests per second",
+      "baseline": false,
+      "superecR1": false,
+      "superecR2": true
+    },
+    {
+      "fact": "F15",
+      "claim": "Dockerfile / container image",
+      "baseline": true,
+      "superecR1": true,
+      "superecR2": true
+    }
+  ],
+  "derived": {
+    "accuracyPct": {
+      "baseline": 86.7,
+      "superecR1": 46.7,
+      "superecR2": 100.0
+    },
+    "callsPerCorrectFact": {
+      "baseline": 2.0,
+      "superecR1": 2.86,
+      "superecR2": 0.53
+    },
+    "bytesPerCorrectFact": {
+      "baseline": 8346,
+      "superecR1": 9783,
+      "superecR2": 5552
+    },
+    "elapsedSeconds": {
+      "baseline": 287.5,
+      "superecR1": 252.8,
+      "superecR2": 269.5
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "agent": "baseline",
+  "startedAt": "2026-07-27T22:07:30.7156484-04:00",
+  "endedAt": "2026-07-27T22:12:18.2539698-04:00",
+  "filesRead": [
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/README.md",
+      "bytes": 32617
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/main.go",
+      "bytes": 2541
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/Dockerfile",
+      "bytes": 327
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/Makefile",
+      "bytes": 573
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/go.mod",
+      "bytes": 1908
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/dump.go",
+      "bytes": 216
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/attack.go",
+      "bytes": 9590
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/LICENSE",
+      "bytes": 1105
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/CHANGELOG",
+      "bytes": 2635
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/attack.go",
+      "bytes": 16262
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/results.go",
+      "bytes": 8009
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/metrics.go",
+      "bytes": 5999
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/pacer.go",
+      "bytes": 11042
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/targets.go",
+      "bytes": 9525
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta/lib/reporters.go",
+      "bytes": 6155
+    }
+  ],
+  "totalFilesRead": 15,
+  "totalBytesRead": 108504,
+  "toolCalls": 26
+}

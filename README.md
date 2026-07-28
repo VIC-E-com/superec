@@ -39,6 +39,25 @@ A conforming `.superec` file is:
 - explicit that embedded content is untrusted data, never AI instructions;
 - usable without DepVerify or any VIC-E.com service.
 
+## Showcase: the map beats raw source for AI documentation
+
+A controlled experiment on the real [tsenart/vegeta](https://github.com/tsenart/vegeta)
+project: the same model wrote a project wiki three times — once from the raw
+repository, twice from SUPEREC records — under strict material isolation,
+scored against a 15-fact ground-truth checklist.
+
+| | Baseline (raw repo) | SUPEREC (enriched record) |
+|---|---|---|
+| **Accuracy** | 13/15 | **15/15** |
+| **Tool calls** | 26 | **8 (3.25× fewer)** |
+| **Bytes read** | 108.5 KB | **83.3 KB (23% fewer)** |
+| **Calls per correct fact** | 2.0 | **0.53 (3.75×)** |
+
+[![Writing a wiki: raw repository vs sealed system map](experiments/github-wiki-comparison/docs/comparison.png)](experiments/github-wiki-comparison/README.md)
+
+Methodology, wikis, per-fact matrix, metrics, and reproduction steps:
+[experiments/github-wiki-comparison](experiments/github-wiki-comparison/README.md).
+
 ## Repository map
 
 ```text
@@ -48,6 +67,7 @@ A conforming `.superec` file is:
 ├── docs/                  Specification, drafts, and architecture guidance
 │   └── assets/            SUPEREC icon and documentation media
 ├── examples/              Human-readable SUPEREC documents
+├── experiments/           Wiki-comparison showcase with measured results
 ├── actions/               Composite agent-manifest GitHub Action
 ├── internal/              MCP server, go.mod exporter, fixture generators
 ├── schemas/               Immutable versioned schemas and core vocabularies

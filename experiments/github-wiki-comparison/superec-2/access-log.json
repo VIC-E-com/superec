@@ -1,0 +1,82 @@
+{
+  "agent": "superec-2",
+  "startedAt": "2026-07-27T22:16:22.709-04:00",
+  "endedAt": "2026-07-27T22:20:52.258-04:00",
+  "filesRead": [
+    {
+      "path": "experiments/github-wiki-comparison/context-pack-2.md",
+      "bytes": 14525
+    },
+    {
+      "path": "experiments/github-wiki-comparison/vegeta-enriched.superec",
+      "bytes": 43890
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/index.md",
+      "bytes": 1329
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/log.md",
+      "bytes": 173
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/findings/index.md",
+      "bytes": 150
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/findings/finding-enrichment-product-semantics.md",
+      "bytes": 1720
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/build-unit/index.md",
+      "bytes": 228
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/build-unit/superec-build-unit-31d7bc21fadeca7339a2d49dbdc11703.md",
+      "bytes": 1810
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/build-unit/superec-build-unit-caaeceae75b808ec2904355c19bd5315.md",
+      "bytes": 1866
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/package/index.md",
+      "bytes": 3783
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/package/superec-package-18646980f31db885111531ef309e6e2f.md",
+      "bytes": 1451
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/package/superec-package-fcd52433733f8afff98ea9cba3c0d27f.md",
+      "bytes": 1334
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/repository/index.md",
+      "bytes": 148
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/repository/superec-repository-759c2dbe5071863cfd2795d33429b326.md",
+      "bytes": 7899
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/system/index.md",
+      "bytes": 113
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/system/superec-system-756f4f43a5d445ff847880f31814f165.md",
+      "bytes": 1540
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/toolchain/index.md",
+      "bytes": 118
+    },
+    {
+      "path": "experiments/github-wiki-comparison/okf-bundle-2/resources/toolchain/superec-toolchain-d4c5886e229b42a1be1573915705a8dd.md",
+      "bytes": 1200
+    }
+  ],
+  "totalFilesRead": 18,
+  "totalBytesRead": 83277,
+  "toolCalls": 8
+}

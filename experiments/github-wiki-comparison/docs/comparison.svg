@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img">
+  <title>Wiki generation: raw repository vs sealed SUPEREC system map</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1620"/><stop offset="1" stop-color="#040a10"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93f6d2"/><stop offset="1" stop-color="#3fd39c"/></linearGradient>
+    <linearGradient id="dim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8f7c"/><stop offset="1" stop-color="#276a5c"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7fd4c2"/></marker>
+  </defs>
+  <rect width="1200" height="680" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="678" rx="19" fill="none" stroke="#71f1c4" stroke-opacity="0.14"/>
+
+  <text x="60" y="62" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="800" fill="#e9f6f0">Writing a wiki: raw repository vs sealed system map</text>
+  <text x="60" y="94" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#7d96a1">tsenart/vegeta · identical model and brief · 15-fact ground-truth scoring · 2026-07-27</text>
+
+  <!-- lane A: without SUPEREC -->
+  <text x="60" y="148" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#8aa0ab">WITHOUT SUPEREC</text>
+  <g>
+    <rect x="60" y="168" width="200" height="86" rx="12" fill="#0d1c26" stroke="#3a5563"/>
+    <text x="78" y="202" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c8dde6">repository clone</text>
+    <text x="78" y="226" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f8894">source tree, unbounded</text>
+    <rect x="330" y="168" width="300" height="86" rx="12" fill="#0d1c26" stroke="#3a5563"/>
+    <text x="348" y="196" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c8dde6">agent explores source</text>
+    <text x="348" y="218" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f8894">15 files · 108.5 KB · 26 calls · 4m48s</text>
+    <text x="348" y="238" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f8894">2.0 calls per correct fact</text>
+    <rect x="700" y="168" width="200" height="86" rx="12" fill="#0d1c26" stroke="#3a5563"/>
+    <text x="718" y="202" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#c8dde6">wiki</text>
+    <text x="718" y="226" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e3b56a">13/15 facts (87%)</text>
+    <rect x="970" y="168" width="170" height="86" rx="12" fill="none" stroke="#3a5563" stroke-dasharray="5 4"/>
+    <text x="988" y="202" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f8894">uncited claims,</text>
+    <text x="988" y="222" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6f8894">no integrity seal</text>
+    <path d="M260 211h70" stroke="#5c7684" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M630 211h70" stroke="#5c7684" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M900 211h70" stroke="#5c7684" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- lane B: with SUPEREC — one straight pipeline -->
+  <text x="60" y="330" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#71f1c4">WITH SUPEREC</text>
+  <g>
+    <rect x="60" y="352" width="165" height="110" rx="12" fill="#0d1c26" stroke="#2f6f60"/>
+    <text x="78" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#d9efe7">export golang</text>
+    <text x="78" y="414" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">38 resources</text>
+    <text x="78" y="432" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">37 edges · cited</text>
+
+    <rect x="245" y="352" width="165" height="110" rx="12" fill="#0d1c26" stroke="#2f6f60"/>
+    <text x="263" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#d9efe7">sealed record</text>
+    <text x="263" y="414" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">sha256 digest</text>
+    <text x="263" y="432" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">tamper-evident</text>
+
+    <rect x="430" y="352" width="165" height="110" rx="12" fill="#10231d" stroke="url(#mint)" stroke-opacity="0.55"/>
+    <text x="448" y="382" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#eafbf3">review + enrich</text>
+    <text x="448" y="406" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">coverage finding</text>
+    <text x="448" y="424" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">closed · README.md</text>
+    <text x="448" y="442" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">cited as evidence</text>
+
+    <rect x="615" y="352" width="165" height="110" rx="12" fill="#0d1c26" stroke="#2f6f60"/>
+    <text x="633" y="388" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#d9efe7">projections</text>
+    <text x="633" y="414" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">context pack</text>
+    <text x="633" y="432" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#7ba898">OKF · 50 files</text>
+
+    <rect x="800" y="352" width="165" height="110" rx="12" fill="#0d1c26" stroke="url(#mint)" stroke-opacity="0.5"/>
+    <text x="818" y="382" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#eafbf3">agent reads map</text>
+    <text x="818" y="406" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">18 files · 83.3 KB</text>
+    <text x="818" y="424" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">8 calls · 4m30s</text>
+    <text x="818" y="442" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">0.53 calls per fact</text>
+
+    <rect x="985" y="352" width="165" height="110" rx="12" fill="#10231d" stroke="url(#mint)"/>
+    <text x="1003" y="390" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#eafbf3">wiki</text>
+    <text x="1003" y="418" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700" fill="#71f1c4">15/15 (100%)</text>
+    <text x="1003" y="440" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="#93c9b2">cited · sealed</text>
+
+    <path d="M225 407h20" stroke="#4f8f7e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M410 407h20" stroke="#4f8f7e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M595 407h20" stroke="#4f8f7e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M780 407h20" stroke="#4f8f7e" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M965 407h20" stroke="url(#mint)" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <circle cx="235" cy="407" r="3.5" fill="#71f1c4"/>
+    <circle cx="420" cy="407" r="3.5" fill="#71f1c4"/>
+    <circle cx="605" cy="407" r="3.5" fill="#71f1c4"/>
+    <circle cx="790" cy="407" r="3.5" fill="#71f1c4"/>
+    <circle cx="975" cy="407" r="3.5" fill="#71f1c4"/>
+  </g>
+
+  <text x="60" y="640" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7d96a1">same model · same brief · strict material isolation · artifacts: experiments/github-wiki-comparison</text>
+</svg>
