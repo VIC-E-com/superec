@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img">
+  <title>SUPEREC — the portable, AI-readable system map</title>
+  <desc>SUPEREC brand banner: the graph-S mark, wordmark, and tagline over a dark constellation of connected records.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1620"/>
+      <stop offset="0.55" stop-color="#07101a"/>
+      <stop offset="1" stop-color="#040a10"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93f6d2"/>
+      <stop offset="1" stop-color="#3fd39c"/>
+    </linearGradient>
+    <linearGradient id="ec" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93f6d2"/>
+      <stop offset="1" stop-color="#3fd39c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#71f1c4" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#71f1c4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="398" rx="24" fill="none" stroke="#71f1c4" stroke-opacity="0.14"/>
+
+  <!-- background constellation -->
+  <g stroke="#71f1c4" stroke-opacity="0.13" stroke-width="2" fill="none">
+    <path d="M760 90 L850 150 L960 110 L1070 190 L1150 140"/>
+    <path d="M850 150 L830 260 L950 300 L1070 190"/>
+    <path d="M700 330 L830 260 L950 300 L1100 330"/>
+    <path d="M960 110 L950 300"/>
+  </g>
+  <g fill="#71f1c4" fill-opacity="0.22">
+    <circle cx="760" cy="90" r="4"/>
+    <circle cx="1070" cy="190" r="4"/>
+    <circle cx="1150" cy="140" r="4"/>
+    <circle cx="700" cy="330" r="4"/>
+    <circle cx="1100" cy="330" r="4"/>
+  </g>
+  <g fill="#040a10" stroke="#71f1c4" stroke-opacity="0.35" stroke-width="2.5">
+    <circle cx="850" cy="150" r="8"/>
+    <circle cx="960" cy="110" r="8"/>
+    <circle cx="830" cy="260" r="8"/>
+    <circle cx="950" cy="300" r="8"/>
+  </g>
+  <g fill="#93f6d2" fill-opacity="0.8">
+    <circle cx="850" cy="150" r="2.4"/>
+    <circle cx="960" cy="110" r="2.4"/>
+    <circle cx="830" cy="260" r="2.4"/>
+    <circle cx="950" cy="300" r="2.4"/>
+  </g>
+
+  <ellipse cx="220" cy="200" rx="230" ry="170" fill="url(#halo)"/>
+
+  <!-- brand mark -->
+  <g transform="translate(100,80) scale(3.75)">
+    <rect x="4" y="4" width="56" height="56" rx="15" fill="#08111a"/>
+    <rect x="5" y="5" width="54" height="54" rx="14" fill="none" stroke="#71f1c4" stroke-opacity="0.22"/>
+    <path d="M47 18H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17"
+          fill="none" stroke="#71f1c4" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47 18H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17"
+          fill="none" stroke="url(#edge)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="15" cy="25" r="5" fill="#08111a" stroke="url(#edge)" stroke-width="3"/>
+    <circle cx="49" cy="39" r="5" fill="#08111a" stroke="url(#edge)" stroke-width="3"/>
+    <circle cx="17" cy="46" r="5" fill="#08111a" stroke="url(#edge)" stroke-width="3"/>
+    <circle cx="47" cy="18" r="5.5" fill="url(#edge)"/>
+    <circle cx="15" cy="25" r="1.6" fill="#93f6d2"/>
+    <circle cx="49" cy="39" r="1.6" fill="#93f6d2"/>
+    <circle cx="17" cy="46" r="1.6" fill="#93f6d2"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="420" y="212" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="3" fill="#e9f6f0">SUP&#69;R<tspan fill="url(#ec)">EC</tspan></text>
+  <rect x="424" y="238" width="300" height="4" rx="2" fill="url(#ec)" fill-opacity="0.85"/>
+  <text x="424" y="284" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="500" letter-spacing="1.2" fill="#9fbcb2">SOFTWARE UNIFIED PORTABLE ECOSYSTEM RECORD</text>
+  <text x="424" y="336" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="600" letter-spacing="0.4" fill="#71f1c4">The portable, AI-readable system map.</text>
+</svg>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/superec-icon.svg" alt="SUPEREC — three connected software record layers forming an abstract letter S" width="96" />
+  <img src="docs/assets/superec-banner.svg" alt="SUPEREC — the portable, AI-readable system map" width="100%" />
 </p>
 
 # SUPEREC

@@ -1,6 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
   <title>SUPEREC</title>
-  <desc>Three connected software record layers forming an abstract letter S.</desc>
-  <rect x="4" y="4" width="56" height="56" rx="15" fill="#071017"/>
-  <path d="M47 17H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17" fill="none" stroke="#71F1C4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <desc>Four graph nodes joined by an S-shaped edge: the SUPEREC system map mark.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1720"/>
+      <stop offset="1" stop-color="#050c12"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93f6d2"/>
+      <stop offset="1" stop-color="#3fd39c"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bg)"/>
+  <rect x="5" y="5" width="54" height="54" rx="14" fill="none" stroke="#71f1c4" stroke-opacity="0.16"/>
+  <path d="M47 18H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17"
+        fill="none" stroke="#71f1c4" stroke-opacity="0.14" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 18H23c-5 0-8 3-8 7s3 7 8 7h18c5 0 8 3 8 7s-3 7-8 7H17"
+        fill="none" stroke="url(#edge)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="25" r="5" fill="#050c12" stroke="url(#edge)" stroke-width="3"/>
+  <circle cx="49" cy="39" r="5" fill="#050c12" stroke="url(#edge)" stroke-width="3"/>
+  <circle cx="17" cy="46" r="5" fill="#050c12" stroke="url(#edge)" stroke-width="3"/>
+  <circle cx="47" cy="18" r="5.5" fill="url(#edge)"/>
+  <circle cx="15" cy="25" r="1.6" fill="#93f6d2"/>
+  <circle cx="49" cy="39" r="1.6" fill="#93f6d2"/>
+  <circle cx="17" cy="46" r="1.6" fill="#93f6d2"/>
 </svg>
