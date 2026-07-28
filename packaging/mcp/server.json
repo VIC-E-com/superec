@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.vic-e-com/superec",
+  "description": "Read-only SUPEREC system-map tools over sealed records: inspect, validate, graph queries (blast-radius, governs, owners, path, node), bounded context packs, and diagram reports. Allowlist-only file access; every result carries the contentTrust envelope.",
+  "title": "SUPEREC system map",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/VIC-E-com/superec",
+    "source": "github"
+  },
+  "websiteUrl": "https://superec.vic-e.com",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/VIC-E-com/superec/main/docs/assets/superec-icon.svg",
+      "mimeType": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/vic-e-com/superec:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        },
+        {
+          "type": "named",
+          "name": "--allow",
+          "description": "SUPEREC record the server may read; repeatable",
+          "isRequired": true
+        }
+      ]
+    }
+  ]
+}

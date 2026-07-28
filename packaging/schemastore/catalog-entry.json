@@ -1,0 +1,8 @@
+{
+  "name": "SUPEREC system map",
+  "description": "Sealed, graph-native system map: typed resources, evidence-linked relationships with states, findings, extensions, and a SHA-256 integrity digest over RFC 8785 canonical JSON.",
+  "fileMatch": [
+    "*.superec"
+  ],
+  "url": "https://raw.githubusercontent.com/VIC-E-com/superec/main/schemas/0.1.0/superec.schema.json"
+}

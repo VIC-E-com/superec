@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+PackageIdentifier: VIC-E-com.superec
+PackageVersion: @@VERSION@@
+InstallerType: portable
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-windows-amd64.exe
+    InstallerSha256: @@WINDOWS_AMD64@@
+  - Architecture: arm64
+    InstallerUrl: https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-windows-arm64.exe
+    InstallerSha256: @@WINDOWS_ARM64@@
+ManifestType: installer
+ManifestVersion: 1.9.0

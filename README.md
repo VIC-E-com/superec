@@ -39,6 +39,80 @@ A conforming `.superec` file is:
 - explicit that embedded content is untrusted data, never AI instructions;
 - usable without DepVerify or any VIC-E.com service.
 
+## Install
+
+**Pre-built binaries** (Windows, macOS, Linux · amd64 + arm64) ship with every
+[release](https://github.com/VIC-E-com/superec/releases). Download
+`superec-<version>-<os>-<arch>` and verify it against the release's
+`SHA256SUMS`:
+
+```sh
+# Linux / macOS example (adjust os-arch)
+curl -fsSLO https://github.com/VIC-E-com/superec/releases/download/v0.1.0/superec-0.1.0-linux-amd64
+curl -fsSLO https://github.com/VIC-E-com/superec/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+chmod +x superec-0.1.0-linux-amd64 && sudo mv superec-0.1.0-linux-amd64 /usr/local/bin/superec
+```
+
+**With Go 1.25+:**
+
+```sh
+go install github.com/VIC-E-com/superec/cmd/superec@latest
+```
+
+**From source:**
+
+```sh
+git clone https://github.com/VIC-E-com/superec
+cd superec && go build -o superec ./cmd/superec
+```
+
+The TypeScript SDK scaffold lives in [typescript/](typescript/README.md);
+the Go SDK is `go get github.com/VIC-E-com/superec`.
+
+## Get started in 60 seconds
+
+**1. Map your project.** Point the exporter at any supported repository —
+no config, no service:
+
+```sh
+superec export golang --root . --output system.superec   # or: npm, dotnet, maven, pypi, cargo
+```
+
+**2. Seal and check it.** Every record is digest-sealed; validation is strict,
+advisories are explicit:
+
+```sh
+superec validate --advisory system.superec
+superec inspect system.superec
+```
+
+**3. See the system.** A deterministic, size-safe Mermaid diagram plus a
+machine report:
+
+```sh
+superec diagram --detail auto --output architecture.mmd --report-json system.superec
+```
+
+**4. Ask questions.** Evidence-cited graph primitives and a bounded,
+LLM-ready context pack:
+
+```sh
+superec query blast-radius --from superec:package:openssl --states resolved,observed system.superec
+superec context --budget-bytes 65536 system.superec
+```
+
+**5. Put it to work.** Serve it to agents over MCP, or gate changes in CI:
+
+```sh
+superec mcp --allow system.superec
+superec diff --json manifest.superec system.superec
+```
+
+The [agent-manifest GitHub Action](docs/agent-manifest.md) produces the map
+on every commit with opt-in diff gates. Full command reference:
+[docs/cli-api.md](docs/cli-api.md).
+
 ## Showcase: the map beats raw source for AI documentation
 
 A controlled experiment on the real [tsenart/vegeta](https://github.com/tsenart/vegeta)

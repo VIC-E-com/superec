@@ -1,0 +1,36 @@
+class Superec < Formula
+  desc "Sealed, graph-native system map CLI"
+  homepage "https://github.com/VIC-E-com/superec"
+  version "@@VERSION@@"
+  license "Apache-2.0"
+
+  on_macos do
+    on_intel do
+      url "https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-darwin-amd64"
+      sha256 "@@DARWIN_AMD64@@"
+    end
+    on_arm do
+      url "https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-darwin-arm64"
+      sha256 "@@DARWIN_ARM64@@"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-linux-amd64"
+      sha256 "@@LINUX_AMD64@@"
+    end
+    on_arm do
+      url "https://github.com/VIC-E-com/superec/releases/download/v@@VERSION@@/superec-@@VERSION@@-linux-arm64"
+      sha256 "@@LINUX_ARM64@@"
+    end
+  end
+
+  def install
+    bin.install Dir["superec-*"].first => "superec"
+  end
+
+  test do
+    assert_match version.to_s, shell_output("#{bin}/superec version")
+  end
+end

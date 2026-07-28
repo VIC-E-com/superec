@@ -1,0 +1,11 @@
+.git
+.github
+bin
+coverage
+dist
+typescript/node_modules
+typescript/dist
+experiments
+*.coverprofile
+.dockerignore
+Dockerfile
