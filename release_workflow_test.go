@@ -14,6 +14,9 @@ func TestReleaseWorkflowSignsWindowsBeforePublishing(t *testing.T) {
 		"runs-on: windows-2025",
 		"environment: release-signing",
 		"id-token: write",
+		"AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}",
+		"AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}",
+		"AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}",
 		"Azure/login@532459ea530d8321f2fb9bb10d1e0bcf23869a43",
 		"Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82",
 		"endpoint: https://eus.codesigning.azure.net/",
@@ -41,6 +44,18 @@ func TestReleaseWorkflowSignsWindowsBeforePublishing(t *testing.T) {
 	if strings.Count(workflow, "id-token: write") != 1 {
 		t.Fatal("OIDC token permission must exist only in the Windows signing job")
 	}
+	if strings.Count(workflow, "environment: release-signing") != 2 {
+		t.Fatal("both platform signing jobs must use the protected release-signing environment")
+	}
+	for _, secretReference := range []string{
+		"secrets.AZURE_CLIENT_ID",
+		"secrets.AZURE_TENANT_ID",
+		"secrets.AZURE_SUBSCRIPTION_ID",
+	} {
+		if strings.Contains(workflow, secretReference) {
+			t.Errorf("non-secret Azure identifier must use an environment variable, found %q", secretReference)
+		}
+	}
 	if strings.Count(workflow, "contents: write") != 1 {
 		t.Fatal("release content write permission must exist only in the publish job")
 	}
@@ -52,6 +67,35 @@ func TestReleaseWorkflowSignsWindowsBeforePublishing(t *testing.T) {
 		if !strings.Contains(publish, "      - "+dependency) {
 			t.Errorf("publish job does not depend on %s", dependency)
 		}
+	}
+}
+
+func TestMacOSSigningValidatesCertificateBeforeImport(t *testing.T) {
+	workflow := readReleaseContractFile(t, ".github/workflows/release.yml")
+	required := []string{
+		"APPLE_DEVELOPER_ID_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}",
+		"APPLE_DEVELOPER_ID_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_PASSWORD }}",
+		"APPLE_DEVELOPER_ID: ${{ vars.APPLE_DEVELOPER_ID }}",
+		"APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}",
+		"set -euo pipefail",
+		"tr -d '[:space:]'",
+		"openssl pkcs12 -in \"$certificate_path\"",
+		"-passin env:APPLE_DEVELOPER_ID_PASSWORD -noout",
+		"security import \"$certificate_path\"",
+		"security find-identity -v -p codesigning",
+		"trap cleanup EXIT",
+		"security delete-keychain",
+	}
+	for _, value := range required {
+		if !strings.Contains(workflow, value) {
+			t.Errorf("macOS signing workflow missing %q", value)
+		}
+	}
+	if strings.Contains(workflow, "echo \"$APPLE_DEVELOPER_ID_P12_BASE64\"") {
+		t.Fatal("certificate secret must not be decoded through echo")
+	}
+	if strings.Index(workflow, "openssl pkcs12") > strings.Index(workflow, "security import") {
+		t.Fatal("PKCS#12 structure and password must be validated before keychain import")
 	}
 }
 
@@ -92,7 +136,10 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 		"Artifact Signing Certificate Profile Signer",
 		"repo:VIC-E-com/superec:environment:release-signing",
 		"api://AzureADTokenExchange",
-		"No client secret",
+		"No Azure client secret",
+		"APPLE_DEVELOPER_ID_P12_BASE64",
+		"Base64 is",
+		"transport encoding, not encryption",
 	} {
 		if !strings.Contains(runbook, value) {
 			t.Errorf("release signing runbook missing %q", value)

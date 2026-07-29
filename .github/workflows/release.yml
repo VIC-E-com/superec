@@ -67,6 +67,7 @@ jobs:
   sign-macos:
     needs: build
     runs-on: macos-latest
+    environment: release-signing
     permissions:
       contents: read
     steps:
@@ -92,30 +93,65 @@ jobs:
           done
           test "$(find signed-macos -maxdepth 1 -type f | wc -l | tr -d ' ')" = 2
 
-      - name: Import Developer ID certificate
+      - name: Sign and notarize macOS binaries
         if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+        shell: bash
         env:
           APPLE_DEVELOPER_ID_P12_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_P12_BASE64 }}
           APPLE_DEVELOPER_ID_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_PASSWORD }}
-        run: |
-          echo "$APPLE_DEVELOPER_ID_P12_BASE64" | base64 --decode > certificate.p12
-          security create-keychain -p build build.keychain
-          security default-keychain -s build.keychain
-          security unlock-keychain -p build build.keychain
-          security import certificate.p12 -k build.keychain \
-            -P "$APPLE_DEVELOPER_ID_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,com.apple: \
-            -s -k build build.keychain
-          rm -f certificate.p12
-
-      - name: Sign and notarize macOS binaries
-        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
-        env:
-          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+          APPLE_DEVELOPER_ID: ${{ vars.APPLE_DEVELOPER_ID }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: ./scripts/sign-macos.sh "${{ needs.build.outputs.version }}" signed-macos/
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+
+          : "${APPLE_DEVELOPER_ID_P12_BASE64:?Configure APPLE_DEVELOPER_ID_P12_BASE64 as a release-signing environment secret}"
+          : "${APPLE_DEVELOPER_ID_PASSWORD:?Configure APPLE_DEVELOPER_ID_PASSWORD as a release-signing environment secret}"
+          : "${APPLE_DEVELOPER_ID:?Configure APPLE_DEVELOPER_ID as a release-signing environment variable}"
+          : "${APPLE_ID:?Configure APPLE_ID as a release-signing environment secret}"
+          : "${APPLE_APP_SPECIFIC_PASSWORD:?Configure APPLE_APP_SPECIFIC_PASSWORD as a release-signing environment secret}"
+          : "${APPLE_TEAM_ID:?Configure APPLE_TEAM_ID as a release-signing environment variable}"
+
+          certificate_path="$RUNNER_TEMP/superec-developer-id.p12"
+          keychain_path="$RUNNER_TEMP/superec-signing.keychain-db"
+          keychain_password="$(openssl rand -base64 32)"
+          echo "::add-mask::$keychain_password"
+
+          cleanup() {
+            rm -f -- "$certificate_path"
+            security delete-keychain "$keychain_path" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+
+          compact_certificate="$(printf '%s' "$APPLE_DEVELOPER_ID_P12_BASE64" | tr -d '[:space:]')"
+          test -n "$compact_certificate" || {
+            echo "::error::APPLE_DEVELOPER_ID_P12_BASE64 resolved to an empty value. Store it as a release-signing environment secret, not a variable."
+            exit 1
+          }
+          printf '%s' "$compact_certificate" | base64 --decode > "$certificate_path"
+          unset compact_certificate APPLE_DEVELOPER_ID_P12_BASE64
+          test -s "$certificate_path" || {
+            echo "::error::Decoded Developer ID PKCS#12 file is empty."
+            exit 1
+          }
+          openssl pkcs12 -in "$certificate_path" \
+            -passin env:APPLE_DEVELOPER_ID_PASSWORD -noout
+
+          security create-keychain -p "$keychain_password" "$keychain_path"
+          security set-keychain-settings -lut 21600 "$keychain_path"
+          security unlock-keychain -p "$keychain_password" "$keychain_path"
+          security import "$certificate_path" -k "$keychain_path" \
+            -P "$APPLE_DEVELOPER_ID_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,com.apple: \
+            -s -k "$keychain_password" "$keychain_path"
+          security default-keychain -d user -s "$keychain_path"
+          security list-keychains -d user -s "$keychain_path"
+          security find-identity -v -p codesigning "$keychain_path" |
+            grep -F -- "$APPLE_DEVELOPER_ID"
+
+          ./scripts/sign-macos.sh \
+            "${{ needs.build.outputs.version }}" signed-macos/
 
       - name: Report unsigned macOS fallback
         if: ${{ vars.APPLE_SIGNING_ENABLED != 'true' }}
@@ -168,9 +204,9 @@ jobs:
       - name: Validate Azure OIDC signing configuration
         shell: pwsh
         env:
-          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           AZURE_SIGNING_CERTIFICATE_PROFILE: ${{ vars.AZURE_SIGNING_CERTIFICATE_PROFILE }}
         run: |
           $ErrorActionPreference = 'Stop'
@@ -192,9 +228,9 @@ jobs:
       - name: Authenticate to Azure with GitHub OIDC
         uses: Azure/login@532459ea530d8321f2fb9bb10d1e0bcf23869a43 # v3
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Sign Windows binaries with Azure Artifact Signing
         uses: Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0

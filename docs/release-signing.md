@@ -30,8 +30,16 @@ The release workflow uses GitHub OpenID Connect (OIDC) and a protected GitHub
 environment. Azure issues a short-lived token for one approved workflow run.
 The certificate private key remains in Azure-managed signing infrastructure.
 
-No client secret, PFX, certificate private key, user password, or signing token
-is stored in GitHub. Do not add any of them as repository secrets.
+No Azure client secret, Azure signing certificate, or long-lived Azure token is
+stored in GitHub. Do not create an Azure client secret; GitHub authenticates to
+Azure only through OIDC.
+
+Apple Developer ID signing requires an encrypted PKCS#12 export containing the
+Apple certificate and private key. Its Base64 representation and password are
+stored as separate protected `release-signing` environment secrets. Base64 is
+transport encoding, not encryption. The workflow validates the PKCS#12 before
+import, uses an ephemeral random-password keychain, and deletes both the
+decoded file and keychain before the signing step exits.
 
 The release pipeline is intentionally ordered:
 
@@ -137,25 +145,60 @@ Recommended protection:
 4. Keep environment administrator bypass disabled for normal releases.
 5. Protect the `v*` tag pattern against deletion and unauthorized creation.
 
-Add these environment secrets:
+Add these environment variables:
 
-| Secret | Value |
+| Variable | Value |
 | --- | --- |
 | `AZURE_CLIENT_ID` | Entra application client ID |
 | `AZURE_TENANT_ID` | Entra directory tenant ID |
 | `AZURE_SUBSCRIPTION_ID` | `285ce438-734a-4120-a708-687711c65921` |
-
-Add this environment variable:
-
-| Variable | Value |
-| --- | --- |
 | `AZURE_SIGNING_CERTIFICATE_PROFILE` | Exact active certificate-profile name from account `VIC-E` |
+| `APPLE_SIGNING_ENABLED` | `true` |
+| `APPLE_DEVELOPER_ID` | Full identity from `security find-identity -v -p codesigning` |
+| `APPLE_TEAM_ID` | 10-character Apple Developer Team ID |
+
+Add these environment secrets:
+
+| Secret | Value |
+| --- | --- |
+| `APPLE_DEVELOPER_ID_P12_BASE64` | Single-line Base64 of the encrypted Developer ID PKCS#12 file |
+| `APPLE_DEVELOPER_ID_PASSWORD` | Password used when exporting the PKCS#12 file |
+| `APPLE_ID` | Apple ID used for notarization |
+| `APPLE_APP_SPECIFIC_PASSWORD` | Apple app-specific password for notarization |
 
 The endpoint and signing-account name are fixed in the reviewed workflow. The
 workflow validates every GUID and the profile-name syntax before requesting an
-Azure token.
+Azure token. Non-secret Azure identifiers belong under **Variables**, not
+**Secrets**. Apple credentials and the PKCS#12 payload belong under
+**Environment secrets**, never under Variables.
 
-## 6. Review action and permission controls
+Both `sign-macos` and `sign-windows` declare `environment: release-signing`.
+Values configured only as repository variables remain distinct from secrets:
+`${{ vars.NAME }}` cannot satisfy `${{ secrets.NAME }}`. Copy each value to the
+exact location above, verify one release, and then remove obsolete duplicates.
+
+## 6. Validate the Apple PKCS#12 before uploading
+
+On the trusted Mac where the certificate was exported:
+
+```bash
+test -s developer-id.p12
+openssl pkcs12 -in developer-id.p12 -passin pass:"$P12_PASSWORD" -noout
+base64 < developer-id.p12 | tr -d '\r\n' > developer-id.p12.base64
+```
+
+Copy only the contents of `developer-id.p12.base64` into the
+`APPLE_DEVELOPER_ID_P12_BASE64` environment secret. Do not include quotes,
+shell prompts, labels, Markdown fences, or the filename. Store
+`P12_PASSWORD` separately as `APPLE_DEVELOPER_ID_PASSWORD`, then securely
+remove the temporary Base64 file.
+
+The release workflow repeats structural and password validation before
+keychain import. An empty secret now fails with an explicit configuration
+message. Malformed Base64 fails during decoding. A wrong password or invalid
+PKCS#12 fails at `openssl pkcs12`, before `security import`.
+
+## 7. Review action and permission controls
 
 The privileged release workflow grants:
 
@@ -175,7 +218,7 @@ SHAs. The Azure actions are pinned to:
 Review and update those pins through a normal pull request. Never replace them
 with a mutable branch.
 
-## 7. Release and sign
+## 8. Release and sign
 
 The normal trigger is a protected tag whose version matches `VERSION`:
 
@@ -202,7 +245,7 @@ digests. The local verifier rejects missing binaries, unexpected Windows
 architectures, reparse points, invalid Authenticode trust, absent code-signing
 EKU, and missing timestamp certificates.
 
-## 8. Verify downloaded Windows binaries independently
+## 9. Verify downloaded Windows binaries independently
 
 Download both Windows binaries and `SHA256SUMS` from the completed GitHub
 release. Verify checksums first:
@@ -242,7 +285,7 @@ signtool verify /pa /all /v .\superec-0.1.0-windows-arm64.exe
 Do not approve a release when either architecture is unsigned, untrusted,
 untimestamped, absent from `SHA256SUMS`, or has a mismatched checksum.
 
-## 9. Audit and incident response
+## 10. Audit and incident response
 
 For each release, retain or link:
 
