@@ -44,7 +44,9 @@ A conforming `.superec` file is:
 **Pre-built binaries** (Windows, macOS, Linux · amd64 + arm64) ship with every
 [release](https://github.com/VIC-E-com/superec/releases). Download
 `superec-<version>-<os>-<arch>` and verify it against the release's
-`SHA256SUMS`:
+`SHA256SUMS`. Windows executables are Authenticode-signed and RFC 3161
+timestamped through Azure Artifact Signing; see
+[release signing](docs/release-signing.md):
 
 ```sh
 # Linux / macOS example (adjust os-arch)

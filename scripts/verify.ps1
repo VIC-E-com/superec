@@ -9,6 +9,7 @@ $coverageDirectory = Join-Path $repositoryRoot 'coverage'
 Push-Location $repositoryRoot
 try {
     & (Join-Path $PSScriptRoot 'check-version.ps1') -Version ((Get-Content VERSION -Raw).Trim())
+    & (Join-Path $PSScriptRoot 'test-windows-signing.ps1')
 
     $unformatted = @(gofmt -l .)
     if ($LASTEXITCODE -ne 0) { throw 'gofmt inspection failed.' }

@@ -7,6 +7,8 @@ Versioning; specification stability is separate from SDK package stability.
 
 ### Added
 
+- Azure Artifact Signing for both Windows release architectures through GitHub OIDC, protected-environment approval, immutable action pins, mandatory Authenticode/RFC 3161 verification, and race-free final checksums assembled only after platform signing.
+
 - Initial repository structure, governance, security policy, and Apache-2.0
   licensing.
 - SUPEREC `0.1.0` workspace and graph model.

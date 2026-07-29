@@ -11,17 +11,17 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.release.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version-file: go.mod
           cache: true
@@ -35,9 +35,10 @@ jobs:
           else
             version="${GITHUB_REF_NAME#v}"
           fi
-          case "$version" in
-            ''|*[!0-9A-Za-z.-]*) echo "Invalid release version: $version" >&2; exit 2 ;;
-          esac
+          printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' || {
+            echo "Invalid release version: $version" >&2
+            exit 2
+          }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Verify release surfaces
@@ -49,100 +50,47 @@ jobs:
         working-directory: typescript
         run: npm ci && npm test
 
-      - name: Build release matrix
+      - name: Build unsigned release matrix
         env:
           SKIP_VERIFY: "1"
         run: ./scripts/build.sh
 
-      - name: Publish GitHub Release
-        shell: sh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -eu
-          version="${{ steps.release.outputs.version }}"
-          tag="v$version"
-          flags=""
-          case "$version" in *-*) flags="--prerelease" ;; esac
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" dist/"$version"/* --clobber
-          else
-            # shellcheck disable=SC2086
-            gh release create "$tag" dist/"$version"/* \
-              --title "SUPEREC $version" \
-              --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Binaries carry SHA256SUMS for verification." \
-              $flags
-          fi
-
-      - name: Render package manifests from release checksums
-        run: ./packaging/render.sh dist/"${{ steps.release.outputs.version }}"
-
-      - name: Attach package manifests to the release
-        shell: sh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release upload "v${{ steps.release.outputs.version }}" \
-            dist/"${{ steps.release.outputs.version }}"/packaging/* \
-            --clobber
-
-  container:
-    needs: release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: docker/setup-buildx-action@v3
-
-      - uses: docker/login-action@v3
+      - name: Retain unsigned inputs for platform signing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: docker/metadata-action@v5
-        id: meta
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=raw,value=latest,enable=${{ !contains(needs.release.outputs.version, '-') }}
-
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: true
-          provenance: mode=max
-          sbom: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            VERSION=${{ needs.release.outputs.version }}
+          name: superec-unsigned-${{ steps.release.outputs.version }}
+          path: dist/${{ steps.release.outputs.version }}/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
 
   sign-macos:
-    needs: release
+    needs: build
     runs-on: macos-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - name: Download darwin release assets and checksums
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download unsigned release inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-unsigned-${{ needs.build.outputs.version }}
+          path: unsigned
+
+      - name: Isolate exact macOS binaries
+        shell: bash
         run: |
-          gh release download "v${{ needs.release.outputs.version }}" \
-            --dir signed \
-            --pattern "superec-*-darwin-*"
-          gh release download "v${{ needs.release.outputs.version }}" \
-            --dir . \
-            --pattern "SHA256SUMS" \
-            --clobber
-          echo "Downloaded darwin binaries:"
-          ls -la signed/superec-*-darwin-*
+          set -euo pipefail
+          version="${{ needs.build.outputs.version }}"
+          mkdir signed-macos
+          for arch in amd64 arm64; do
+            source="unsigned/superec-$version-darwin-$arch"
+            test -f "$source"
+            test ! -L "$source"
+            cp -- "$source" signed-macos/
+          done
+          test "$(find signed-macos -maxdepth 1 -type f | wc -l | tr -d ' ')" = 2
 
       - name: Import Developer ID certificate
         if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
@@ -160,39 +108,237 @@ jobs:
             -s -k build build.keychain
           rm -f certificate.p12
 
-      - name: Sign and notarize
+      - name: Sign and notarize macOS binaries
         if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
         env:
           APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: ./scripts/sign-macos.sh "${{ needs.release.outputs.version }}" signed/
+        run: ./scripts/sign-macos.sh "${{ needs.build.outputs.version }}" signed-macos/
 
-      - name: Update checksums for signed binaries
-        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+      - name: Report unsigned macOS fallback
+        if: ${{ vars.APPLE_SIGNING_ENABLED != 'true' }}
         run: |
-          for binary in signed/superec-*-darwin-*; do
-            name=$(basename "$binary")
-            hash=$(shasum -a 256 "$binary" | awk '{print $1}')
-            # Replace only this binary's line in the full 6-target SHA256SUMS.
-            sed -i '' "s|^[0-9a-f]\{64\}  $name\$|$hash  $name|" SHA256SUMS
-          done
-          echo "Updated checksums:"
-          grep darwin SHA256SUMS
+          echo "::warning::macOS signing skipped because APPLE_SIGNING_ENABLED is not 'true'."
+          echo "Windows signing remains mandatory. See docs/release-signing.md."
 
-      - name: Re-upload signed binaries and updated checksums
-        if: ${{ vars.APPLE_SIGNING_ENABLED == 'true' }}
+      - name: Retain final macOS binaries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: superec-darwin-final-${{ needs.build.outputs.version }}
+          path: signed-macos/superec-*-darwin-*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  sign-windows:
+    needs: build
+    runs-on: windows-2025
+    environment: release-signing
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Download unsigned release inputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-unsigned-${{ needs.build.outputs.version }}
+          path: unsigned
+
+      - name: Isolate exact Windows binaries
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = '${{ needs.build.outputs.version }}'
+          New-Item -ItemType Directory -Path signed-windows | Out-Null
+          foreach ($arch in @('amd64', 'arm64')) {
+            $source = Join-Path unsigned "superec-$version-windows-$arch.exe"
+            $item = Get-Item -LiteralPath $source
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+              throw "Refusing reparse-point release input: $source"
+            }
+            Copy-Item -LiteralPath $source -Destination signed-windows
+          }
+          $actual = @(Get-ChildItem -LiteralPath signed-windows -File)
+          if ($actual.Count -ne 2) { throw "Expected exactly two Windows binaries, found $($actual.Count)." }
+
+      - name: Validate Azure OIDC signing configuration
+        shell: pwsh
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          AZURE_SIGNING_CERTIFICATE_PROFILE: ${{ vars.AZURE_SIGNING_CERTIFICATE_PROFILE }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($name in @('AZURE_CLIENT_ID', 'AZURE_TENANT_ID', 'AZURE_SUBSCRIPTION_ID', 'AZURE_SIGNING_CERTIFICATE_PROFILE')) {
+            $value = [Environment]::GetEnvironmentVariable($name)
+            if ([string]::IsNullOrWhiteSpace($value)) { throw "$name is required in the release-signing environment." }
+          }
+          foreach ($name in @('AZURE_CLIENT_ID', 'AZURE_TENANT_ID', 'AZURE_SUBSCRIPTION_ID')) {
+            $value = [Environment]::GetEnvironmentVariable($name)
+            $parsed = [Guid]::Empty
+            if (-not [Guid]::TryParse($value, [ref]$parsed) -or $parsed -eq [Guid]::Empty) {
+              throw "$name must be a non-empty GUID."
+            }
+          }
+          if ($env:AZURE_SIGNING_CERTIFICATE_PROFILE -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$') {
+            throw 'AZURE_SIGNING_CERTIFICATE_PROFILE contains unsupported characters.'
+          }
+
+      - name: Authenticate to Azure with GitHub OIDC
+        uses: Azure/login@532459ea530d8321f2fb9bb10d1e0bcf23869a43 # v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Sign Windows binaries with Azure Artifact Signing
+        uses: Azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: https://eus.codesigning.azure.net/
+          signing-account-name: VIC-E
+          certificate-profile-name: ${{ vars.AZURE_SIGNING_CERTIFICATE_PROFILE }}
+          files: |
+            ${{ github.workspace }}\signed-windows\superec-${{ needs.build.outputs.version }}-windows-amd64.exe
+            ${{ github.workspace }}\signed-windows\superec-${{ needs.build.outputs.version }}-windows-arm64.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: SUPEREC command-line interface
+          description-url: https://github.com/${{ github.repository }}/releases/tag/v${{ needs.build.outputs.version }}
+          exclude-environment-credential: true
+          exclude-workload-identity-credential: true
+          exclude-managed-identity-credential: true
+          exclude-shared-token-cache-credential: true
+          exclude-visual-studio-credential: true
+          exclude-visual-studio-code-credential: true
+          exclude-azure-cli-credential: false
+          exclude-azure-powershell-credential: true
+          exclude-azure-developer-cli-credential: true
+          exclude-interactive-browser-credential: true
+          timeout: 600
+          batch-size: 0
+          cache-dependencies: true
+          trace: false
+
+      - name: Verify Authenticode and RFC 3161 timestamps
+        shell: pwsh
+        run: |
+          ./scripts/verify-windows-signatures.ps1 `
+            -Version '${{ needs.build.outputs.version }}' `
+            -BinaryDirectory signed-windows
+
+      - name: Retain signed Windows binaries
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: superec-windows-signed-${{ needs.build.outputs.version }}
+          path: signed-windows/superec-*-windows-*.exe
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    needs:
+      - build
+      - sign-macos
+      - sign-windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Download unsigned release base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-unsigned-${{ needs.build.outputs.version }}
+          path: final
+
+      - name: Download final macOS binaries
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-darwin-final-${{ needs.build.outputs.version }}
+          path: signed-macos
+
+      - name: Download signed Windows binaries
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-windows-signed-${{ needs.build.outputs.version }}
+          path: signed-windows
+
+      - name: Assemble signed release and rebuild final checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${{ needs.build.outputs.version }}"
+          for arch in amd64 arm64; do
+            cp -- "signed-macos/superec-$version-darwin-$arch" final/
+            cp -- "signed-windows/superec-$version-windows-$arch.exe" final/
+          done
+          sh ./scripts/rebuild-release-checksums.sh final "$version"
+          ./packaging/render.sh final
+          cat final/SHA256SUMS
+
+      - name: Publish final GitHub release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload "v${{ needs.release.outputs.version }}" \
-            signed/superec-*-darwin-* \
-            SHA256SUMS \
-            --clobber
+          set -euo pipefail
+          version="${{ needs.build.outputs.version }}"
+          tag="v$version"
+          assets=(final/superec-* final/SHA256SUMS final/packaging/*)
+          flags=()
+          case "$version" in *-*) flags+=(--prerelease) ;; esac
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --title "SUPEREC $version" \
+              --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Windows binaries are Authenticode-signed through Azure Artifact Signing; all binaries carry final SHA-256 checksums." \
+              "${flags[@]}"
+          fi
 
-      - name: macOS signing skipped
-        if: ${{ vars.APPLE_SIGNING_ENABLED != 'true' }}
-        run: |
-          echo "::warning::macOS signing skipped: APPLE_SIGNING_ENABLED is not 'true'."
-          echo "Set the APPLE_SIGNING_ENABLED variable to 'true' and configure Apple Developer secrets. See docs/release-signing.md."
+  container:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
+        id: meta
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest,enable=${{ !contains(needs.publish.outputs.version, '-') }}
+
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            VERSION=${{ needs.publish.outputs.version }}

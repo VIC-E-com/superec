@@ -8,6 +8,7 @@ profile="$coverage_directory/sdk.coverprofile"
 
 cd "$repository_root"
 "$repository_root/scripts/check-version.sh" "$(tr -d '\r\n' < VERSION)"
+sh "$repository_root/scripts/test-release-checksums.sh"
 
 unformatted=$(gofmt -l .)
 [ -z "$unformatted" ] || {
