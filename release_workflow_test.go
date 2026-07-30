@@ -133,7 +133,6 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 	for _, value := range []string{
 		"https://eus.codesigning.azure.net/",
 		"VIC-E",
-		"285ce438-734a-4120-a708-687711c65921",
 		"AZURE_SIGNING_CERTIFICATE_PROFILE",
 		"AZURE_CLIENT_ID",
 		"AZURE_TENANT_ID",
@@ -150,6 +149,18 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 	} {
 		if !strings.Contains(runbook, value) {
 			t.Errorf("release signing runbook missing %q", value)
+		}
+	}
+	for _, privateInfrastructureDetail := range []string{
+		"285ce438-734a-4120-a708-687711c65921",
+		"/subscriptions/",
+		"resourceGroups/",
+	} {
+		if strings.Contains(runbook, privateInfrastructureDetail) {
+			t.Errorf(
+				"public release runbook exposes private infrastructure detail %q",
+				privateInfrastructureDetail,
+			)
 		}
 	}
 }

@@ -13,9 +13,6 @@ provenance/signature profile is adopted.
 | Azure service endpoint | `https://eus.codesigning.azure.net/` |
 | Signing account | `VIC-E` |
 | Certificate profile | `VIC-E` |
-| Subscription | `285ce438-734a-4120-a708-687711c65921` |
-| Resource group | `VIC-E` |
-| Azure resource | `/subscriptions/285ce438-734a-4120-a708-687711c65921/resourceGroups/VIC-E/providers/Microsoft.CodeSigning/codesigningaccounts/VIC-E` |
 | Region | `eastus` |
 | GitHub environment | `release-signing` |
 
@@ -94,7 +91,7 @@ Record:
 
 - application (client) ID;
 - directory (tenant) ID;
-- subscription ID `285ce438-734a-4120-a708-687711c65921`.
+- subscription ID for the Azure subscription containing the signing account.
 
 Do not create a client secret. The application authenticates only through a
 GitHub federated credential.
@@ -151,7 +148,7 @@ Add these environment variables:
 | --- | --- |
 | `AZURE_CLIENT_ID` | Entra application client ID |
 | `AZURE_TENANT_ID` | Entra directory tenant ID |
-| `AZURE_SUBSCRIPTION_ID` | `285ce438-734a-4120-a708-687711c65921` |
+| `AZURE_SUBSCRIPTION_ID` | Azure subscription containing the signing account |
 | `AZURE_SIGNING_CERTIFICATE_PROFILE` | `VIC-E` |
 | `APPLE_SIGNING_ENABLED` | `true` |
 | `APPLE_DEVELOPER_ID` | Full identity from `security find-identity -v -p codesigning` |
