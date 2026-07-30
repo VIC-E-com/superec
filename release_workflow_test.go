@@ -85,6 +85,7 @@ func TestMacOSSigningValidatesCertificateBeforeImport(t *testing.T) {
 		"security find-identity -v -p codesigning",
 		"trap cleanup EXIT",
 		"security delete-keychain",
+		"bash ./scripts/sign-macos.sh",
 	}
 	for _, value := range required {
 		if !strings.Contains(workflow, value) {
@@ -93,6 +94,9 @@ func TestMacOSSigningValidatesCertificateBeforeImport(t *testing.T) {
 	}
 	if strings.Contains(workflow, "echo \"$APPLE_DEVELOPER_ID_P12_BASE64\"") {
 		t.Fatal("certificate secret must not be decoded through echo")
+	}
+	if strings.Contains(workflow, "\n          ./scripts/sign-macos.sh") {
+		t.Fatal("macOS signing script must be invoked through Bash")
 	}
 	if strings.Index(workflow, "openssl pkcs12") > strings.Index(workflow, "security import") {
 		t.Fatal("PKCS#12 structure and password must be validated before keychain import")

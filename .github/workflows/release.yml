@@ -150,7 +150,7 @@ jobs:
           security find-identity -v -p codesigning "$keychain_path" |
             grep -F -- "$APPLE_DEVELOPER_ID"
 
-          ./scripts/sign-macos.sh \
+          bash ./scripts/sign-macos.sh \
             "${{ needs.build.outputs.version }}" signed-macos/
 
       - name: Report unsigned macOS fallback
