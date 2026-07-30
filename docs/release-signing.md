@@ -12,17 +12,17 @@ provenance/signature profile is adopted.
 | --- | --- |
 | Azure service endpoint | `https://eus.codesigning.azure.net/` |
 | Signing account | `VIC-E` |
+| Certificate profile | `VIC-E` |
 | Subscription | `285ce438-734a-4120-a708-687711c65921` |
 | Resource group | `VIC-E` |
 | Azure resource | `/subscriptions/285ce438-734a-4120-a708-687711c65921/resourceGroups/VIC-E/providers/Microsoft.CodeSigning/codesigningaccounts/VIC-E` |
 | Region | `eastus` |
 | GitHub environment | `release-signing` |
 
-The account is provisioned. A certificate-profile name was not included in the
-account information supplied to the repository. Do not guess it. Open the
-`VIC-E` Artifact Signing account in Azure Portal, select **Certificate
-profiles**, and record the exact active profile name in the GitHub environment
-variable `AZURE_SIGNING_CERTIFICATE_PROFILE`.
+The validated production certificate profile is also named `VIC-E`. Reusing
+the account name as the profile name is intentional and confirmed for this
+resource; do not rename, delete, or recreate the profile. Set the GitHub
+environment variable `AZURE_SIGNING_CERTIFICATE_PROFILE` to `VIC-E` exactly.
 
 ## Security model
 
@@ -152,7 +152,7 @@ Add these environment variables:
 | `AZURE_CLIENT_ID` | Entra application client ID |
 | `AZURE_TENANT_ID` | Entra directory tenant ID |
 | `AZURE_SUBSCRIPTION_ID` | `285ce438-734a-4120-a708-687711c65921` |
-| `AZURE_SIGNING_CERTIFICATE_PROFILE` | Exact active certificate-profile name from account `VIC-E` |
+| `AZURE_SIGNING_CERTIFICATE_PROFILE` | `VIC-E` |
 | `APPLE_SIGNING_ENABLED` | `true` |
 | `APPLE_DEVELOPER_ID` | Full identity from `security find-identity -v -p codesigning` |
 | `APPLE_TEAM_ID` | 10-character Apple Developer Team ID |

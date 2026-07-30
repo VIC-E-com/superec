@@ -14,14 +14,37 @@ if (-not $resolvedTestRoot.StartsWith($resolvedCoverage + [IO.Path]::DirectorySe
 }
 
 function New-FakeCertificate {
-    param([string]$Subject)
+    param(
+        [string]$Subject,
+        [ValidateSet('Nested', 'String', 'Oid', 'Direct')]
+        [string]$EkuShape = 'String',
+        [string[]]$EnhancedKeyUsageOids = @('1.3.6.1.5.5.7.3.3')
+    )
+
+    $usages = foreach ($oid in $EnhancedKeyUsageOids) {
+        switch ($EkuShape) {
+            'Nested' {
+                [pscustomobject]@{
+                    ObjectId = [pscustomobject]@{ Value = $oid }
+                }
+            }
+            'String' {
+                [pscustomobject]@{ ObjectId = $oid }
+            }
+            'Oid' {
+                [Security.Cryptography.Oid]::new($oid)
+            }
+            'Direct' {
+                [pscustomobject]@{ Value = $oid }
+            }
+        }
+    }
+
     [pscustomobject]@{
         Subject = $Subject
         Issuer = 'CN=Test Issuer'
         Thumbprint = ('A' * 40)
-        EnhancedKeyUsageList = @(
-            [pscustomobject]@{ ObjectId = [pscustomobject]@{ Value = '1.3.6.1.5.5.7.3.3' } }
-        )
+        EnhancedKeyUsageList = @($usages)
     }
 }
 
@@ -72,6 +95,44 @@ try {
     }
     if (@($verified | Where-Object { $_.SHA256 -notmatch '^[0-9a-f]{64}$' }).Count -ne 0) {
         throw 'Verifier did not return normalized SHA-256 evidence.'
+    }
+
+    foreach ($shape in 'Nested', 'Oid', 'Direct') {
+        $shapeSigner = New-FakeCertificate `
+            -Subject "CN=VIC-E.com $shape EKU Signer" `
+            -EkuShape $shape
+        $shapeProvider = {
+            param([string]$Path)
+            [pscustomobject]@{
+                Status = 'Valid'
+                StatusMessage = "Verified $Path."
+                SignerCertificate = $shapeSigner
+                TimeStamperCertificate = $timestamp
+            }
+        }.GetNewClosure()
+        & (Join-Path $PSScriptRoot 'verify-windows-signatures.ps1') `
+            -Version $version `
+            -BinaryDirectory $resolvedTestRoot `
+            -SignatureProvider $shapeProvider | Out-Null
+    }
+
+    $wrongUsageSigner = New-FakeCertificate `
+        -Subject 'CN=VIC-E.com Wrong EKU Signer' `
+        -EnhancedKeyUsageOids @('1.3.6.1.5.5.7.3.1')
+    $wrongUsageProvider = {
+        param([string]$Path)
+        [pscustomobject]@{
+            Status = 'Valid'
+            StatusMessage = 'Signature verified with wrong EKU.'
+            SignerCertificate = $wrongUsageSigner
+            TimeStamperCertificate = $timestamp
+        }
+    }.GetNewClosure()
+    Assert-Fails -MessagePattern 'does not permit code signing' -Action {
+        & (Join-Path $PSScriptRoot 'verify-windows-signatures.ps1') `
+            -Version $version `
+            -BinaryDirectory $resolvedTestRoot `
+            -SignatureProvider $wrongUsageProvider
     }
 
     $notSignedProvider = {

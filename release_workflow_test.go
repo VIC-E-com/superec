@@ -108,6 +108,8 @@ func TestWindowsSigningVerifierIsFailClosed(t *testing.T) {
 		"Status -cne 'Valid'",
 		"SignerCertificate",
 		"TimeStamperCertificate",
+		"Get-CertificateEnhancedKeyUsageOids",
+		"X509EnhancedKeyUsageExtension",
 		"1.3.6.1.5.5.7.3.3",
 		"Get-FileHash",
 		"ReparsePoint",
@@ -117,6 +119,9 @@ func TestWindowsSigningVerifierIsFailClosed(t *testing.T) {
 		}
 	}
 
+	if strings.Contains(verifier, ".ObjectId.Value") {
+		t.Fatal("Windows verifier must not assume one PowerShell EKU object shape")
+	}
 	windowsVerify := readReleaseContractFile(t, "scripts/verify.ps1")
 	if !strings.Contains(windowsVerify, "test-windows-signing.ps1") {
 		t.Fatal("Windows verification does not execute signing regression tests")
@@ -137,6 +142,8 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 		"repo:VIC-E-com/superec:environment:release-signing",
 		"api://AzureADTokenExchange",
 		"No Azure client secret",
+		"| Certificate profile | `VIC-E` |",
+		"`AZURE_SIGNING_CERTIFICATE_PROFILE` to `VIC-E` exactly",
 		"APPLE_DEVELOPER_ID_P12_BASE64",
 		"Base64 is",
 		"transport encoding, not encryption",

@@ -9,6 +9,80 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
+function Get-CertificateEnhancedKeyUsageOids {
+    [CmdletBinding()]
+    param([Parameter(Mandatory)][object]$Certificate)
+
+    $oids = [Collections.Generic.HashSet[string]]::new(
+        [StringComparer]::Ordinal
+    )
+    $usageListProperty = $Certificate.PSObject.Properties[
+        'EnhancedKeyUsageList'
+    ]
+    if ($null -ne $usageListProperty) {
+        foreach ($usage in @($usageListProperty.Value)) {
+            if ($null -eq $usage) { continue }
+
+            $candidates = [Collections.Generic.List[object]]::new()
+            $candidates.Add($usage)
+            $objectIdProperty = $usage.PSObject.Properties['ObjectId']
+            if ($null -ne $objectIdProperty -and
+                $null -ne $objectIdProperty.Value) {
+                $candidates.Add($objectIdProperty.Value)
+            }
+
+            foreach ($candidate in $candidates) {
+                if ($null -eq $candidate) { continue }
+                $value = if ($candidate -is [string]) {
+                    [string]$candidate
+                } else {
+                    $valueProperty = $candidate.PSObject.Properties['Value']
+                    if ($null -eq $valueProperty) { continue }
+                    [string]$valueProperty.Value
+                }
+                $value = $value.Trim()
+                if ($value -match '^[0-9]+(?:\.[0-9]+)+$') {
+                    $null = $oids.Add($value)
+                }
+            }
+        }
+    }
+
+    if ($oids.Count -eq 0) {
+        $extensionsProperty = $Certificate.PSObject.Properties['Extensions']
+        if ($null -ne $extensionsProperty) {
+            foreach ($extension in @($extensionsProperty.Value)) {
+                if ($null -eq $extension) { continue }
+                $oidProperty = $extension.PSObject.Properties['Oid']
+                if ($null -eq $oidProperty -or
+                    $null -eq $oidProperty.Value -or
+                    [string]$oidProperty.Value.Value -cne '2.5.29.37') {
+                    continue
+                }
+
+                $ekuExtension = if (
+                    $extension -is [Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension]
+                ) {
+                    $extension
+                } else {
+                    [Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension]::new(
+                        $extension,
+                        [bool]$extension.Critical
+                    )
+                }
+                foreach ($oid in $ekuExtension.EnhancedKeyUsages) {
+                    if ($null -ne $oid.Value -and
+                        $oid.Value -match '^[0-9]+(?:\.[0-9]+)+$') {
+                        $null = $oids.Add($oid.Value)
+                    }
+                }
+            }
+        }
+    }
+
+    @($oids)
+}
+
 if ($Version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$') {
     throw "Version '$Version' is not valid release SemVer."
 }
@@ -73,8 +147,8 @@ $results = foreach ($name in $expectedNames) {
     }
 
     $enhancedKeyUsages = @(
-        $signature.SignerCertificate.EnhancedKeyUsageList |
-            ForEach-Object { $_.ObjectId.Value }
+        Get-CertificateEnhancedKeyUsageOids `
+            -Certificate $signature.SignerCertificate
     )
     if ($enhancedKeyUsages -cnotcontains $codeSigningOID) {
         throw "Authenticode signer for $name does not permit code signing ($codeSigningOID)."
