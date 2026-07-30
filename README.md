@@ -45,7 +45,8 @@ A conforming `.superec` file is:
 [release](https://github.com/VIC-E-com/superec/releases). Download
 `superec-<version>-<os>-<arch>` and verify it against the release's
 `SHA256SUMS`. Windows executables are Authenticode-signed and RFC 3161
-timestamped through Azure Artifact Signing; see
+timestamped through Azure Artifact Signing. Binaries produced by the current
+release workflow also have keyless GitHub build provenance; see
 [release signing](docs/release-signing.md):
 
 ```sh
@@ -53,6 +54,7 @@ timestamped through Azure Artifact Signing; see
 curl -fsSLO https://github.com/VIC-E-com/superec/releases/download/v0.1.0/superec-0.1.0-linux-amd64
 curl -fsSLO https://github.com/VIC-E-com/superec/releases/download/v0.1.0/SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
+gh attestation verify superec-0.1.0-linux-amd64 --repo VIC-E-com/superec
 chmod +x superec-0.1.0-linux-amd64 && sudo mv superec-0.1.0-linux-amd64 /usr/local/bin/superec
 ```
 

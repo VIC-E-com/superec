@@ -25,9 +25,11 @@ A release is a deliberate act, driven by a tag, never by a build:
 4. The [release workflow](../.github/workflows/release.yml) resolves the tag,
    rejects it when it disagrees with `VERSION`, runs the full POSIX
    verification gate and the TypeScript suite, builds the six-target matrix
-   with plain `superec-<version>-<os>-<arch>` names, and publishes a GitHub
-   Release with `SHA256SUMS`. Tag suffixes (`v0.2.0-rc.1`) publish as
-   prereleases. `workflow_dispatch` offers the same flow without a tag.
+   with plain `superec-<version>-<os>-<arch>` names, signs platform-specific
+   binaries, rebuilds `SHA256SUMS`, and records GitHub-hosted keyless provenance
+   for every final binary before publishing the GitHub Release. Tag suffixes
+   (`v0.2.0-rc.1`) publish as prereleases. `workflow_dispatch` offers the same
+   flow without a tag.
 
 The published asset names and checksum manifest are exactly what the
 agent-manifest action's pinned download mode consumes.
@@ -52,4 +54,3 @@ Unknown required capabilities fail. Optional capabilities may be ignored.
 SDK/CLI releases use the repository version. A release states which
 specification versions it reads and writes. Readers should diagnose a newer
 unsupported document rather than silently reinterpret it.
-

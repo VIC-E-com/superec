@@ -1,10 +1,10 @@
 # SUPEREC release signing
 
-This runbook configures cryptographic signing for SUPEREC release binaries.
-Windows executables are signed through Azure Artifact Signing (formerly Azure
-Trusted Signing); macOS binaries use Apple Developer ID signing and
-notarization. Linux binaries remain checksum-verified until a detached
-provenance/signature profile is adopted.
+This runbook configures cryptographic signing and provenance for SUPEREC
+release binaries. Windows executables are signed through Azure Artifact
+Signing (formerly Azure Trusted Signing); macOS binaries use Apple Developer ID
+signing and notarization. Every final binary, including Linux, receives
+GitHub-hosted keyless build provenance tied to its SHA-256 digest.
 
 ## Production Azure account
 
@@ -31,6 +31,15 @@ No Azure client secret, Azure signing certificate, or long-lived Azure token is
 stored in GitHub. Do not create an Azure client secret; GitHub authenticates to
 Azure only through OIDC.
 
+Linux provenance also uses GitHub OIDC, but it does not embed a platform
+certificate into the ELF binary. GitHub issues an ephemeral identity for the
+attestation job and stores signed SLSA build provenance for the exact final
+binary digests. There is no Linux signing key to distribute, rotate, or expose
+to the runner.
+
+Attestations are created for releases produced by this workflow after the
+control was introduced. They are not retroactively attached to older releases.
+
 Apple Developer ID signing requires an encrypted PKCS#12 export containing the
 Apple certificate and private key. Its Base64 representation and password are
 stored as separate protected `release-signing` environment secrets. Base64 is
@@ -55,16 +64,21 @@ and notarization     and RFC 3161 timestamping
      +---------+---------+
                |
                v
-     one final six-file checksum manifest
-               |
-               v
- package manifests and GitHub Release publication
+one final six-file checksum manifest
+            |
+            v
+keyless provenance for the six final binary digests
+            |
+            v
+package manifests and GitHub Release publication
 ```
 
 Nothing is published before mandatory Windows signing succeeds. Windows and
-macOS jobs never overwrite release checksums independently; the publish job
-assembles both results and rebuilds `SHA256SUMS` once. This prevents stale or
-lost checksums when platform signing jobs run concurrently.
+macOS jobs never overwrite release checksums independently; the assembly job
+combines both results and rebuilds `SHA256SUMS` once. A separate job verifies
+that manifest, attests every listed binary, and must succeed before the
+publication job can access GitHub Release write permission. This prevents stale
+or lost checksums and keeps provenance credentials separate from publication.
 
 ## 1. Confirm the Azure certificate profile
 
@@ -199,7 +213,8 @@ PKCS#12 fails at `openssl pkcs12`, before `security import`.
 
 The privileged release workflow grants:
 
-- `id-token: write` only to the Windows signing job;
+- `id-token: write` only to the Windows signing and provenance attestation jobs;
+- `attestations: write` only to the provenance attestation job;
 - `contents: write` only to the final publishing job;
 - `packages: write` only to the container publishing job;
 - read-only contents access everywhere else.
@@ -210,7 +225,9 @@ SHAs. The Azure actions are pinned to:
 - Azure Login v3 commit
   `532459ea530d8321f2fb9bb10d1e0bcf23869a43`;
 - Azure Artifact Signing v2.0.0 verified commit
-  `c7ab2a863ab5f9a846ddb8265964877ef296ee82`.
+  `c7ab2a863ab5f9a846ddb8265964877ef296ee82`;
+- GitHub Attest Build Provenance v4.1.1 commit
+  `0f67c3f4856b2e3261c31976d6725780e5e4c373`.
 
 Review and update those pins through a normal pull request. Never replace them
 with a mutable branch.
@@ -282,7 +299,28 @@ signtool verify /pa /all /v .\superec-0.1.0-windows-arm64.exe
 Do not approve a release when either architecture is unsigned, untrusted,
 untimestamped, absent from `SHA256SUMS`, or has a mismatched checksum.
 
-## 10. Audit and incident response
+## 10. Verify downloaded Linux binaries independently
+
+Linux binaries intentionally use keyless provenance instead of an embedded
+Authenticode or Apple signature. Download the Linux binary and `SHA256SUMS`,
+then verify both the published digest and GitHub-hosted attestation:
+
+```sh
+version=0.1.0
+binary="superec-$version-linux-amd64"
+curl -fsSLO "https://github.com/VIC-E-com/superec/releases/download/v$version/$binary"
+curl -fsSLO "https://github.com/VIC-E-com/superec/releases/download/v$version/SHA256SUMS"
+sha256sum --check --ignore-missing SHA256SUMS
+gh attestation verify "$binary" --repo VIC-E-com/superec
+```
+
+Repeat with `arm64` when that is the target architecture. The attestation check
+binds the downloaded bytes to provenance issued for this repository through
+GitHub Actions. It does not replace vulnerability scanning or establish that
+arbitrary content is safe. Do not install a binary when either verification
+command fails or when the expected filename is absent from `SHA256SUMS`.
+
+## 11. Audit and incident response
 
 For each release, retain or link:
 
@@ -291,6 +329,7 @@ For each release, retain or link:
 - Azure sign-in and Artifact Signing transaction logs;
 - workflow run ID and exact action commit pins;
 - final `SHA256SUMS`;
+- GitHub provenance attestation verification for both Linux architectures;
 - both Windows Authenticode verification outputs;
 - Apple notarization result for macOS assets.
 
@@ -326,5 +365,5 @@ sh ./scripts/test-release-checksums.sh
 ```
 
 A successful local test proves the fail-closed verifier and checksum assembly
-contract. Only a protected release workflow using the configured Azure
-certificate profile can prove a real production signature.
+contract. Only a protected release workflow can produce the production Azure
+signature and GitHub-hosted provenance attestations.

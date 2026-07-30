@@ -41,8 +41,8 @@ func TestReleaseWorkflowSignsWindowsBeforePublishing(t *testing.T) {
 	if strings.Contains(workflow[:publishIndex], "gh release create") || strings.Contains(workflow[:publishIndex], "gh release upload") {
 		t.Fatal("release assets must not be published before platform signing completes")
 	}
-	if strings.Count(workflow, "id-token: write") != 1 {
-		t.Fatal("OIDC token permission must exist only in the Windows signing job")
+	if strings.Count(workflow, "id-token: write") != 2 {
+		t.Fatal("OIDC token permission must exist only in the Windows signing and provenance attestation jobs")
 	}
 	if strings.Count(workflow, "environment: release-signing") != 2 {
 		t.Fatal("both platform signing jobs must use the protected release-signing environment")
@@ -62,11 +62,71 @@ func TestReleaseWorkflowSignsWindowsBeforePublishing(t *testing.T) {
 	if match := regexp.MustCompile(`uses:\s+[^\s]+@v[0-9]`).FindString(workflow); match != "" {
 		t.Fatalf("privileged release workflow contains mutable action reference %q", match)
 	}
-	publish := workflow[publishIndex:]
+	assembleIndex := strings.Index(workflow, "  assemble:")
+	if assembleIndex < 0 || assembleIndex > publishIndex {
+		t.Fatal("final release assembly must be defined before the publish job")
+	}
+	assemble := workflow[assembleIndex:publishIndex]
 	for _, dependency := range []string{"build", "sign-macos", "sign-windows"} {
+		if !strings.Contains(assemble, "      - "+dependency) {
+			t.Errorf("assembly job does not depend on %s", dependency)
+		}
+	}
+}
+
+func TestReleaseWorkflowAttestsFinalBinariesBeforePublishing(t *testing.T) {
+	workflow := readReleaseContractFile(t, ".github/workflows/release.yml")
+	for _, value := range []string{
+		"assemble:",
+		"Retain immutable final release assets",
+		"superec-release-final-${{ needs.build.outputs.version }}",
+		"attest:",
+		"attestations: write",
+		"actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1",
+		"subject-checksums: final/SHA256SUMS",
+		"sha256sum --check SHA256SUMS",
+		"Download attested final release assets",
+		"superec-release-final-${{ needs.assemble.outputs.version }}",
+	} {
+		if !strings.Contains(workflow, value) {
+			t.Errorf("release provenance workflow missing %q", value)
+		}
+	}
+
+	assembleIndex := strings.Index(workflow, "  assemble:")
+	attestIndex := strings.Index(workflow, "  attest:")
+	publishIndex := strings.Index(workflow, "  publish:")
+	containerIndex := strings.Index(workflow, "  container:")
+	if assembleIndex < 0 || attestIndex < 0 || publishIndex < 0 || containerIndex < 0 ||
+		!(assembleIndex < attestIndex && attestIndex < publishIndex && publishIndex < containerIndex) {
+		t.Fatal("release jobs must be ordered assembly, attestation, publication, then container publication")
+	}
+
+	assemble := workflow[assembleIndex:attestIndex]
+	attest := workflow[attestIndex:publishIndex]
+	publish := workflow[publishIndex:containerIndex]
+	if strings.Contains(assemble, "id-token: write") || strings.Contains(assemble, "attestations: write") {
+		t.Fatal("assembly job must not have provenance credentials")
+	}
+	for _, permission := range []string{"contents: read", "id-token: write", "attestations: write"} {
+		if !strings.Contains(attest, permission) {
+			t.Errorf("attestation job missing least-privilege permission %q", permission)
+		}
+	}
+	if strings.Index(attest, "sha256sum --check SHA256SUMS") >
+		strings.Index(attest, "actions/attest-build-provenance@") {
+		t.Fatal("final bytes must be checksum-verified before their provenance is attested")
+	}
+	for _, dependency := range []string{"assemble", "attest"} {
 		if !strings.Contains(publish, "      - "+dependency) {
 			t.Errorf("publish job does not depend on %s", dependency)
 		}
+	}
+	if strings.Contains(publish, "id-token: write") || strings.Contains(publish, "attestations: write") {
+		t.Fatal("publication job must not have provenance credentials")
+	}
+	if strings.Count(workflow, "actions/attest-build-provenance@") != 1 {
+		t.Fatal("release workflow must contain exactly one provenance attestation action")
 	}
 }
 
@@ -150,6 +210,10 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 		"APPLE_DEVELOPER_ID_P12_BASE64",
 		"Base64 is",
 		"transport encoding, not encryption",
+		"GitHub-hosted keyless build provenance",
+		"attestations: write",
+		"0f67c3f4856b2e3261c31976d6725780e5e4c373",
+		"gh attestation verify \"$binary\" --repo VIC-E-com/superec",
 	} {
 		if !strings.Contains(runbook, value) {
 			t.Errorf("release signing runbook missing %q", value)
@@ -166,6 +230,10 @@ func TestReleaseSigningRunbookDocumentsOIDCAndAzureAccount(t *testing.T) {
 				privateInfrastructureDetail,
 			)
 		}
+	}
+	readme := readReleaseContractFile(t, "README.md")
+	if !strings.Contains(readme, "gh attestation verify superec-0.1.0-linux-amd64 --repo VIC-E-com/superec") {
+		t.Fatal("README install path must verify Linux provenance before installation")
 	}
 }
 

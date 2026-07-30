@@ -277,14 +277,14 @@ jobs:
           retention-days: 1
           compression-level: 0
 
-  publish:
+  assemble:
     needs:
       - build
       - sign-macos
       - sign-windows
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     outputs:
       version: ${{ needs.build.outputs.version }}
     steps:
@@ -321,13 +321,64 @@ jobs:
           ./packaging/render.sh final
           cat final/SHA256SUMS
 
+      - name: Retain immutable final release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: superec-release-final-${{ needs.build.outputs.version }}
+          path: |
+            final/superec-*
+            final/SHA256SUMS
+            final/packaging/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  attest:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Download immutable final release assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-release-final-${{ needs.assemble.outputs.version }}
+          path: final
+
+      - name: Verify final release checksums
+        working-directory: final
+        run: sha256sum --check SHA256SUMS
+
+      - name: Attest final release binaries
+        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-checksums: final/SHA256SUMS
+
+  publish:
+    needs:
+      - assemble
+      - attest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ needs.assemble.outputs.version }}
+    steps:
+      - name: Download attested final release assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: superec-release-final-${{ needs.assemble.outputs.version }}
+          path: final
+
       - name: Publish final GitHub release
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          version="${{ needs.build.outputs.version }}"
+          version="${{ needs.assemble.outputs.version }}"
           tag="v$version"
           assets=(final/superec-* final/SHA256SUMS final/packaging/*)
           flags=()
@@ -337,7 +388,7 @@ jobs:
           else
             gh release create "$tag" "${assets[@]}" \
               --title "SUPEREC $version" \
-              --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Windows binaries are Authenticode-signed through Azure Artifact Signing; all binaries carry final SHA-256 checksums." \
+              --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Windows binaries are Authenticode-signed through Azure Artifact Signing; every binary has a final SHA-256 checksum and GitHub-hosted build provenance." \
               "${flags[@]}"
           fi
 
