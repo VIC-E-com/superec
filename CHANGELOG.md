@@ -3,7 +3,7 @@
 All notable changes use Keep a Changelog conventions. Versions follow Semantic
 Versioning; specification stability is separate from SDK package stability.
 
-## [Unreleased]
+## v0.1.0
 
 ### Added
 
