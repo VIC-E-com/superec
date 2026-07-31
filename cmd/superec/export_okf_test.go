@@ -12,6 +12,22 @@ import (
 	superec "github.com/VIC-E-com/superec"
 )
 
+func okfTempDir(t *testing.T) string {
+	t.Helper()
+	directory := t.TempDir()
+	t.Cleanup(func() {
+		var err error
+		for attempt := 1; attempt <= 10; attempt++ {
+			if err = os.RemoveAll(directory); err == nil {
+				return
+			}
+			time.Sleep(time.Duration(attempt) * 10 * time.Millisecond)
+		}
+		t.Errorf("remove OKF temporary directory after retries: %v", err)
+	})
+	return directory
+}
+
 func okfCLIFixture(t *testing.T) (string, []byte) {
 	t.Helper()
 	document, err := superec.NewWorkspaceDocument(superec.WorkspaceInput{
@@ -40,7 +56,7 @@ func okfCLIFixture(t *testing.T) (string, []byte) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join(t.TempDir(), "okf.superec")
+	path := filepath.Join(okfTempDir(t), "okf.superec")
 	if err := os.WriteFile(path, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +65,7 @@ func okfCLIFixture(t *testing.T) (string, []byte) {
 
 func TestCLIExportOKFWritesBundleAndReport(t *testing.T) {
 	input, data := okfCLIFixture(t)
-	bundle := filepath.Join(t.TempDir(), "bundle")
+	bundle := filepath.Join(okfTempDir(t), "bundle")
 	var stdout, stderr bytes.Buffer
 	if code := run([]string{"export", "okf", "--output", bundle, input}, strings.NewReader(""), &stdout, &stderr); code != 0 {
 		t.Fatalf("code=%d stderr=%s", code, stderr.String())
@@ -68,7 +84,7 @@ func TestCLIExportOKFWritesBundleAndReport(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	reportBundle := filepath.Join(t.TempDir(), "bundle-report")
+	reportBundle := filepath.Join(okfTempDir(t), "bundle-report")
 	stdout.Reset()
 	stderr.Reset()
 	if code := run([]string{"export", "okf", "--output", reportBundle, "--report-json", "-"},
@@ -98,12 +114,12 @@ func TestCLIExportOKFUsageAndFailures(t *testing.T) {
 	}{
 		{"no target", []string{"export"}, 2, "a target is required"},
 		{"unknown target", []string{"export", "rust"}, 2, "unsupported target"},
-		{"missing file", []string{"export", "okf", "--output", filepath.Join(t.TempDir(), "b")}, 2, "exactly one FILE"},
-		{"extra args", []string{"export", "okf", "--output", filepath.Join(t.TempDir(), "b"), input, "extra"}, 2, "exactly one FILE"},
+		{"missing file", []string{"export", "okf", "--output", filepath.Join(okfTempDir(t), "b")}, 2, "exactly one FILE"},
+		{"extra args", []string{"export", "okf", "--output", filepath.Join(okfTempDir(t), "b"), input, "extra"}, 2, "exactly one FILE"},
 		{"missing output", []string{"export", "okf", input}, 2, "--output DIR is required"},
 		{"stream output", []string{"export", "okf", "--output", "-", input}, 2, "--output DIR is required"},
 		{"bad flag", []string{"export", "okf", "--nope", input}, 2, "flag provided but not defined"},
-		{"absent input", []string{"export", "okf", "--output", filepath.Join(t.TempDir(), "b"), filepath.Join(t.TempDir(), "absent.superec")}, 1, "superec export okf:"},
+		{"absent input", []string{"export", "okf", "--output", filepath.Join(okfTempDir(t), "b"), filepath.Join(okfTempDir(t), "absent.superec")}, 1, "superec export okf:"},
 	}
 	for _, testCase := range cases {
 		t.Run(testCase.name, func(t *testing.T) {
@@ -122,18 +138,18 @@ func TestCLIExportOKFUsageAndFailures(t *testing.T) {
 		t.Fatalf("help code=%d", code)
 	}
 
-	invalid := filepath.Join(t.TempDir(), "invalid.superec")
+	invalid := filepath.Join(okfTempDir(t), "invalid.superec")
 	if err := os.WriteFile(invalid, []byte(`{"format":"nope"}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	stdout.Reset()
 	stderr.Reset()
-	if code := run([]string{"export", "okf", "--output", filepath.Join(t.TempDir(), "b"), invalid},
+	if code := run([]string{"export", "okf", "--output", filepath.Join(okfTempDir(t), "b"), invalid},
 		strings.NewReader(""), &stdout, &stderr); code != 4 {
 		t.Fatalf("invalid document code=%d stderr=%s", code, stderr.String())
 	}
 
-	occupied := t.TempDir()
+	occupied := okfTempDir(t)
 	if err := os.WriteFile(filepath.Join(occupied, "existing.txt"), []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -146,7 +162,7 @@ func TestCLIExportOKFUsageAndFailures(t *testing.T) {
 		t.Fatalf("stderr = %s", stderr.String())
 	}
 
-	file := filepath.Join(t.TempDir(), "not-a-dir")
+	file := filepath.Join(okfTempDir(t), "not-a-dir")
 	if err := os.WriteFile(file, []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -172,7 +188,7 @@ func TestWriteBundleAndSafeBundlePathContracts(t *testing.T) {
 	if err := writeBundle("  ", nil); err == nil {
 		t.Fatal("blank directory accepted")
 	}
-	if err := writeBundle(filepath.Join(t.TempDir(), "b"), []superec.OKFFile{{Path: "../evil.md", Data: []byte("x")}}); err == nil {
+	if err := writeBundle(filepath.Join(okfTempDir(t), "b"), []superec.OKFFile{{Path: "../evil.md", Data: []byte("x")}}); err == nil {
 		t.Fatal("traversal path accepted")
 	}
 	if err := writeBundle("bundle\x00dir", nil); err == nil {
