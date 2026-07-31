@@ -76,6 +76,22 @@ The output path may not resolve to the input file. File writes are atomic and
 refuse symbolic-link or non-regular targets; stdout short writes are errors.
 See [diagram sets](diagram-sets.md) for the compatible multi-page atlas model.
 
+### `diagram-set`
+
+```text
+superec diagram-set --output DIR [--report-json] [--exclude-findings] FILE|-
+```
+
+Validates the document and atomically writes a deterministic semantic-zoom
+architecture atlas. Every page is bounded by published node, edge, and byte
+budgets; large groups are sharded by stable IDs. `manifest.json` provides
+machine navigation, page digests, hierarchy, resource-to-page membership,
+black-box boundaries, and exact canonical fact accounting.
+
+The output directory must be new or empty. Existing non-empty directories,
+files, symbolic links, and filesystem roots are rejected. See
+[diagram sets](diagram-sets.md) for the complete contract and navigation model.
+
 ### Context
 
 ```text

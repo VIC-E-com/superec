@@ -22,6 +22,7 @@ Usage:
   superec validate     [--json] [--advisory] FILE|-
   superec inspect      [--json] [--advisory] FILE|-
   superec diagram      [--format mermaid] [--detail auto|overview|standard|complete] [--output FILE|-] [--report-json] FILE|-
+  superec diagram-set  --output DIR [--report-json] [--exclude-findings] FILE|-
   superec context      [--format markdown|json] [--budget-bytes N] [--focus RESOURCE_ID ...] [--depth N]
                      [--include workspace,relationships,findings] [--output FILE|-] [--report-json] FILE|-
   superec query        blast-radius --from ID [--edge-types a,b] [--states a,b] [--max-depth N] [--json] FILE|-
@@ -68,6 +69,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) (exitCode int
 		return runValidate(args[1:], stdin, stdout, stderr, true)
 	case "diagram":
 		return runDiagram(args[1:], stdin, stdout, stderr)
+	case "diagram-set":
+		return runDiagramSet(args[1:], stdin, stdout, stderr)
 	case "context":
 		return runContext(args[1:], stdin, stdout, stderr)
 	case "query":

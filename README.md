@@ -98,6 +98,13 @@ machine report:
 superec diagram --detail auto --output architecture.mmd --report-json system.superec
 ```
 
+For large estates, generate a bounded, digest-verified semantic-zoom atlas and
+navigate from the landscape into resource and relationship detail:
+
+```sh
+superec diagram-set --output architecture.superec-diagrams system.superec
+```
+
 **4. Ask questions.** Evidence-cited graph primitives and a bounded,
 LLM-ready context pack:
 
