@@ -142,15 +142,26 @@ func RenderDiagramSet(document *Document, options DiagramSetOptions) (*DiagramSe
 		MaxPageBytes: maxDiagramSetPageBytes, Pages: pages,
 		AllFactsAccounted: sumDiagramSetFacts(pages) == totals, UnknownKindsVisible: true,
 	}
-	manifestData, err := json.MarshalIndent(manifest, "", "  ")
+	return finalizeDiagramSet(manifest, files, totals, json.MarshalIndent)
+}
+
+type diagramSetManifestMarshaler func(value any, prefix, indent string) ([]byte, error)
+
+func finalizeDiagramSet(
+	manifest DiagramSetManifest,
+	files []DiagramSetFile,
+	totals DiagramSetFactCounts,
+	marshal diagramSetManifestMarshaler,
+) (*DiagramSetResult, error) {
+	manifestData, err := marshal(manifest, "", "  ")
 	if err != nil {
 		return nil, fmt.Errorf("encode diagram set manifest: %w", err)
 	}
 	manifestData = append(manifestData, '\n')
 	files = append([]DiagramSetFile{{Path: "manifest.json", Data: manifestData}}, files...)
 	return &DiagramSetResult{Manifest: manifest, Files: files, Report: DiagramSetReport{
-		ReportFormat: DiagramSetManifestFormat, SourceDigest: document.Integrity.Digest,
-		Files: len(files), Pages: len(pages), Totals: totals, AllFactsAccounted: manifest.AllFactsAccounted,
+		ReportFormat: DiagramSetManifestFormat, SourceDigest: manifest.SourceDigest,
+		Files: len(files), Pages: len(manifest.Pages), Totals: totals, AllFactsAccounted: manifest.AllFactsAccounted,
 	}}, nil
 }
 
@@ -235,9 +246,6 @@ func diagramSetRelationshipPages(relationships []Relationship, resources map[str
 		nodes := make(map[string]bool)
 		number := 1
 		flush := func() {
-			if len(chunk) == 0 {
-				return
-			}
 			data, ids, blackBoxes := renderDiagramSetRelationships(chunk, resources)
 			token := diagramSetToken(relationshipType)
 			pages = append(pages, diagramSetDraft{

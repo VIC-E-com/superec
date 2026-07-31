@@ -3,6 +3,7 @@ package superec
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 	"testing"
@@ -110,5 +111,124 @@ func TestDiagramSetProjectionAcceptsBothSafeOrientations(t *testing.T) {
 	}
 	if validDiagramSetProjection([]byte("graph LR\n")) || validDiagramSetProjection([]byte{0xff}) {
 		t.Fatal("an invalid atlas projection was accepted")
+	}
+}
+
+func TestDiagramSetFindingsAreSortedShardedAndBounded(t *testing.T) {
+	document := testDocument(t)
+	if len(document.Findings) != 1 {
+		t.Fatalf("test fixture findings = %d, want 1", len(document.Findings))
+	}
+	second := document.Findings[0]
+	document.Findings[0].ID = "finding:z-sort"
+	document.Findings[0].Title = "Zulu finding"
+	second.ID = "finding:a-sort"
+	second.Title = "Alpha finding"
+	document.Findings = append(document.Findings, second)
+	document = roundTripDiagramDocument(t, document)
+
+	result, err := RenderDiagramSet(document, DiagramSetOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Manifest.Totals.Findings != 2 || !result.Manifest.AllFactsAccounted {
+		t.Fatalf("finding facts were not accounted for: %+v", result.Manifest.Totals)
+	}
+	files := make(map[string][]byte, len(result.Files))
+	for _, file := range result.Files {
+		files[file.Path] = file.Data
+	}
+	findingPages := 0
+	for _, page := range result.Manifest.Pages {
+		if page.Kind != "findings" {
+			continue
+		}
+		findingPages++
+		data := files[page.File]
+		alpha := bytes.Index(data, []byte("Alpha finding"))
+		zulu := bytes.Index(data, []byte("Zulu finding"))
+		if alpha < 0 || zulu < 0 || alpha >= zulu {
+			t.Fatalf("findings are not rendered in stable ID order: %s", data)
+		}
+		if page.Facts.Findings != 2 || page.Edges != 2 || len(page.ResourceIDs) != 1 {
+			t.Fatalf("unexpected finding page accounting: %+v", page)
+		}
+	}
+	if findingPages != 1 {
+		t.Fatalf("finding pages = %d, want 1", findingPages)
+	}
+}
+
+func TestDiagramSetFindingOverflowUsesBlackBoxBoundary(t *testing.T) {
+	subjects := make([]string, MaxDiagramSetPageNodes+4)
+	resources := make(map[string]Resource, len(subjects))
+	for index := range subjects {
+		id := fmt.Sprintf("resource:%03d", index)
+		subjects[index] = id
+		resources[id] = Resource{ID: id, Kind: "service", Name: id}
+	}
+	subjects = append(subjects, subjects[0])
+	findings := []Finding{{Severity: "high", Title: "Bounded finding", Subjects: subjects}}
+
+	pages := diagramSetFindingPages(findings, resources)
+	if len(pages) != 1 {
+		t.Fatalf("finding pages = %d, want 1", len(pages))
+	}
+	page := pages[0]
+	if page.facts.Findings != 1 || page.blackBoxes != 1 {
+		t.Fatalf("overflow was not represented explicitly: %+v", page)
+	}
+	if len(page.resourceIDs) != MaxDiagramSetPageNodes-2 {
+		t.Fatalf("bounded resources = %d, want %d", len(page.resourceIDs), MaxDiagramSetPageNodes-2)
+	}
+	if !bytes.Contains(page.data, []byte("more subject links remain")) ||
+		!bytes.Contains(page.data, []byte("superecBlackBox")) {
+		t.Fatalf("finding overflow black box is missing: %s", page.data)
+	}
+}
+
+func TestDiagramSetRelationshipOrderingUsesEveryStableKey(t *testing.T) {
+	tests := []struct {
+		name  string
+		left  Relationship
+		right Relationship
+	}{
+		{
+			name:  "to",
+			left:  Relationship{Type: "depends-on", From: "a", To: "z"},
+			right: Relationship{Type: "depends-on", From: "a", To: "b"},
+		},
+		{
+			name:  "scope",
+			left:  Relationship{Type: "depends-on", From: "a", To: "b", Scope: "runtime"},
+			right: Relationship{Type: "depends-on", From: "a", To: "b", Scope: "build"},
+		},
+		{
+			name:  "state",
+			left:  Relationship{Type: "depends-on", From: "a", To: "b", Scope: "runtime", State: "resolved"},
+			right: Relationship{Type: "depends-on", From: "a", To: "b", Scope: "runtime", State: "declared"},
+		},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := sortedDiagramSetRelationships([]Relationship{test.left, test.right})
+			if got[0].To != test.right.To || got[0].Scope != test.right.Scope || got[0].State != test.right.State ||
+				got[1].To != test.left.To || got[1].Scope != test.left.Scope || got[1].State != test.left.State {
+				t.Fatalf("unstable relationship ordering: %+v", got)
+			}
+		})
+	}
+}
+
+func TestFinalizeDiagramSetReportsManifestEncodingFailure(t *testing.T) {
+	sentinel := errors.New("manifest encoder failed")
+	_, err := finalizeDiagramSet(
+		DiagramSetManifest{},
+		nil,
+		DiagramSetFactCounts{},
+		func(any, string, string) ([]byte, error) { return nil, sentinel },
+	)
+	if !errors.Is(err, sentinel) || !strings.Contains(err.Error(), "encode diagram set manifest") {
+		t.Fatalf("manifest encoding error was not preserved: %v", err)
 	}
 }
