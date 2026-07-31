@@ -366,6 +366,9 @@ jobs:
     outputs:
       version: ${{ needs.assemble.outputs.version }}
     steps:
+      - name: Check out immutable release source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
       - name: Download attested final release assets
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -376,6 +379,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           version="${{ needs.assemble.outputs.version }}"
@@ -383,10 +387,10 @@ jobs:
           assets=(final/superec-* final/SHA256SUMS final/packaging/*)
           flags=()
           case "$version" in *-*) flags+=(--prerelease) ;; esac
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "${assets[@]}" --clobber
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            gh release upload "$tag" "${assets[@]}" --clobber --repo "$GH_REPO"
           else
-            gh release create "$tag" "${assets[@]}" \
+            gh release create "$tag" "${assets[@]}" --repo "$GH_REPO" \
               --title "SUPEREC $version" \
               --notes "SUPEREC $version — see [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details. Windows binaries are Authenticode-signed through Azure Artifact Signing; every binary has a final SHA-256 checksum and GitHub-hosted build provenance." \
               "${flags[@]}"

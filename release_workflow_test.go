@@ -125,6 +125,20 @@ func TestReleaseWorkflowAttestsFinalBinariesBeforePublishing(t *testing.T) {
 	if strings.Contains(publish, "id-token: write") || strings.Contains(publish, "attestations: write") {
 		t.Fatal("publication job must not have provenance credentials")
 	}
+	for _, required := range []string{
+		"actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4",
+		"GH_REPO: ${{ github.repository }}",
+		"gh release view \"$tag\" --repo \"$GH_REPO\"",
+		"gh release upload \"$tag\" \"${assets[@]}\" --clobber --repo \"$GH_REPO\"",
+		"gh release create \"$tag\" \"${assets[@]}\" --repo \"$GH_REPO\"",
+	} {
+		if !strings.Contains(publish, required) {
+			t.Errorf("publication job is not repository-independent; missing %q", required)
+		}
+	}
+	if strings.Index(publish, "actions/checkout@") > strings.Index(publish, "Download attested final release assets") {
+		t.Fatal("publication checkout must precede release artifact download")
+	}
 	if strings.Count(workflow, "actions/attest-build-provenance@") != 1 {
 		t.Fatal("release workflow must contain exactly one provenance attestation action")
 	}
