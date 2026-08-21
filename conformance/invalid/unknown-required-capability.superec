@@ -38,7 +38,7 @@
   "integrity": {
     "algorithm": "sha256",
     "canonicalization": "JCS-RFC8785",
-    "digest": "sha256:afeff899d50cf8eac75639f0762c46b2d0e8788a83d5ce77718789d893f21af9",
+    "digest": "sha256:6a9a8692f9d90f2f307e19e625d51ca3535c7f8191b0e7a87eb9e0d53d6f8e31",
     "scope": "document-without-integrity"
   },
   "metadata": {

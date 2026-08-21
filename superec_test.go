@@ -2,6 +2,8 @@ package superec
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"os"
@@ -115,6 +117,51 @@ func TestCanonicalizationAndDigestContracts(t *testing.T) {
 	}
 	if _, err := Marshal(nil); err == nil {
 		t.Fatal("nil marshal accepted")
+	}
+}
+
+func TestDigestRemovesIntegrityMemberInsteadOfHashingAnEmptyObject(t *testing.T) {
+	document := testDocument(t)
+	actual, err := Digest(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := json.Marshal(document)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var envelope map[string]json.RawMessage
+	if err := json.Unmarshal(data, &envelope); err != nil {
+		t.Fatal(err)
+	}
+	delete(envelope, "integrity")
+	withoutIntegrity, err := json.Marshal(envelope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical, err := Canonicalize(withoutIntegrity)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(canonical)
+	expected := "sha256:" + hex.EncodeToString(sum[:])
+	if actual != expected {
+		t.Fatalf("digest = %s, want document-without-integrity digest %s", actual, expected)
+	}
+
+	envelope["integrity"] = json.RawMessage(`{"algorithm":"","canonicalization":"","scope":"","digest":""}`)
+	withEmptyIntegrity, err := json.Marshal(envelope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical, err = Canonicalize(withEmptyIntegrity)
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacySum := sha256.Sum256(canonical)
+	legacy := "sha256:" + hex.EncodeToString(legacySum[:])
+	if actual == legacy {
+		t.Fatal("digest still includes a zero-valued integrity object")
 	}
 }
 

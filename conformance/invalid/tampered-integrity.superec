@@ -135,6 +135,6 @@
     "algorithm": "sha256",
     "canonicalization": "JCS-RFC8785",
     "scope": "document-without-integrity",
-    "digest": "sha256:e746e31a17db8ac16d0c7d9337ef1e3e8a61180bbab7b5d1fbc07dea57b9f3f3"
+    "digest": "sha256:b477c4690112c4dac0d9a26df535304e38dcae04f5c28add31a9179257e355dc"
   }
 }

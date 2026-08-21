@@ -37,7 +37,7 @@ func main() {
 	root, err := os.Getwd()
 	must(err)
 
-	// Existing published fixtures stay byte-identical.
+	// Generate the core valid fixture and its tampered-integrity variant.
 	graph, err := superec.NewDependencyGraph("gateway", []superec.Dependency{{
 		Ecosystem: "nuget", Name: "Serilog", Version: "4.2.0",
 		Constraint: "4.2.0", PURL: "pkg:nuget/Serilog@4.2.0",

@@ -37,9 +37,10 @@ func Digest(document *Document) (string, error) {
 	if document == nil {
 		return "", validationError(CodeCanonical, "", "document is required", nil)
 	}
-	copyDocument := *document
-	copyDocument.Integrity = Integrity{}
-	data, err := json.Marshal(copyDocument)
+	data, err := json.Marshal(struct {
+		*Document
+		Integrity *struct{} `json:"integrity,omitempty"`
+	}{Document: document})
 	if err != nil {
 		return "", validationError(CodeCanonical, "", "serialize document", err)
 	}

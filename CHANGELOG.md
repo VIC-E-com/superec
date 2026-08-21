@@ -3,6 +3,16 @@
 All notable changes use Keep a Changelog conventions. Versions follow Semantic
 Versioning; specification stability is separate from SDK package stability.
 
+## Unreleased
+
+### Fixed
+
+- Corrected the Go SDK integrity implementation to hash the RFC 8785
+  canonical document with the top-level `integrity` member removed, as
+  required by specification 0.1.0 section 12. Earlier SDK builds accidentally
+  hashed a zero-valued `integrity` object. Records produced by those builds
+  must be resealed with a corrected writer.
+
 ## v0.1.0
 
 ### Added
