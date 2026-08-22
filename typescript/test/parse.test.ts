@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import {
+  canonicalize,
   digest,
   inspect,
   parse,
@@ -81,4 +83,23 @@ test("accepts bytes and rejects null input", () => {
   assert.throws(() => parse(new Uint8Array(0)), /document is empty/);
   assert.throws(() => digest(null as never), /document is required/);
   assert.equal(inspect(null).valid, false);
+});
+
+test("digest removes integrity instead of hashing an empty integrity object", () => {
+  const document = JSON.parse(
+    fixture("conformance", "valid", "minimal-workspace.superec"),
+  );
+  const actual = digest(document);
+  const { integrity: _integrity, ...withoutIntegrity } = document;
+  const expected = "sha256:" + createHash("sha256")
+    .update(canonicalize(withoutIntegrity), "utf8")
+    .digest("hex");
+  const legacy = "sha256:" + createHash("sha256")
+    .update(canonicalize({
+      ...document,
+      integrity: { algorithm: "", canonicalization: "", scope: "", digest: "" },
+    }), "utf8")
+    .digest("hex");
+  assert.equal(actual, expected);
+  assert.notEqual(actual, legacy);
 });
